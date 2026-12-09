@@ -1830,7 +1830,15 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .ftab .st{font-size:12px;font-weight:600}
 .ftab .st.ok{color:var(--ok)} .ftab .st.warn{color:var(--gold)} .ftab .st.bad{color:var(--warn)}
 .ftab .neg{color:var(--warn)}
-.fwrap{overflow-x:auto}
+.ftab th:first-child,.ftab td:first-child{padding-right:16px}
+.ftab th:last-child,.ftab td:last-child{padding-left:16px}
+.fwrap{overflow-x:auto;padding:4px 0}
+@media (max-width:760px){
+  .ftab .c-av,.ftab .c-out{display:none}
+  .ftab .pj{min-width:84px}
+  .ftab td,.ftab th{padding:8px 5px;white-space:normal}
+  .ftab .fn .ic{display:none}
+}
 .eled th{font-size:10px;color:var(--ink-3);font-weight:500;padding:4px 4px;text-align:center;
   border-bottom:1px solid var(--line)}
 .eled th:first-child{text-align:right}
@@ -7013,6 +7021,9 @@ padding:10px 15px;border-top:1px solid var(--line)}
       { key: "acct", label: "حسابه المخصَّص", type: "select", more: true,
         value: by.acct !== undefined ? by.acct : (c.acct || ""),
         options: acctPickOptions() },
+      { key: "cards", label: "بطاقاته — آخر ٤ أرقام (أكثر من بطاقة: افصل بفاصلة)", more: true,
+        value: by.cards !== undefined ? by.cards : (c.cards || []).join("، "),
+        ph: "مثال: 0880" },
       { key: "goal", label: "يدّخر لهدف (اختياريّ)", type: "select", more: true,
         value: by.goal !== undefined ? by.goal : (c.goal || ""),
         options: [{ v: "", n: "— لا يدّخر لهدف —" }].concat(
@@ -7187,6 +7198,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
         else if(_v){ c2.e = _v; delete c2.img; }
         else { delete c2.img; }
         if(by.acct) c2.acct = by.acct; else delete c2.acct;
+        if(by.cards !== undefined) setCards(c2, by.cards);
         c2.cls = by.cls;
         applyType(c2, by.type, by.extra);
         if(by.every !== undefined && num(by.every) > 0) c2.every = Math.round(num(by.every));
@@ -8088,7 +8100,30 @@ padding:10px 15px;border-top:1px solid var(--line)}
                    food: /مطاعم|مطعم|قهوة|كوفي|أكل/, subs: /اشتراك/, health: /صح|علاج|دواء/,
                    pers: /شخصي/, inst: /أقساط|قسط/, store: /متجر/ };
   function smsKey(m){ return String(m || "").toLowerCase().replace(/[^a-z\u0621-\u064a]/g, "").slice(0, 14); }
+  function cardList(v){
+    var out = [];
+    String(v || "").replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); })
+      .replace(/\d{4}/g, function(m){ if(out.indexOf(m) < 0) out.push(m); return m; });
+    return out;
+  }
+  function setCards(c, v){
+    var L = cardList(v);
+    state.cats.forEach(function(o){
+      if(o === c || !o.cards) return;
+      o.cards = o.cards.filter(function(x){ return L.indexOf(x) < 0; });
+      if(!o.cards.length) delete o.cards;
+    });
+    if(L.length) c.cards = L; else delete c.cards;
+  }
+  function catByCard(n){
+    if(!n) return null;
+    var hit = null;
+    state.cats.forEach(function(c){ if(!hit && !c.hidden && (c.cards || []).indexOf(String(n)) >= 0) hit = c; });
+    return hit;
+  }
   function smsCat(r){
+    var bc = catByCard(r.card) || catByCard(r.account);
+    if(bc) return bc.k;
     var rules = state.smsRules || {}, k = smsKey(r.merchant);
     if(k && rules[k] && catOf(rules[k])) return rules[k];
     var f = SMS.suggestFund(r.merchant);
@@ -8162,7 +8197,8 @@ padding:10px 15px;border-top:1px solid var(--line)}
     linkSpend(rec);
     logAmt(mk, ck, "", b0, catTotal(mk, ck), "add", who);
     var k = smsKey(x.r.merchant);
-    if(k) state.smsRules[k] = ck;          /* يتعلّم: المتجرُ نفسه يُقترح له بندُه */
+    var bc = catByCard(x.r.card) || catByCard(x.r.account);
+    if(k && !(bc && bc.k === ck)) state.smsRules[k] = ck;  /* يتعلّم: المتجرُ نفسه يُقترح له بندُه */
   }
   function smsSeenAdd(sig){
     if(!state.smsSeen) state.smsSeen = [];
@@ -8648,7 +8684,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(avail <= 0 && out <= 0) return;
       var proj = out;
       if(W.cur){
-        if(typeOf(c) === "var") proj = money(out + catAvg(c.k, 3) * leftFrac);
+        if(typeOf(c) === "var") proj = Math.round(out + catAvg(c.k, 3) * leftFrac);
         else proj = Math.max(out, money(catPlan(c, k)));
       }
       var gap = money(proj - avail);
@@ -8666,7 +8702,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     var h = '<div class="sec"><h2>' + (F.cur ? "صناديق الصرف حتى الراتب" : "صناديق الصرف — " + esc(mName(k))) + '</h2>'
       + '<span class="hint">' + (F.cur ? "المتوقَّع = صرفك للحين + متوسّط ما بقي من الشهر"
                                         : "كيف انتهى كلُّ صندوق") + '</span></div>'
-      + '<div class="card fwrap"><table class="ftab"><thead><tr><th>الصندوق</th><th>متاح</th><th>صُرف</th>'
+      + '<div class="card fwrap"><table class="ftab"><thead><tr><th>الصندوق</th><th class="c-av">متاح</th><th class="c-out">صُرف</th>'
       + '<th>الرصيد</th><th>' + (F.cur ? "المتوقَّع لين الراتب" : "النهاية") + '</th><th>الحالة</th></tr></thead><tbody>';
     h += F.rows.map(function(r){
       var c = r.c, p = r.avail > 0 ? Math.min(1, r.proj / r.avail) : 1;
@@ -8675,8 +8711,10 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
                 : r.st === "warn" ? ("بيعجز " + fmt(r.gap))
                 : (F.cur && r.avail - r.proj >= 1 ? "يفضل " + fmt(r.avail - r.proj) : "ماشي");
       return '<tr><td><span class="fn"><span class="ic" style="background:' + c.c + '22;color:' + c.c + '">'
-        + iconOf(c) + '</span>' + esc(c.n) + '</span></td>'
-        + '<td>' + fmt(r.avail) + '</td><td>' + fmt(r.out) + '</td>'
+        + iconOf(c) + '</span>' + esc(c.n)
+        + ((c.cards || []).length ? ' <s style="text-decoration:none;color:var(--ink-3);font-weight:400;font-size:11px">•'
+            + esc(c.cards.join(" •")) + '</s>' : '') + '</span></td>'
+        + '<td class="c-av">' + fmt(r.avail) + '</td><td class="c-out">' + fmt(r.out) + '</td>'
         + '<td' + (r.bal < 0 ? ' class="neg"' : '') + '>' + fmt(r.bal) + '</td>'
         + '<td><span class="pj"><span>' + fmt(r.proj) + ' <s style="text-decoration:none;color:var(--ink-3);font-size:11px">من '
         + fmt(r.avail) + '</s></span><span class="track"><i style="width:' + (p * 100).toFixed(1)
@@ -15865,7 +15903,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+51";
+  var APP_VERSION = "0.2-beta+52";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
