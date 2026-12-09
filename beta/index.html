@@ -1830,6 +1830,8 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .ftab .st{font-size:12px;font-weight:600}
 .ftab .st.ok{color:var(--ok)} .ftab .st.warn{color:var(--gold)} .ftab .st.bad{color:var(--warn)}
 .ftab .neg{color:var(--warn)}
+.ftab tr.fsub td{border-top:1px dashed var(--line);font-size:12px;color:var(--ink-2);padding-top:6px;padding-bottom:6px}
+.ftab tr.fsub .fn{font-weight:500;color:var(--ink-2);padding-right:34px}
 .ftab th:first-child,.ftab td:first-child{padding-right:16px}
 .ftab th:last-child,.ftab td:last-child{padding-left:16px}
 .fwrap{overflow-x:auto;padding:4px 0}
@@ -2851,6 +2853,14 @@ padding:10px 15px;border-top:1px solid var(--line)}
       d: "حدٌّ لا تتجاوزه — لا يُحجز من دخلك" }
   ];
   function typeOf(x){ return x && x.t ? x.t : "var"; }
+  function typeOpts(cur){
+    return TYPES.filter(function(y){ return y.k !== "seas" || cur === "seas"; })
+      .map(function(y){
+        if(y.k === "cycle")
+          return { v: y.k, n: "↻ موسمي أو دوري — يتكرّر كلّ كم شهر (السنويّ = 12)، يُحجز مقسوماً" };
+        return { v: y.k, n: y.i + " " + y.n + " — " + y.d };
+      });
+  }
 
   var CLASSES = [
     { k: "need", n: "احتياج", c: "var(--cls-need)" },
@@ -6992,8 +7002,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
       { key: "emo", label: "الرمز", type: "hidden", emo: true,
         value: by.emo !== undefined ? by.emo : (x.img || x.e || "") },
       { key: "type", label: "النوع", type: "select", value: t, rerender: true,
-        options: TYPES.map(function(y){
-          return { v: y.k, n: y.i + " " + y.n + " — " + y.d }; }) },
+        options: typeOpts(t) },
       { key: "span", label: "المدّة", type: "select",
         value: by.span !== undefined ? by.span
                : (x.off ? "off"
@@ -7005,6 +7014,9 @@ padding:10px 15px;border-top:1px solid var(--line)}
         type: "number",
         value: by.amount !== undefined ? by.amount : (x.p || "") }
     ].concat(typeExtra(t, x, by.extra));
+    if(!addMode)
+      f.push({ key: "mch", label: "المتجر يحتوي (اختياريّ) — رسالةُ البنك منه تنزل هنا. أكثر من متجر: افصل بفاصلة",
+               value: by.mch !== undefined ? by.mch : (x.mch || ""), ph: "مثال: STC" });
     if(t === "inst")
       f.push({ key: "total", label: "إجمالي المشتَرى (يُقسَّم على الأشهر)",
                type: "number",
@@ -7037,8 +7049,9 @@ padding:10px 15px;border-top:1px solid var(--line)}
       { key: "cls", label: "التصنيف", type: "select", value: cls,
         options: CLASSES.map(function(y){ return { v: y.k, n: y.n }; }) },
       { key: "type", label: "النوع", type: "select", value: t, rerender: true,
-        options: TYPES.map(function(y){
-          return { v: y.k, n: y.i + " " + y.n + " — " + y.d }; }) }
+        options: typeOpts(t) },
+      { key: "wp", label: "حدُّ تنبيه — ٪ من دخل الشهر (اختياريّ)، مثل 10", type: "number", more: true,
+        value: by.wp !== undefined ? by.wp : (num(c.wp) || "") }
     ].concat(typeExtra(t, c, by.extra));
   }
 
@@ -7202,6 +7215,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
         if(by.acct) c2.acct = by.acct; else delete c2.acct;
         if(by.cards !== undefined) setCards(c2, by.cards);
         if(by.wk !== undefined){ var w = money(by.wk); if(w > 0) c2.wk = w; else delete c2.wk; }
+        if(by.wp !== undefined){ var wp = num(by.wp); if(wp > 0 && wp < 100) c2.wp = wp; else delete c2.wp; }
         c2.cls = by.cls;
         applyType(c2, by.type, by.extra);
         if(by.every !== undefined && num(by.every) > 0) c2.every = Math.round(num(by.every));
@@ -7233,6 +7247,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
         applyType(x, by.type, by.extra);
         if(by.every !== undefined && num(by.every) > 0) x.every = Math.round(num(by.every));
         if(by.due !== undefined){ if(by.due) x.due = String(by.due).trim(); else delete x.due; }
+        if(by.mch !== undefined){ var mc = String(by.mch).trim(); if(mc) x.mch = mc; else delete x.mch; }
         if(by.span === "one"){ x.from = ui.month; x.until = ui.month; delete x.off; }
         else if(by.span === "off"){ x.off = true; delete x.from; delete x.until; }
         else { delete x.from; delete x.until; delete x.off; }
@@ -8124,9 +8139,23 @@ padding:10px 15px;border-top:1px solid var(--line)}
     state.cats.forEach(function(c){ if(!hit && !c.hidden && (c.cards || []).indexOf(String(n)) >= 0) hit = c; });
     return hit;
   }
+  function subHit(x, who){
+    if(!x || !x.mch || !who) return false;
+    var w = String(who).toLowerCase();
+    return String(x.mch).split(/[,،]/).some(function(t){
+      t = t.trim().toLowerCase(); return t.length >= 2 && w.indexOf(t) >= 0; });
+  }
+  function smsSubFor(ck, who){
+    var c = catOf(ck), hit = "";
+    ((c && c.subs) || []).forEach(function(x){ if(!hit && !x.off && subHit(x, who)) hit = x.id; });
+    return hit;
+  }
   function smsCat(r){
     var bc = catByCard(r.card) || catByCard(r.account);
     if(bc) return bc.k;
+    var sc = "";
+    visibleCats().forEach(function(c){ if(!sc && smsSubFor(c.k, r.merchant)) sc = c.k; });
+    if(sc) return sc;
     var rules = state.smsRules || {}, k = smsKey(r.merchant);
     if(k && rules[k] && catOf(rules[k])) return rules[k];
     var f = SMS.suggestFund(r.merchant);
@@ -8191,6 +8220,8 @@ padding:10px 15px;border-top:1px solid var(--line)}
     if(!state.smsRules) state.smsRules = {};
     var who = x.r.merchant || x.r.to || "";
     var rec = { id: uid(), c: ck, a: x.a, t: who, d: x.d };
+    var sid = smsSubFor(ck, x.r.merchant);
+    if(sid) rec.s = sid;
     if(trackSrc()){
       var aid = spendAcct(catOf(ck), "");
       if(aid && acctOf(aid)) rec.acct = aid;
@@ -8730,7 +8761,22 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       }
       var gap = money(proj - avail);
       var st = bal < 0 ? "bad" : (gap > 0.5 ? "warn" : "ok");
-      rows.push({ c: c, avail: avail, out: out, bal: bal, proj: proj, gap: gap, st: st });
+      var wl = num(c.wp) > 0 ? money(income(k) * num(c.wp) / 100) : 0, wn = "";
+      if(wl > 0){
+        if(out > wl){ wn = "تعدّى " + c.wp + "٪ من دخلك"; if(st === "ok") st = "warn"; }
+        else if(out >= wl * 0.75) wn = "قرّب من حدّ " + c.wp + "٪";
+      }
+      var subs = [];
+      (c.subs || []).forEach(function(x){
+        if(x.off) return;
+        var sp2 = 0;
+        ((state.months[k] || {}).items || []).forEach(function(it){
+          if(it.c === c.k && it.s === x.id) sp2 += num(it.a); });
+        var pl2 = money(subPlanOf(c, x, k));
+        if(pl2 <= 0 && sp2 <= 0) return;
+        subs.push({ x: x, plan: pl2, out: money(sp2), bal: money(pl2 - sp2) });
+      });
+      rows.push({ c: c, avail: avail, out: out, bal: bal, proj: proj, gap: gap, st: st, subs: subs, wn: wn });
     });
     var RANK = { bad: 0, warn: 1, ok: 2 };
     rows.sort(function(a, b){ return (RANK[a.st] - RANK[b.st]) || (b.avail - a.avail); });
@@ -8749,7 +8795,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var c = r.c, p = r.avail > 0 ? Math.min(1, r.proj / r.avail) : 1;
       var col = r.st === "ok" ? "var(--ok)" : (r.st === "warn" ? "var(--gold)" : "var(--warn)");
       var stTxt = r.st === "bad" ? ("تجاوز " + fmt(-r.bal))
-                : r.st === "warn" ? ("بيعجز " + fmt(r.gap))
+                : r.gap > 0.5 ? ("بيعجز " + fmt(r.gap))
+                : r.st === "warn" ? "تعدّى حدّه"
                 : (F.cur && r.avail - r.proj >= 1 ? "يفضل " + fmt(r.avail - r.proj) : "ماشي");
       return '<tr><td><span class="fn"><span class="ic" style="background:' + c.c + '22;color:' + c.c + '">'
         + iconOf(c) + '</span>' + esc(c.n)
@@ -8761,8 +8808,16 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + fmt(r.avail) + '</s></span><span class="track"><i style="width:' + (p * 100).toFixed(1)
         + '%;background:' + col + '"></i></span></span></td>'
         + '<td><span class="st ' + r.st + '">' + esc(stTxt) + '</span>'
-        + (r.st !== "ok" && F.cur ? ' <button class="mini" data-envback="' + esc(c.k) + '">غطّه</button>' : '')
-        + '</td></tr>';
+        + (r.wn ? '<span class="hint" style="display:block;font-size:11px;color:var(--gold)">' + esc(r.wn) + '</span>' : '')
+        + ((r.bal < 0 || r.gap > 0.5) && F.cur ? ' <button class="mini" data-envback="' + esc(c.k) + '">غطّه</button>' : '')
+        + '</td></tr>'
+        + r.subs.map(function(u){
+            return '<tr class="fsub"><td><span class="fn">' + esc(u.x.n)
+              + (u.x.mch ? ' <s style="text-decoration:none;color:var(--ink-3);font-weight:400;font-size:11px">'
+                  + esc(u.x.mch) + '</s>' : '') + '</span></td>'
+              + '<td class="c-av">' + fmt(u.plan) + '</td><td class="c-out">' + fmt(u.out) + '</td>'
+              + '<td' + (u.bal < 0 ? ' class="neg"' : '') + '>' + fmt(u.bal) + '</td><td></td><td></td></tr>';
+          }).join("");
     }).join("");
     h += '</tbody></table></div>';
     if(F.cur && nBad) h += '<div class="hint" style="margin:6px 4px 0">«غطّه» يضيف للصندوق مبلغاً لهذا الشهر'
@@ -13994,7 +14049,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         fields: [{ label: "اسم البند", value: "", ph: "اكتب الاسم" },
                  { label: "رمز تعبيري (اختياري)", value: "•" },
                  { label: "النوع", type: "select", value: "var",
-                   options: TYPES.map(function(y){ return { v: y.k, n: y.i + " " + y.n + " — " + y.d }; }) },
+                   options: typeOpts("var") },
                  { label: "المبلغ الشهري", type: "number", value: "" }],
         ok: "أضف",
         onOk: function(v){
@@ -15944,7 +15999,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+53";
+  var APP_VERSION = "0.2-beta+54";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
