@@ -290,7 +290,7 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
 .act{padding:8px 12px;font-size:13px}
 .mini{padding:4px 12px;font-size:11px}
 .act:hover,.mini:hover{border-color:var(--accent);color:var(--accent)}
-.act.solid{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.act.solid{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 
 .item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
@@ -1947,6 +1947,37 @@ select.nx-in{flex:none;font-size:14px}
 .nx-drfoot{margin-top:16px;position:sticky;bottom:-18px;background:var(--bg);padding:10px 0 14px}
 .nx-btn.g{background:var(--card-2);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 @media (prefers-reduced-motion:reduce){ .nx-drawer{animation:none} }
+.nx-gh{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px 60px;gap:4px;align-items:center;
+  padding:9px 15px;background:var(--card-2);border-bottom:1px solid var(--line);
+  font:600 12.5px "Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2,var(--ink))}
+.nx-gh span:not(:first-child){text-align:end;font-variant-numeric:tabular-nums}
+.nx-gh .neg{color:var(--warn)}
+@media (min-width:1180px){.nx-gh{grid-template-columns:minmax(0,1fr) 92px 92px 96px}}
+.v-plan .ptab.head{font:600 11.5px "Readex Pro","IBM Plex Sans Arabic",sans-serif;
+  letter-spacing:0;color:var(--muted);background:var(--card)}
+.v-plan .ptab.tap{transition:background .12s}
+.v-plan .ptab.tap:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.v-plan .ptab .pi{border-radius:9px}
+.v-plan .sortbar .chip.on,.v-plan .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.v-plan .subrow{padding-inline-start:30px}
+@media (min-width:1180px){
+  .colwrap.setwrap{grid-template-columns:270px minmax(0,1fr)}
+}
+.v-set .mstrip2{display:none}
+@media (max-width:859px){
+  .topbar{flex-wrap:nowrap;align-items:center;gap:10px;padding-top:6px}
+  .topbar .htxt{flex:1 1 auto;min-width:0}
+  .topbar .brand{font-size:22px;line-height:1.2}
+  .topbar .hsub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .tact{flex:0 0 auto;gap:6px;flex-wrap:nowrap}
+  .topbar .tact .btnpri{display:none}
+  .topbar .mnav{height:38px;padding:0 4px}
+  .topbar .mnav .lbl{font-size:13px;padding:0 4px}
+  .topbar .mnav button{width:28px;height:28px}
+  .topbar .syncdot,.topbar .gear{width:38px;height:38px}
+  .mstrip2{margin-top:2px}
+  .mstrip2 button,.mstrip2 .mpill{min-height:34px}
+}
 .ftab .neg{color:var(--warn)}
 .payrev{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .payrev summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
@@ -2663,7 +2694,7 @@ select.nx-in{flex:none;font-size:14px}
   var ui = { month: null, cat: null, sub: null, tab: "dash", open: {},
              openBank: {}, openAcct: {}, showArch: false,
              acctQ: "", hideZero: false, showArchAcct: false, year: null, openEnv: {},
-             spendMode: "quick", openQ: {}, openGoal: {}, sort: "manual", zopen: false, openLog: {},
+             spendMode: "quick", openQ: {}, openGoal: {}, sort: "grp", zopen: false, openLog: {},
              openInv: {}, stripYear: null, jumpTo: null, ledger: "plan", setSec: 0, planLayer: null, showPrev: false, repN: 6, flash: null, invLog: {}, invMv: {}, invSet: {}, zakHide: false, logPage: 0, logAll: false };
   var PALETTE = ["#E2703A","#3E8E7E","#4C3AE3","#2F80ED","#B4542B","#C2407A","#7A5AF8",
                  "#D9A227","#0F7355","#B4342B","#1F7A8C","#8E44AD","#16A085","#8A92A0"];
@@ -3150,13 +3181,25 @@ select.nx-in{flex:none;font-size:14px}
     return visibleCats().filter(function(c){ return !isInvCat(c); });
   }
 
-  var SORTS = [{ k: "manual", n: "ترتيبك" }, { k: "amount", n: "الأكبر" },
+  var SORTS = [{ k: "grp", n: "النوع" }, { k: "manual", n: "ترتيبك" }, { k: "amount", n: "الأكبر" },
                { k: "left", n: "الأقلّ تبقّياً" }, { k: "cls", n: "التصنيف" }];
   var CLS_ORDER = { need: 0, duty: 1, want: 2 };
-  function sortMode(){ return ui.sort || "manual"; }
+  function sortMode(){ return ui.sort || "grp"; }
+  function nxGrp(c){
+    return (typeOf(c) === "var" && !(c.subs || []).some(function(x){
+      return !x.off && typeOf(x) !== "var"; })) ? "var" : "fix";
+  }
   function orderedCats(mk){
     var list = catRows().slice(), m = sortMode();
     if(m === "manual") return list;
+    if(m === "grp"){
+      var ix = {};
+      list.forEach(function(c, i){ ix[c.k] = i; });
+      return list.sort(function(a, b){
+        var d = (nxGrp(a) === "fix" ? 0 : 1) - (nxGrp(b) === "fix" ? 0 : 1);
+        return d || (ix[a.k] - ix[b.k]);
+      });
+    }
     var A = actuals(mk), av = {}, lf = {};
     list.forEach(function(c){
       av[c.k] = effPlan(c, mk);
@@ -7832,7 +7875,7 @@ select.nx-in{flex:none;font-size:14px}
     var k = ui.month, t = ui.tab || "dash";
     var inc = income(k), sp = actuals(k).sum, left = inc - sp;
     var N = { dash:"اليوم", rep:"التقارير", year:"السنة", plan:"الخطة", env:"أرصدة البنود",
-              spend:"المصروف", accts:"الحسابات", inv:"الاستثمار", set:"الإعدادات" };
+              spend:"المصروف", accts:"مالي", inv:"الاستثمار", set:"الإعدادات", wish:"الأمنيات" };
     var sub = "";
     if(t === "year"){
       var Y = yearSum(curYear());
@@ -11172,7 +11215,25 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       return arr.filter(function(c){ return layerOf(c, k) === LAY; });
     };
     var SP = splitZero(orderedCats(k), k);
-    h += CATF(SP.live.concat(ui.zopen ? SP.zero : [])).map(function(c){
+    var _gl = CATF(SP.live.concat(ui.zopen ? SP.zero : [])), _gp = null, _gs = { fix: [0, 0], var: [0, 0] };
+    var _gOn = sortMode() === "grp";
+    if(_gOn) _gl.forEach(function(c){
+      var g = nxGrp(c), a = catPlan(c, k) + carryOf(c, k);
+      _gs[g][0] += a; _gs[g][1] += a - (ACT.by[c.k] || 0);
+    });
+    h += _gl.map(function(c){
+      var _gh = "";
+      if(_gOn && nxGrp(c) !== _gp){
+        _gp = nxGrp(c);
+        var _gv = _gs[_gp];
+        _gh = '<div class="nx-gh"><span>' + (_gp === "fix" ? "التزامات" : "متغيّر")
+          + '</span><span class="num">' + fmt(_gv[0]) + '</span><span></span>'
+          + '<span class="num ' + (_gv[1] < 0 ? "neg" : "") + '">'
+          + (_gp === "fix" ? "" : fmt(_gv[1])) + '</span></div>';
+      }
+      return _gh + _nxRow(c);
+    }).join("");
+    function _nxRow(c){
       var tot = catPlan(c, k), open = !!ui.open[c.k], subs = catBranches(c);
       var cry = carryOf(c, k), avail = tot + cry;
       var sp = ACT.by[c.k] || 0, left = avail - sp;
@@ -11273,7 +11334,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           + '</div></div>';
       }
       return s;
-    }).join("");
+    }
     if((state.invest || []).length && (!LAY || LAY === "save")){
       var pcap = invCap(k), pused = invMonthly();
       h += '<div class="ptab head" style="position:static">'
@@ -16939,7 +17000,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+62";
+  var APP_VERSION = "0.2-beta+63";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
