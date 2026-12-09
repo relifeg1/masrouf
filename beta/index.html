@@ -1818,6 +1818,19 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .chg.flat{background:var(--card-2);color:var(--ink-3)}
 .epanel{background:var(--card-2);border-bottom:1px solid var(--line);padding:12px 16px 16px}
 .eled{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.ftab{width:100%;border-collapse:collapse;font-size:13px}
+.ftab th{font-size:11px;color:var(--ink-3);font-weight:500;padding:6px 8px;text-align:center;white-space:nowrap}
+.ftab th:first-child,.ftab td:first-child{text-align:right}
+.ftab td{padding:9px 8px;text-align:center;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ftab .fn{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.ftab .fn .ic{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;font-size:13px}
+.ftab .pj{display:flex;flex-direction:column;gap:4px;min-width:120px}
+.ftab .pj .track{height:5px;border-radius:3px;background:var(--line);overflow:hidden;display:block}
+.ftab .pj .track i{display:block;height:100%;border-radius:3px}
+.ftab .st{font-size:12px;font-weight:600}
+.ftab .st.ok{color:var(--ok)} .ftab .st.warn{color:var(--gold)} .ftab .st.bad{color:var(--warn)}
+.ftab .neg{color:var(--warn)}
+.fwrap{overflow-x:auto}
 .eled th{font-size:10px;color:var(--ink-3);font-weight:500;padding:4px 4px;text-align:center;
   border-bottom:1px solid var(--line)}
 .eled th:first-child{text-align:right}
@@ -8620,8 +8633,62 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     cut("links");
 
     PART.mig = migCard();
-    return ["mig","act","spend","recon","alert","recent","plan","links"]
+    PART.funds = fundsCard(k);
+    return ["mig","act","spend","recon","alert","funds","recent","links"]
       .map(function(nm){ return PART[nm] || ""; }).join("");
+  }
+
+  function fundRows(k){
+    var A = actuals(k), W = dayWindow(k);
+    var leftFrac = W.cur ? Math.max(0, (W.days - W.gone) / W.days) : 0;
+    var rows = [];
+    visibleCats().forEach(function(c){
+      if(isInvCat(c)) return;
+      var avail = effPlan(c, k), out = money(A.by[c.k] || 0), bal = money(avail - out);
+      if(avail <= 0 && out <= 0) return;
+      var proj = out;
+      if(W.cur){
+        if(typeOf(c) === "var") proj = money(out + catAvg(c.k, 3) * leftFrac);
+        else proj = Math.max(out, money(catPlan(c, k)));
+      }
+      var gap = money(proj - avail);
+      var st = bal < 0 ? "bad" : (gap > 0.5 ? "warn" : "ok");
+      rows.push({ c: c, avail: avail, out: out, bal: bal, proj: proj, gap: gap, st: st });
+    });
+    var RANK = { bad: 0, warn: 1, ok: 2 };
+    rows.sort(function(a, b){ return (RANK[a.st] - RANK[b.st]) || (b.avail - a.avail); });
+    return { rows: rows, cur: W.cur };
+  }
+  function fundsCard(k){
+    var F = fundRows(k);
+    if(!F.rows.length) return "";
+    var nBad = F.rows.filter(function(r){ return r.st !== "ok"; }).length;
+    var h = '<div class="sec"><h2>' + (F.cur ? "صناديق الصرف حتى الراتب" : "صناديق الصرف — " + esc(mName(k))) + '</h2>'
+      + '<span class="hint">' + (F.cur ? "المتوقَّع = صرفك للحين + متوسّط ما بقي من الشهر"
+                                        : "كيف انتهى كلُّ صندوق") + '</span></div>'
+      + '<div class="card fwrap"><table class="ftab"><thead><tr><th>الصندوق</th><th>متاح</th><th>صُرف</th>'
+      + '<th>الرصيد</th><th>' + (F.cur ? "المتوقَّع لين الراتب" : "النهاية") + '</th><th>الحالة</th></tr></thead><tbody>';
+    h += F.rows.map(function(r){
+      var c = r.c, p = r.avail > 0 ? Math.min(1, r.proj / r.avail) : 1;
+      var col = r.st === "ok" ? "var(--ok)" : (r.st === "warn" ? "var(--gold)" : "var(--warn)");
+      var stTxt = r.st === "bad" ? ("تجاوز " + fmt(-r.bal))
+                : r.st === "warn" ? ("بيعجز " + fmt(r.gap))
+                : (F.cur && r.avail - r.proj >= 1 ? "يفضل " + fmt(r.avail - r.proj) : "ماشي");
+      return '<tr><td><span class="fn"><span class="ic" style="background:' + c.c + '22;color:' + c.c + '">'
+        + iconOf(c) + '</span>' + esc(c.n) + '</span></td>'
+        + '<td>' + fmt(r.avail) + '</td><td>' + fmt(r.out) + '</td>'
+        + '<td' + (r.bal < 0 ? ' class="neg"' : '') + '>' + fmt(r.bal) + '</td>'
+        + '<td><span class="pj"><span>' + fmt(r.proj) + ' <s style="text-decoration:none;color:var(--ink-3);font-size:11px">من '
+        + fmt(r.avail) + '</s></span><span class="track"><i style="width:' + (p * 100).toFixed(1)
+        + '%;background:' + col + '"></i></span></span></td>'
+        + '<td><span class="st ' + r.st + '">' + esc(stTxt) + '</span>'
+        + (r.st !== "ok" && F.cur ? ' <button class="mini" data-envback="' + esc(c.k) + '">غطّه</button>' : '')
+        + '</td></tr>';
+    }).join("");
+    h += '</tbody></table></div>';
+    if(F.cur && nBad) h += '<div class="hint" style="margin:6px 4px 0">«غطّه» يضيف للصندوق مبلغاً لهذا الشهر'
+      + ' فقط، ولا يغيّر خطّته.</div>';
+    return h;
   }
 
   function viewTrends(k){
@@ -15798,7 +15865,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+50";
+  var APP_VERSION = "0.2-beta+51";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
