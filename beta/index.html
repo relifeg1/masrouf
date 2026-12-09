@@ -3562,17 +3562,24 @@ padding:10px 15px;border-top:1px solid var(--line)}
     return o;
   }
 
+  function smsLinked(){ return (state.smsSeen || []).length > 0; }
+  function fixViaSms(){
+    if(state.fixAuto === "on") return false;
+    if(state.fixAuto === "off") return true;
+    return smsLinked();
+  }
   function autoLines(mk){
+    var skipFix = fixViaSms();
     var out = [];
     state.cats.forEach(function(c){
       if(c.hidden) return;
       var t = typeOf(c);
       var own = (c.subs || []).length ? catFree(c, mk) : linePlan(c, mk, c.k);
-      if((t === "fix" || t === "inst") && own > 0)
+      if(((t === "fix" && !skipFix) || t === "inst") && own > 0)
         out.push({ c: c, s: null, a: own, n: c.n });
       (c.subs || []).forEach(function(x){
         var t2 = typeOf(x), kk = lineKey(c.k, x.id);
-        if((t2 === "fix" || t2 === "inst") && linePlan(x, mk, kk) > 0)
+        if(((t2 === "fix" && !skipFix) || t2 === "inst") && linePlan(x, mk, kk) > 0)
           out.push({ c: c, s: x, a: linePlan(x, mk, kk), n: c.n + " · " + x.n });
       });
     });
@@ -12951,7 +12958,13 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + (c.hidden ? " · مخفي" : "") + '</span></span>'
         + '<button class="mini" data-editcat="' + c.k + '">تعديل</button></div>';
     }).join("");
-    h += '<div style="padding:12px 15px"><button class="addbtn" data-addcat="1">+ بند مصروف جديد</button></div></div>';
+    h += '<div style="padding:12px 15px"><button class="addbtn" data-addcat="1">+ بند مصروف جديد</button></div>'
+      + mrow("تسجيلُ الثابت أوّل الشهر",
+             fixViaSms() ? "موقوف — رسائلُ البنك تسجّله حين يُخصم" + (state.fixAuto ? "" : " (لأنّك ربطت رسائلك)")
+                         : "يُسجَّل بنفسه أوّل الشهر" + (state.fixAuto ? "" : " (لا رسائل بنكٍ مربوطة)"),
+             '<span class="cmodes"><button class="mini' + (fixViaSms() ? "" : " on") + '" data-fixauto="on">يسجّله</button>'
+             + '<button class="mini' + (fixViaSms() ? " on" : "") + '" data-fixauto="off">من الرسائل</button></span>')
+      + '</div>';
 
     h += '<div class="sec"><h2>الأهداف</h2><span class="hint">' + state.goals.length + ' هدف</span></div><div class="card">';
     h += state.goals.map(function(g){
@@ -15191,6 +15204,9 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       save(); render();
     });
     on("[data-wizfixskip]", function(){ month(ui.month).setup = "fix"; save(); render(); });
+    on("[data-fixauto]", function(b){
+      state.fixAuto = b.getAttribute("data-fixauto"); save(); render();
+    });
     on("[data-autorec]", function(){
       var n = autoRecord(ui.month);
       toast(n ? ("سُجّلت " + arN(n, "عملية") + "") : "لا شيء لتسجيله");
@@ -15999,7 +16015,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+54";
+  var APP_VERSION = "0.2-beta+55";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
