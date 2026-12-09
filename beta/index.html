@@ -7024,6 +7024,8 @@ padding:10px 15px;border-top:1px solid var(--line)}
       { key: "cards", label: "بطاقاته — آخر ٤ أرقام (أكثر من بطاقة: افصل بفاصلة)", more: true,
         value: by.cards !== undefined ? by.cards : (c.cards || []).join("، "),
         ph: "مثال: 0880" },
+      { key: "wk", label: "حدٌّ أسبوعيّ (اختياريّ) — يتجدّد السبت، وينبّهك عند نصفه", type: "number", more: true,
+        value: by.wk !== undefined ? by.wk : (num(c.wk) || "") },
       { key: "goal", label: "يدّخر لهدف (اختياريّ)", type: "select", more: true,
         value: by.goal !== undefined ? by.goal : (c.goal || ""),
         options: [{ v: "", n: "— لا يدّخر لهدف —" }].concat(
@@ -7199,6 +7201,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
         else { delete c2.img; }
         if(by.acct) c2.acct = by.acct; else delete c2.acct;
         if(by.cards !== undefined) setCards(c2, by.cards);
+        if(by.wk !== undefined){ var w = money(by.wk); if(w > 0) c2.wk = w; else delete c2.wk; }
         c2.cls = by.cls;
         applyType(c2, by.type, by.extra);
         if(by.every !== undefined && num(by.every) > 0) c2.every = Math.round(num(by.every));
@@ -8670,8 +8673,46 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
 
     PART.mig = migCard();
     PART.funds = fundsCard(k);
-    return ["mig","act","spend","recon","alert","funds","recent","links"]
+    PART.week = (k === todayKey()) ? wkCard() : "";
+    return ["mig","act","week","spend","recon","alert","funds","recent","links"]
       .map(function(nm){ return PART[nm] || ""; }).join("");
+  }
+
+  function wkStart(){
+    var t = new Date(todayDate() + "T12:00:00");
+    t.setDate(t.getDate() - (t.getDay() + 1) % 7);
+    var m = t.getMonth() + 1, d = t.getDate();
+    return t.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
+  }
+  function wkSpent(c){
+    var a = wkStart(), b = todayDate(), sum = 0, mk0 = a.slice(0, 7);
+    Object.keys(state.months).forEach(function(k){
+      if(k < shift(mk0, -1)) return;
+      (state.months[k].items || []).forEach(function(it){
+        var d = String(it.d || "").slice(0, 10);
+        if(it.c === c.k && d >= a && d <= b) sum += num(it.a);
+      });
+    });
+    return money(sum);
+  }
+  function wkCard(){
+    var L = visibleCats().filter(function(c){ return num(c.wk) > 0; });
+    if(!L.length) return "";
+    return L.map(function(c){
+      var lim = num(c.wk), sp = wkSpent(c), left = money(lim - sp), p = Math.min(1, sp / lim);
+      var st = sp > lim ? "bad" : (sp >= lim / 2 ? "warn" : "ok");
+      var col = st === "ok" ? "var(--ok)" : (st === "warn" ? "var(--gold)" : "var(--warn)");
+      var note = st === "bad" ? ("تجاوزت الحدّ بـ" + fmt(sp - lim) + " — خفّف لين السبت")
+               : st === "warn" ? "وصلت نصّ حدّك — باقي " + fmt(left) + " لين السبت"
+               : "ماشي — صرفت " + fmt(sp) + " من " + fmt(lim);
+      return '<div class="card wkcard"><div class="ch" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><b>' + iconOf(c) + ' ' + esc(c.n) + ' هالأسبوع</b>'
+        + '<span class="hint">الحدّ ' + fmt(lim) + ' · يتجدّد السبت</span></div>'
+        + '<div style="display:flex;align-items:baseline;gap:8px;margin:6px 0"><b style="font-size:22px;color:' + col + '">'
+        + fmt(Math.max(0, left)) + '</b><span class="hint">باقي لك</span></div>'
+        + '<span class="track" style="display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden">'
+        + '<i style="display:block;height:100%;width:' + (p * 100).toFixed(1) + '%;background:' + col + '"></i></span>'
+        + '<div class="hint" style="margin-top:6px;color:' + (st === "ok" ? "var(--ink-3)" : col) + '">' + esc(note) + '</div></div>';
+    }).join("");
   }
 
   function fundRows(k){
@@ -15903,7 +15944,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+52";
+  var APP_VERSION = "0.2-beta+53";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
