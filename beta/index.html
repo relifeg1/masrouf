@@ -7479,10 +7479,36 @@ padding:10px 15px;border-top:1px solid var(--line)}
         + '<li><span>الادّخار والاستثمار</span><span class="dv">' + fmt(S.save) + '</span></li>'
         + '<li><span><b>' + (S.sur < 0 ? "خطّتُك أكبر من دخلك بـ" : "غيرُ موزَّع") + '</b></span>'
         + '<span class="dv' + (S.sur < 0 ? " neg" : "") + '">' + fmt(Math.abs(S.sur)) + '</span></li></ul>'
+        + paySugHtml(k)
         + '<div class="acts"><button class="act solid" data-wizend="1">شهرُك جاهز ✓</button>'
         + '<button class="act" data-tab="plan">راجع الخطّة</button></div>';
     }
     return h + '</div>';
+  }
+  function paySuggest(mk){
+    if(doneMonths().length < 2) return [];
+    var out = [];
+    visibleCats().forEach(function(c){
+      if(isInvCat(c) || typeOf(c) !== "var" || c.off) return;
+      var p = money(catPlan(c, mk)), a = catAvg(c.k, 3);
+      if(!(a > 0) && !(p > 0)) return;
+      var sug = Math.max(Math.round(a / 10) * 10, money(subsSum(c, mk)));
+      if(Math.abs(sug - p) < Math.max(30, p * 0.1)) return;
+      out.push({ c: c, p: p, s: sug });
+    });
+    return out.sort(function(x, y){ return Math.abs(y.s - y.p) - Math.abs(x.s - x.p); }).slice(0, 8);
+  }
+  function paySugHtml(mk){
+    var L = paySuggest(mk);
+    if(!L.length) return "";
+    return '<p style="margin-top:12px"><b>اقتراحٌ لصناديقك</b> — من صرفك في آخر ثلاثة أشهر. عدّل الرقم إن شئت ثمّ اعتمده.</p>'
+      + '<ul class="dlist">' + L.map(function(x){
+          return '<li><span>' + esc(iconOf(x.c) + " " + x.c.n)
+            + ' <span class="hint">خطّتُه ' + fmt(x.p) + '</span></span>'
+            + '<span class="dv"><input class="ni" type="number" inputmode="numeric" style="width:90px" data-paysug="'
+            + esc(x.c.k) + '" value="' + x.s + '"></span></li>';
+        }).join("") + '</ul>'
+      + '<div class="acts"><button class="act" data-payapply="' + mk + '">اعتمد المقترح</button></div>';
   }
   function wizFixed(){
     if(monthSetup() !== "fix") return "";
@@ -15204,6 +15230,20 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       save(); render();
     });
     on("[data-wizfixskip]", function(){ month(ui.month).setup = "fix"; save(); render(); });
+    on("[data-payapply]", function(b){
+      var mk = b.getAttribute("data-payapply"), own = planOwn(mk), n = 0;
+      q("[data-paysug]").forEach(function(el){
+        var c = catOf(el.getAttribute("data-paysug"));
+        if(!c) return;
+        var v = Math.max(money(el.value), money(subsSum(c, mk)));
+        var old = own ? rawP(c, mk, c.k) : num(c.p);
+        if(Math.abs(v - num(old)) < 0.005) return;
+        if(own) setP(mk, c.k, v); else c.p = v;
+        logAmt(mk, c.k, "", old, v, "plan"); n++;
+      });
+      save(); render();
+      toast(n ? ("عُدّلت خطّةُ " + arN(n, "صندوق")) : "لا تغيير");
+    });
     on("[data-fixauto]", function(b){
       state.fixAuto = b.getAttribute("data-fixauto"); save(); render();
     });
@@ -16015,7 +16055,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+55";
+  var APP_VERSION = "0.2-beta+56";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
