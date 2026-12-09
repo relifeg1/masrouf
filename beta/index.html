@@ -2035,6 +2035,29 @@ select.nx-in{flex:none;font-size:14px}
 .v-year td,.v-year .num,.v-inv .pv,.v-wish .num{font-variant-numeric:tabular-nums}
 .wfab{background:var(--accent);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 45%,transparent)}
 .subtabs [role="tab"][aria-selected="true"],.subtabs button.on{color:var(--accent)}
+.wsched{padding:14px 16px;margin-bottom:14px}
+.wsched h2,.zk2 h2,.ytab h2{font:700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0}
+.wsched .wsr{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.wsched .wsr:first-of-type{border-top:0}
+.wsched .wsr .f1{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.wsched .wsr1{display:flex;justify-content:space-between;gap:8px}
+.wsched .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:var(--card-2);font:600 12px "Readex Pro",sans-serif;color:var(--muted)}
+.wsched .hint{font-size:12px}
+.zk2{display:grid;gap:14px;margin-bottom:14px}
+@media (min-width:860px){.zk2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.zk2 .zpick{padding:14px 16px}
+.zk2 .zpr{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.zk2 .zpr input{width:20px;height:20px;accent-color:var(--accent)}
+.zk2 .zpr .f1{flex:1}
+.zk2 .zbig .zgrid{grid-template-columns:1fr}
+.zk2 .zbig .zrow.big .zv{font:700 34px "Readex Pro",sans-serif;color:var(--accent)}
+.nx-k4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media (min-width:860px){.nx-k4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ytab{padding:12px 14px;margin-bottom:14px}
+.ytab tr.yz td{opacity:.6}
+.ytab .ptrack{display:block;height:8px;border-radius:4px;background:var(--card-2);overflow:hidden}
+.ytab .ptrack i{display:block;height:100%;border-radius:4px}
 .ftab .neg{color:var(--warn)}
 .payrev{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .payrev summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
@@ -4261,7 +4284,15 @@ select.nx-in{flex:none;font-size:14px}
     if(!state.invest || !state.invest.length) return "";
     return '<div class="sec"><h2>زكاةُ مالك المستثمَر</h2>'
       + '<span class="hint">حاسبةٌ على اختيارك — لا فتوى</span></div>'
-      + '<div class="card' + (z.due ? " zdue" : "") + '" style="padding:14px 16px">'
+      + '<div class="zk2"><div class="card zpick"><div class="nx-ch"><h2 class="nx-h">ما يدخل وعاءها</h2>'
+      + '<span class="hint">اختر المحافظ</span></div>'
+      + (state.invest || []).filter(function(v){ return !v.arch; }).map(function(v){
+          return '<label class="zpr"><input type="checkbox" data-invzakc="' + v.id + '"'
+            + (invZak(v) ? " checked" : "") + '><span class="f1">' + esc(v.n) + '</span>'
+            + '<span class="num">' + fmt(invVal(v)) + '</span></label>';
+        }).join("")
+      + '</div>'
+      + '<div class="card zbig' + (z.due ? " zdue" : "") + '" style="padding:14px 16px">'
       + '<div class="zrow"><span class="zl">الوعاء</span>'
       + '<b class="zv">' + fmt(z.pot) + '</b>'
       + '<s class="zs">' + n + ' من محافظك وسمتَها بالزكاة</s></div>'
@@ -4294,7 +4325,7 @@ select.nx-in{flex:none;font-size:14px}
                            : ""))
       + 'وأحكامُ الزكاة يختلف فيها أهلُ العلم — فالوسمُ والحسابُ '
       + 'على اختيارك، والإخراجُ بيدك.</div>'
-      + '</div>';
+      + '</div></div>';
   }
   function invStale(){
     return (state.invest || []).filter(function(v){
@@ -10856,6 +10887,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + kpi("◇", "ok", "ما بقي الآن", fmt(R.now), "", "وبه تشتري اليوم")
       + '</div>';
 
+    h += wishSched(k, live, R);
+
     var rdy = wishReady(k);
     if(rdy.length){
       h += '<div class="card wrdy"><div class="row">'
@@ -11159,6 +11192,35 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
 
   function viewWish(){
     return wishHTML(ui.month);
+  }
+  function wishSched(k, live, R){
+    if(!live.length) return "";
+    var OL = outlook(k, 36), sp = 0, n6 = Math.min(6, OL.length);
+    for(var i = 0; i < n6; i++) sp += OL[i].sur;
+    sp = Math.round(sp / (n6 || 1));
+    var now = Math.max(0, R.now), cum = 0;
+    var rows = live.map(function(w, j){
+      var need = Math.max(0, wishPrice(w) - wishGot(w));
+      cum += need;
+      var when = "";
+      if(cum <= now) when = "تقدر عليها الآن";
+      else {
+        var hit = null;
+        for(var t = 0; t < OL.length; t++) if(now + OL[t].cum >= cum){ hit = OL[t]; break; }
+        when = hit ? "تقدر عليها " + esc(mName(hit.k)) : "أبعد من ثلاث سنين بخطّتك الحالية";
+      }
+      var short = need - now;
+      return '<div class="wsr"><span class="av">' + (j + 1) + '</span>'
+        + '<span class="f1"><span class="wsr1"><b>' + (w.e || "🎁") + ' ' + esc(w.n) + '</b>'
+        + '<b class="num">' + fmt(wishPrice(w)) + '</b></span>'
+        + '<s class="hint">' + when
+        + (short > 0 ? ' · لو اشتريتها اليوم تأخذ ' + fmt(short) + ' من صناديقك' : (j ? "" : ' · من «بلا وجهة»'))
+        + '</s></span>'
+        + '<button class="chip sm" data-wbuy="' + w.id + '">اشتريتها</button></div>';
+    }).join("");
+    return '<div class="card wsched"><div class="nx-ch"><h2 class="nx-h">جدول الشراء</h2>'
+      + '<span class="hint">يفضل لك في المتوسّط ' + fmt(sp) + ' شهرياً</span></div>'
+      + rows + '</div>';
   }
 
 
@@ -13462,7 +13524,20 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var d = r.inc - r.exp;
       if(bestV === null || d > bestV){ bestV = d; bestM = r; }
     });
-    h += '<div class="kpis">'
+    var savOf = function(mk){
+      var t = 0, dm = distMap(mk);
+      Object.keys(dm).forEach(function(q){ if(/^[gi]:/.test(q)) t += num(dm[q]); });
+      return money(t);
+    };
+    var YS = 0;
+    Y.rows.forEach(function(r){ if(r.live && !r.ahead) YS += savOf(r.k); });
+    h += '<div class="nxv nx-k4 spanall">'
+      + nxKpi("دخل السنة", fmt(Y.inc), '<span class="hint">' + arN(Y.months, "شهر") + '</span>')
+      + nxKpi("صرف السنة", fmt(Y.exp), '<span class="hint">متوسط ' + fmt(Math.round(Y.exp / (Y.months || 1))) + '</span>')
+      + nxKpi("ادّخرت", fmt(YS), '<span class="hint">أهداف ومحافظ</span>', "pos")
+      + nxKpi("ما تبقّى", fmt(Y.net), '<span class="hint">' + (Y.inc > 0 ? Math.round(Y.rate * 100) + "٪ من الدخل" : "—") + '</span>', Y.net < 0 ? "neg" : "")
+      + '</div>';
+    if(false) h += '<div class="kpis">'
       + kpi("◈", "accent", "دخل السنة", fmt(Y.inc), "",
             arN(Y.months, "شهر") + " · متوسط " + fmt(Math.round(Y.inc / (Y.months || 1))))
       + kpi("↓", "warn", "صُرف", fmt(Y.exp), "",
@@ -13486,11 +13561,28 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
 
     var mx = 1;
     Y.rows.forEach(function(r){ mx = Math.max(mx, r.inc, r.exp); });
-    h += '<div class="sec"><h2>شهور ' + esc(y) + '</h2><span class="hint">دخل ومصروف كل شهر</span></div>'
-      + '<div class="card">'
-      + '<div class="ylegend"><span><i style="background:var(--ok)"></i>الدخل</span>'
-      + '<span><i style="background:var(--warn)"></i>المصروف</span></div>';
-    h += Y.rows.map(function(r){
+    h += '<div class="card ytab spanall"><div class="nx-ch"><h2 class="nx-h">شهور ' + esc(y) + '</h2>'
+      + '<span class="hint">اضغط شهراً لتفتحه</span></div><div class="nx-scroll"><table class="nx-tbl">'
+      + '<thead><tr><th>الشهر</th><th class="e">الدخل</th><th class="e">الصرف</th><th class="e">ادّخرت</th>'
+      + '<th class="e">فضل</th><th style="width:30%">نتيجة الشهر</th></tr></thead><tbody>'
+      + Y.rows.map(function(r){
+          var nm = esc(mName(r.k).split(" ")[0]);
+          if(!r.live || r.ahead)
+            return '<tr class="yz"><td><b>' + nm + '</b></td><td class="e num hint">'
+              + (r.live ? fmt(r.inc) : "—") + '</td><td class="e hint">—</td><td class="e hint">—</td>'
+              + '<td class="e hint">—</td><td class="hint">' + (r.live ? "قادم" : "لم يُسجَّل") + '</td></tr>';
+          var lf = r.inc - r.exp, sv = savOf(r.k);
+          var w = r.inc > 0 ? Math.max(0, Math.min(100, Math.abs(lf) / r.inc * 300)) : 0;
+          return '<tr class="tap" data-gomonth="' + r.k + '"><td><b>' + nm + '</b>'
+            + (r.k === thisM ? ' <span class="chip w sm">جارٍ</span>' : '') + '</td>'
+            + '<td class="e num">' + fmt(r.inc) + '</td><td class="e num">' + fmt(r.exp) + '</td>'
+            + '<td class="e num pos">' + fmt(sv) + '</td>'
+            + '<td class="e num' + (lf < 0 ? " neg" : "") + '">' + (lf >= 0 ? "‎+" : "‎−") + fmt(Math.abs(lf)) + '</td>'
+            + '<td><span class="ptrack"><i style="width:' + w.toFixed(0) + '%;background:'
+            + (lf < 0 ? "var(--warn)" : "var(--ok)") + '"></i></span></td></tr>';
+        }).join("")
+      + '</tbody></table></div></div>';
+    if(false) h += Y.rows.map(function(r){
       if(!r.live || r.ahead)
         return '<div class="yrow empty"><span class="ym">' + esc(mName(r.k).split(" ")[0]) + '</span>'
           + '<span style="font-size:11.5px;color:var(--ink-3)">'
@@ -13506,7 +13598,6 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + (r.net >= 0 ? "‎+" : "‎−") + fmt(Math.abs(r.net))
         + '<s>' + fmt(r.inc) + ' / ' + fmt(r.exp) + '</s></span></div>';
     }).join("");
-    h += '</div>';
 
     h += ledgerGrid(y);
 
@@ -15859,6 +15950,12 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     on("[data-mighide]", function(){
       state.migHide = true; toast("تجده في الإعدادات متى شئت"); save(); render();
     });
+    ch("[data-invzakc]", function(el){
+      var v = byId(state.invest, el.getAttribute("data-invzakc"));
+      if(!v) return;
+      v.zak = !!el.checked;
+      save(); render();
+    });
     ch("[data-invzak]", function(el){
       var v = byId(state.invest, el.getAttribute("data-invzak"));
       if(!v) return;
@@ -17175,7 +17272,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+65";
+  var APP_VERSION = "0.2-beta+66";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
