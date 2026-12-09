@@ -9866,6 +9866,39 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     return '<span class="rbar"><i style="width:' + Math.max(0, Math.min(100, pct))
       + '%;background:' + color + '"></i></span>';
   }
+  function fundReport(MS){
+    if(MS.length < 2) return "";
+    var rows = [];
+    visibleCats().forEach(function(c){
+      if(isInvCat(c) || typeOf(c) !== "var") return;
+      if((c.subs || []).some(function(x){ return typeOf(x) !== "var"; })) return;
+      var pl = 0, sp = 0, over = 0, cov = 0;
+      MS.forEach(function(k){
+        var p = money(catPlan(c, k)), a = money(actuals(k).by[c.k] || 0);
+        pl += p; sp += a; if(a > p + 0.5 && p > 0) over++;
+        envMovesOf(c, k).forEach(function(x){ if(x.kind === "back") cov += num(x.a); });
+      });
+      if(pl <= 0 && sp <= 0) return;
+      rows.push({ c: c, pl: pl / MS.length, sp: sp / MS.length, over: over, cov: cov });
+    });
+    if(!rows.length) return "";
+    rows.sort(function(a, b){ return (b.sp - b.pl) - (a.sp - a.pl); });
+    var n = MS.length;
+    return '<div class="sec"><h2>سجلُّ الصناديق</h2><span class="hint">متوسّطُ الشهر في الفترة — الأكثرُ تجاوزاً أوّلاً</span></div>'
+      + '<div class="card fwrap"><table class="ftab"><thead><tr><th>الصندوق</th><th>خُطّط</th><th>صُرف</th>'
+      + '<th>تعدّى</th><th class="c-out">غُطّي من غيره</th><th>الحكم</th></tr></thead><tbody>'
+      + rows.map(function(r){
+          var d = r.sp - r.pl, st = (r.over >= Math.ceil(n / 2) && d >= 5) ? "bad" : (r.over ? "warn" : "ok");
+          var say = st === "bad" ? "خطّتُه أقلّ من حاجته — ارفعها لـ" + fmt(Math.round(r.sp / 10) * 10)
+                  : st === "warn" ? "يتعدّى أحياناً"
+                  : (r.pl - r.sp >= 30 ? "يفضل فيه " + fmt(Math.round(r.pl - r.sp)) : "مضبوط");
+          return '<tr><td><span class="fn"><span class="ic" style="background:' + r.c.c + '22;color:' + r.c.c + '">'
+            + iconOf(r.c) + '</span>' + esc(r.c.n) + '</span></td>'
+            + '<td>' + fmt(Math.round(r.pl)) + '</td><td' + (d > 0.5 ? ' class="neg"' : '') + '>' + fmt(Math.round(r.sp)) + '</td>'
+            + '<td>' + r.over + ' من ' + n + '</td><td class="c-out">' + (r.cov ? fmt(r.cov) : "—") + '</td>'
+            + '<td><span class="st ' + st + '">' + esc(say) + '</span></td></tr>';
+        }).join("") + '</tbody></table></div>';
+  }
   function viewRep(){
     var MS = repMonths(), h = "";
     var PICKS = [3, 6, 12];
@@ -9932,6 +9965,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '<span class="fn"><b>' + esc(x.n) + '</b><s>' + esc(x.s) + '</s></span>'
         + '<span class="fv">' + fmt(x.v) + '<s>' + per(x.v) + '٪</s></span></div>';
     }).join("") + '</div>';
+
+    h += fundReport(MS);
 
     var TOP = [];
     for(var ck in T.byCat){
@@ -10817,7 +10852,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       h += '<div class="capline" style="border-bottom:0"><span>شهرياً <b>' + fmt(instMonthly(k)) + '</b></span>'
         + '<span>المتبقي إجمالاً <b>' + fmt(instRemain(k)) + '</b></span>'
         + (free ? '<span style="margin-inline-start:auto">تتحرر أموالك في <b>' + free + '</b></span>' : "")
-        + '</div></div>';
+        + '</div><div style="padding:0 15px 12px"><button class="mini" data-instcheck="1">قبل ما تقسّط شيئاً جديداً — احسبه</button></div></div>';
     }
 
     var ag = activeGoals();
@@ -15138,6 +15173,32 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           toast("صار " + fmt(v) + " شهرياً"); save(); render();
         });
     });
+    on("[data-instcheck]", function(){
+      ask({ title: "قبل ما تقسّط",
+        msg: "اكتب السعر وعدد الأقساط، وأقولك وش يسوّي بشهرك.",
+        fields: [{ key: "a", label: "السعر", type: "number", value: "" },
+                 { key: "n", label: "عدد الأقساط (تابي وتمارا غالباً ٤)", type: "number", value: 4 }],
+        ok: "احسب",
+        onOk: function(v, by){
+          var a = money(by.a), n = Math.max(1, Math.round(num(by.n) || 4)), k = ui.month;
+          if(!(a > 0)) return;
+          var p = Math.ceil(a / n), inc = income(k), cur = instMonthly(k), S = monthSurplus(k).sur;
+          var r0 = inc > 0 ? cur / inc : 0, r1 = inc > 0 ? (cur + p) / inc : 1;
+          var pc = function(x){ return Math.round(x * 100) + "٪"; };
+          var lvl = r1 > 0.25 || p > Math.max(0, S) ? "bad" : (r1 > 0.15 ? "warn" : "ok");
+          var L = [
+            "القسط <b>" + fmt(p) + "</b> شهرياً لمدّة " + arN(n, "شهر") + ".",
+            "أقساطك تصير <b>" + fmt(cur + p) + "</b> شهرياً = <b>" + pc(r1) + "</b> من دخلك (الحين " + pc(r0) + ").",
+            S >= p ? ("فائضُ خطّتك هذا الشهر " + fmt(S) + " — يتحمّله.")
+                   : ("فائضُ خطّتك " + fmt(Math.max(0, S)) + " ما يكفيه — <b>بيُؤخذ من صناديق صرفك</b>."),
+            "ولو حجزتَ " + fmt(p) + " شهرياً بدل القسط، تشتريه كاش بعد " + arN(n, "شهر") + "، بلا التزام."
+          ];
+          ask({ title: lvl === "ok" ? "يتحمّله شهرُك" : (lvl === "warn" ? "انتبه قبل ما تقسّط" : "الأفضل لا تقسّطه الحين"),
+            msg: '<div class="flag' + (lvl === "ok" ? "" : (lvl === "bad" ? " bad" : "")) + '">' + L.join("<br>") + '</div>'
+               + (lvl === "ok" ? "" : "<p class=\"hint\">الحدّ المريح: أقساطك كلّها تحت ١٥٪ من دخلك، وما تتعدّى ٢٥٪.</p>"),
+            ok: "تمام", onOk: function(){} });
+        } });
+    });
     on("[data-gwd]", function(b){
       var g = byId(state.goals, b.getAttribute("data-gwd"));
       if(!g) return;
@@ -16146,7 +16207,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+58";
+  var APP_VERSION = "0.2-beta+59";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
