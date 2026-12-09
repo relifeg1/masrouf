@@ -2007,6 +2007,34 @@ select.nx-in{flex:none;font-size:14px}
 .wiz.rit .ritsteps em{font-style:normal;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;
   background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
 .wiz.rit .ritbody>p:first-child{margin-top:0}
+.ptab .xw,.nx-gh .xw{display:none}
+@media (min-width:1180px){
+  .ptab.nxr,.nx-gh.nxr{grid-template-columns:minmax(0,1fr) 76px 84px 92px 96px 88px 92px 72px 40px}
+  .ptab.nxr.pv,.nx-gh.nxr.pv{grid-template-columns:minmax(0,1fr) 76px 84px 84px 92px 96px 88px 92px 72px 40px}
+  .ptab.nxr .xw,.nx-gh.nxr .xw{display:block}
+  .ptab.nxr .xm{display:none}
+  .ptab.nxr>span{align-self:center}
+  .ptab.nxr>.xw{text-align:center;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ptab.nxr>.xw.pv{font-size:inherit;white-space:normal}
+}
+.ptab .xm{font-style:normal}
+.ptab .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;
+  background:color-mix(in srgb,var(--k,var(--accent)) 14%,transparent);color:var(--ink)}
+.ptab .xw .sugg{display:block;margin:3px auto 0;font-size:10.5px}
+.ptab .nxmv{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.ptab .nxmv:hover{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.kpi{border:0;border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:14px 16px}
+.kpi .kl{font:500 12.5px "IBM Plex Sans Arabic",sans-serif;color:var(--muted)}
+.kpi .ki{border-radius:8px}
+.kpi .kv{font:700 24px/1.15 "Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em;margin-top:6px}
+.kpi .kd{font-size:12px;color:var(--muted)}
+.v-wish .card,.v-inv .card,.v-year .card,.v-accts .card,.v-env .card{border-radius:14px}
+.v-wish .sec h2,.v-inv .sec h2,.v-year .sec h2,.v-env .sec h2{font:700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.v-year table th,.v-inv .ptab.head span,.v-year .yrow.head{font:600 11.5px "Readex Pro",sans-serif;color:var(--muted)}
+.v-year td,.v-year .num,.v-inv .pv,.v-wish .num{font-variant-numeric:tabular-nums}
+.wfab{background:var(--accent);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 45%,transparent)}
+.subtabs [role="tab"][aria-selected="true"],.subtabs button.on{color:var(--accent)}
 .ftab .neg{color:var(--warn)}
 .payrev{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .payrev summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
@@ -7971,12 +7999,12 @@ select.nx-in{flex:none;font-size:14px}
   var NAV_G = [
     { k: "dash",  n: "اليوم",    g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z\"/></svg>", kids: ["dash"] },
     { k: "spend", n: "المصروف",  g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3\"/></svg>", kids: ["spend", "env"] },
-    { k: "plan",  n: "الخطة",    g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>", kids: ["plan", "wish"] },
-    { k: "money", n: "مالي",     g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7.5A1.5 1.5 0 0 1 5.5 6H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 18.5zM4 8l12-4 1 2M15.5 13h.01\"/></svg>", kids: ["accts", "inv"] },
+    { k: "plan",  n: "الخطة",    g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>", kids: ["plan"] },
+    { k: "money", n: "مالي",     g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7.5A1.5 1.5 0 0 1 5.5 6H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 18.5zM4 8l12-4 1 2M15.5 13h.01\"/></svg>", kids: ["accts", "wish", "inv"] },
     { k: "rep",   n: "التقارير", g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h16M7 16v-5M12 16V7M17 16v-8\"/></svg>", kids: ["rep", "year"] }
   ];
-  var SUB_N = { spend: "العمليّات", env: "أرصدة البنود", plan: "البنود والأهداف", wish: "الأمنيات",
-                accts: "الحسابات", inv: "الاستثمار", rep: "التقارير", year: "السنة" };
+  var SUB_N = { spend: "الدفتر", env: "أرصدة البنود", plan: "البنود والأهداف", wish: "الأمنيات",
+                accts: "نظرة عامة", inv: "الاستثمار والزكاة", rep: "الشهر والتحليل", year: "السنة" };
   function navGroupOf(t){
     for(var i = 0; i < NAV_G.length; i++) if(NAV_G[i].kids.indexOf(t) >= 0) return NAV_G[i];
     return null;
@@ -8320,7 +8348,8 @@ select.nx-in{flex:none;font-size:14px}
     var _mk = ui.month === todayKey() ? todayKey() : ui.month, _A = actuals(_mk);
     var h = '<div class="nx-seg qaty" role="tablist">'
       + '<button type="button" class="on" aria-selected="true">مصروف</button>'
-      + '<button type="button" data-qainc="1">دخل</button></div>'
+      + '<button type="button" data-qainc="1">دخل</button>'
+      + '<button type="button" data-qasav="1">ادّخار</button></div>'
       + '<div class="qachips" role="radiogroup" aria-label="البند">'
       + show.map(function(c){
           var _av = effPlan(c, _mk), _lf = money(_av - (_A.by[c.k] || 0) - (c.k === ck ? amt : 0));
@@ -11225,16 +11254,16 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     }
 
     var pt = planByType(k);
-    h += '<div class="sec"><h2>بنود المصروف</h2>'
+    h += '<div class="sec nxwide"><h2>بنود المصروف</h2>'
       + '<span class="hint">اضغط البند لتفريعه وتحديد نوعه</span>'
       + '<button class="mini" data-classify="1" style="margin-inline-start:auto">'
       + '◧ صنّف بنودك</button></div>';
-    h += '<div class="mixline"><span>ثابت <b>' + fmt(pt.fix) + '</b></span>'
+    h += '<div class="mixline nxwide"><span>ثابت <b>' + fmt(pt.fix) + '</b></span>'
       + '<span>متغيّر <b>' + fmt(pt["var"]) + '</b></span>'
       + '<span>موسمي <b>' + fmt(pt.seas) + '</b></span>'
       + '<span>أقساط <b>' + fmt(pt.inst) + '</b></span></div>';
     var ACT = actuals(k);
-    h += '<div class="card">';
+    h += '<div class="card nxwide">';
     h += '<div class="planbar">'
       + '<span class="badge ' + (hasOvr(k) ? "b-own" : "b-base") + '">'
       + (hasOvr(k) ? "خطة خاصة بـ " + esc(mName(k)) : "الخطة الأساسية") + '</span>'
@@ -11283,10 +11312,12 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + '<button class="chip sm" data-whatif="1" title="'
       + esc("تكتب دخلاً مفترضاً فترى أثره على كل بند مرن قبل أن تلتزم به") + '">'
       + '؟ جرّب دخلاً آخر</button></span>');
-    h += '<div class="ptab head' + (PV ? " pv" : "") + '"><span>البند</span>'
+    h += '<div class="ptab head nxr' + (PV ? " pv" : "") + '"><span>البند</span>'
+      + '<span class="xw">النوع</span><span class="xw">البطاقة</span>'
       + (PV ? '<span>' + esc(AR_M3[+pmk.slice(5) - 1]) + '</span>' : "")
-      + '<span>المتاح<sup>*</sup></span>'
-      + '<span>صُرف</span><span>الرصيد</span></div>';
+      + '<span>المتاح<sup>*</sup></span><span class="xw">متوسّطك</span>'
+      + '<span>صُرف</span><span>الرصيد</span>'
+      + '<span class="xw">الأسبوع</span><span class="xw"></span></div>';
     var TP = 0, TS = 0, CRY = 0, TPV = 0;
     var LAY = ui.planLayer;
     var CATF = function(arr){
@@ -11305,10 +11336,11 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(_gOn && nxGrp(c) !== _gp){
         _gp = nxGrp(c);
         var _gv = _gs[_gp];
-        _gh = '<div class="nx-gh"><span>' + (_gp === "fix" ? "التزامات" : "متغيّر")
-          + '</span><span class="num">' + fmt(_gv[0]) + '</span><span></span>'
+        _gh = '<div class="nx-gh nxr' + (PV ? " pv" : "") + '"><span>' + (_gp === "fix" ? "التزامات" : "متغيّر")
+          + '</span><span class="xw"></span><span class="xw"></span>' + (PV ? '<span></span>' : "")
+          + '<span class="num">' + fmt(_gv[0]) + '</span><span class="xw"></span><span></span>'
           + '<span class="num ' + (_gv[1] < 0 ? "neg" : "") + '">'
-          + (_gp === "fix" ? "" : fmt(_gv[1])) + '</span></div>';
+          + (_gp === "fix" ? "" : fmt(_gv[1])) + '</span><span class="xw"></span><span class="xw"></span></div>';
       }
       return _gh + _nxRow(c);
     }).join("");
@@ -11319,7 +11351,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       TP += avail; TS += sp; CRY += cry; TPV += PV ? catPlan(c, pmk) : 0;
       var w = avail > 0 ? Math.min(1, sp / avail) : (sp ? 1 : 0);
       var pvv = PV ? catPlan(c, pmk) : 0, pvd = PV ? tot - pvv : 0;
-      var s = '<div class="ptab tap' + (PV ? " pv" : "")
+      var _avg = isInvCat(c) ? 0 : catAvg(c.k, 3), _tp = typeOf(c);
+      var s = '<div class="ptab tap nxr' + (PV ? " pv" : "")
         + (avail || sp ? "" : " zero") + '" data-open="' + c.k + '">'
         + '<span class="pn"><span class="pi" style="background:' + c.c + '22;color:' + c.c + '">'
         + c.e + '</span>'
@@ -11335,23 +11368,33 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + (cry ? '<button class="carrybtn' + (cry < 0 ? " neg" : "") + '" data-carry="' + c.k + '">'
                  + (cry > 0 ? "مُرحَّل +" : "مُرحَّل −") + fmt(Math.abs(cry)) + '</button>' : "")
         + '<span class="chev' + (open ? " on" : "") + '">▾</span></b>'
-        + '<s>' + (typeOf(c) !== "var" ? typeInfo(typeOf(c)).n + ' · ' : "")
+        + '<s><i class="xm">' + (typeOf(c) !== "var" ? typeInfo(typeOf(c)).n + ' · ' : "") + '</i>'
         + (subs.length ? arN(subs.length, "فرع") + ' · ' : "")
-        + ((c.cards || []).length ? "بطاقة •" + esc(c.cards.join(" •")) + " · " : "")
+        + '<i class="xm">' + ((c.cards || []).length ? "بطاقة •" + esc(c.cards.join(" •")) + " · " : "")
         + (catAcct(c) ? "💳 " + esc(catAcct(c).n) + " · " : "")
-        + (catAvg(c.k, 3) > 0 && !isInvCat(c) ? "متوسطك " + fmt(catAvg(c.k, 3)) + " · " : "")
-        + (num(c.wk) > 0 ? "الأسبوع " + fmt(num(c.wk)) + " · " : "")
+        + (_avg > 0 ? "متوسطك " + fmt(_avg) + " · " : "")
+        + (num(c.wk) > 0 ? "الأسبوع " + fmt(num(c.wk)) + " · " : "") + '</i>'
         + (inc ? Math.round(avail/inc*100) + '٪ من الدخل' : "&nbsp;") + '</s>'
         + (avail || sp
             ? '<span class="ptrack"><i style="width:' + (w*100) + '%;background:'
               + (sp > avail ? "var(--warn)" : c.c) + '"></i></span>' : "")
         + '</span></span>'
+        + '<span class="xw"><span class="tag" style="--k:' + c.c + '">'
+          + (_tp !== "var" ? esc(typeInfo(_tp).n) : (nxGrp(c) === "var" ? "متغيّر" : "التزام")) + '</span></span>'
+        + '<span class="xw mu">' + ((c.cards || []).length ? "•" + esc(c.cards[0])
+          : (catAcct(c) ? esc(catAcct(c).n) : "—")) + '</span>'
         + (PV ? '<span class="pp">' + fmt(pvv)
               + (pvd ? '<s class="' + (pvd > 0 ? "up" : "dn") + '">'
                   + (pvd > 0 ? "‎+" : "‎−") + fmt(Math.abs(pvd)) + '</s>' : "") + '</span>' : "")
         + '<span class="pv plan">' + fmt(avail) + '</span>'
+        + '<span class="xw pv' + (_avg > avail ? " neg" : " dim") + '">' + (_avg > 0 ? fmt(_avg) : "—")
+          + (_avg > avail && !subs.length && !isInvCat(c)
+              ? '<button class="sugg" data-sugg="' + c.k + '|' + _avg + '">اعتمده</button>' : "") + '</span>'
         + '<span class="pv' + (sp ? "" : " dim") + '">' + fmt(sp) + '</span>'
         + '<span class="pv' + (left < 0 ? " neg" : (left ? "" : " dim")) + '">' + fmt(left) + '</span>'
+        + '<span class="xw pv dim">' + (num(c.wk) > 0 ? fmt(num(c.wk)) : "—") + '</span>'
+        + '<span class="xw">' + (nxGrp(c) === "var" && !isInvCat(c)
+          ? '<button class="nxmv" data-envbulk="1" title="انقل بين الصناديق" aria-label="انقل">⇄</button>' : "") + '</span>'
         + '</div>';
 
       if(open){
@@ -11444,18 +11487,20 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '<span class="pv"></span><span class="pv"></span></div>';
     }
     h += zeroToggle(SP.zero.length);
-    h += '<div class="ptab foot' + (PV ? " pv" : "") + '"><span class="pn">'
+    h += '<div class="ptab foot nxr' + (PV ? " pv" : "") + '"><span class="pn">'
       + '<span class="pi" style="background:var(--card-2)">Σ</span>'
       + '<span class="pnm"><b>مجموع المصروف</b>'
       + '<s>' + arN(visibleCats().length, "بند") + ''
       + (CRY ? ' · منه ' + fmt(CRY) + ' مُرحَّل من قبل' : "") + '</s></span></span>'
+      + '<span class="xw"></span>' + '<span class="xw"></span>'
       + (PV ? '<span class="pp">' + fmt(TPV)
             + (TP - CRY - TPV ? '<s class="' + (TP - CRY - TPV > 0 ? "up" : "dn") + '">'
                 + (TP - CRY - TPV > 0 ? "‎+" : "‎−") + fmt(Math.abs(TP - CRY - TPV)) + '</s>' : "")
             + '</span>' : "")
-      + '<span class="pv">' + fmt(TP) + '</span>'
+      + '<span class="pv">' + fmt(TP) + '</span>' + '<span class="xw"></span>'
       + '<span class="pv">' + fmt(TS) + '</span>'
-      + '<span class="pv' + (TP - TS < 0 ? " neg" : "") + '">' + fmt(TP - TS) + '</span></div>';
+      + '<span class="pv' + (TP - TS < 0 ? " neg" : "") + '">' + fmt(TP - TS) + '</span>'
+      + '<span class="xw"></span>' + '<span class="xw"></span>' + '</div>';
 
     var AGP = (LAY && LAY !== "save" && LAY !== "inc") ? [] : activeGoals();
     if(AGP.length){
@@ -13232,6 +13277,48 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         save(); render();
       } });
   }
+  function savDlg(){
+    var mk = ui.month, d = distMap(mk), opts = [];
+    (state.goals || []).forEach(function(g){
+      if(g.arch) return;
+      opts.push({ v: "g:" + g.id, n: (g.e || "🎯") + " " + g.n + " — أودعت هذا الشهر " + fmt(num(d["g:" + g.id])) });
+    });
+    (state.invest || []).forEach(function(v){
+      if(v.arch) return;
+      opts.push({ v: "i:" + v.id, n: "📈 " + v.n + " — أودعت هذا الشهر " + fmt(num(d["i:" + v.id])) });
+    });
+    if(!opts.length){ toast("لا هدفَ ولا محفظة بعد — أضِف هدفاً من الخطة"); return; }
+    var emg = (typeof nxEmgGoal === "function") ? nxEmgGoal() : null;
+    ask({ title: "ادّخارٌ جديد",
+      msg: "يُضاف إلى ما أودعته في " + esc(mName(mk)) + " — في الهدف أو المحفظة نفسِها.",
+      fields: [
+        { label: "المبلغ", type: "calc", key: "a", value: "", ph: "0 — وتقدر تكتب 200+50" },
+        { label: "إلى", type: "select", key: "to", value: emg ? "g:" + emg.id : opts[0].v, options: opts }
+      ],
+      ok: "أودِع",
+      guard: function(v, by){
+        var a = calcAmt(String(by.a || ""));
+        if(!((a === null ? num(by.a) : num(a)) > 0)) return "اكتب المبلغ";
+        return "";
+      },
+      onOk: function(v, by){
+        var a0 = calcAmt(String(by.a || "")), amt = money(a0 === null ? num(by.a) : num(a0));
+        var to = String(by.to || ""), id = to.slice(2), isG = to.charAt(0) === "g";
+        var had = Object.prototype.hasOwnProperty.call(distMap(mk), to);
+        var prev = num(distMap(mk)[to]), nm = "";
+        if(isG){ setGoalQuick(mk, id, prev + amt); var g = goalOf(id); nm = g ? g.n : ""; }
+        else { setInvQuick(mk, id, prev + amt); var iv = byId(state.invest, id); nm = iv ? iv.n : ""; }
+        logAmt(mk, to, "", prev, num(distMap(mk)[to]), isG ? "g" : "i");
+        save(); render();
+        toastUndo("أُودع " + fmt(amt) + " في «" + nm + "»", function(){
+          var cur = num(distMap(mk)[to]);
+          if(isG) setGoalQuick(mk, id, prev); else setInvQuick(mk, id, prev);
+          if(!had && !num(distMap(mk)[to])) delete distMap(mk)[to];
+          logAmt(mk, to, "", cur, num(distMap(mk)[to]), isG ? "g" : "i");
+          save(); render(); toast("رُدّ الإيداع");
+        });
+      } });
+  }
   function incWhyBtn(f){
     return '<button class="qwhy" data-incwhy="' + f + '" title="'
       + esc(f === "salary" ? "سجّل الراتبَ بسببه" : "أضِف دخلاً إضافيّاً بسببه")
@@ -13891,7 +13978,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
             : '<span class="pill">لم تُغلق شيئاً بعد</span>')
       + '</div></div>';
     h += rulesCard();
-    h += '<div class="sec"><h2>بنود المصروف</h2>'
+    h += '<div class="sec nxwide"><h2>بنود المصروف</h2>'
       + '<span class="hint">' + state.cats.length + ' بند</span>'
       + '<button class="mini" data-classify="1" style="margin-inline-start:auto">'
       + '◧ صنّف بنودك</button></div><div class="card">';
@@ -14080,6 +14167,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   var COLTABS = { dash:1, rep:1, year:1, plan:1, accts:1, inv:1, set:1 };
   function spansBoth(el){
     var c = el.className || "";
+    if(/\bnxwide\b/.test(c)) return true;
     if(ui.tab === "plan" && /(flag|mixline|wiz)/.test(c)) return false;
     if(/\bnospan\b/.test(c)) return false;
     if(/\b(invcard|addbtn|spanall)\b/.test(c)) return true;
@@ -14853,7 +14941,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       logAmt(ui.month, p[0], p[1], _bp, linePlan(x, ui.month, lineKey(p[0], p[1])), "plan");
       save(); render();
     });
-    on("[data-sugg]", function(b){
+    on("[data-sugg]", function(b, e1){
+      if(e1) e1.stopPropagation();
       var p = pair(b, "data-sugg"), ck = p[0], v = num(p[1]);
       if(hasOvr(ui.month)) setP(ui.month, ck, v);
       else catOf(ck).p = v;
@@ -15609,7 +15698,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var n = envUndo(ui.month, ref);
       if(n){ toast(n === 1 ? "رُدّت الحركة" : ("رُدّت " + n + " حركاتٍ معاً")); save(); render(); }
     });
-    on("[data-envbulk]", function(){
+    on("[data-envbulk]", function(b0, e0){
+      if(e0) e0.stopPropagation();
       var k = ui.month, A = actuals(k);
       var all = catRows().map(function(c){
         return { c: c, bal: money(effPlan(c, k) - (A.by[c.k] || 0)) };
@@ -17085,7 +17175,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+64";
+  var APP_VERSION = "0.2-beta+65";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
@@ -19013,6 +19103,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var qs = t0.closest("[data-qasub]");
       if(qs && dlg && dlg.qa){ e.preventDefault(); qaSet("s", qs.getAttribute("data-qasub")); qaRefresh(); return; }
       if(t0.closest("[data-qainc]") && dlg && dlg.qa){ e.preventDefault(); closeDlg(); incWhyDlg("extra"); return; }
+      if(t0.closest("[data-qasav]") && dlg && dlg.qa){ e.preventDefault(); closeDlg(); savDlg(); return; }
     });
   }catch(e){}
 })();
