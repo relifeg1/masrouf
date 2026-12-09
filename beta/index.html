@@ -8842,7 +8842,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '%;background:' + col + '"></i></span></span></td>'
         + '<td><span class="st ' + r.st + '">' + esc(stTxt) + '</span>'
         + (r.wn ? '<span class="hint" style="display:block;font-size:11px;color:var(--gold)">' + esc(r.wn) + '</span>' : '')
-        + ((r.bal < 0 || r.gap > 0.5) && F.cur ? ' <button class="mini" data-envback="' + esc(c.k) + '">غطّه</button>' : '')
+        + ((r.bal < 0 || r.gap > 0.5) && F.cur ? ' <button class="mini" data-fcover="' + esc(c.k) + '">غطّه</button>' : '')
         + '</td></tr>'
         + r.subs.map(function(u){
             return '<tr class="fsub"><td><span class="fn">' + esc(u.x.n)
@@ -8853,8 +8853,14 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           }).join("");
     }).join("");
     h += '</tbody></table></div>';
-    if(F.cur && nBad) h += '<div class="hint" style="margin:6px 4px 0">«غطّه» يضيف للصندوق مبلغاً لهذا الشهر'
-      + ' فقط، ولا يغيّر خطّته.</div>';
+    if(F.cur && nBad) h += '<div class="hint" style="margin:6px 4px 0">«غطّه» يقترح مِن أيِّ صندوقٍ يفضل فيه مال'
+      + ' تنقل للعاجز — لهذا الشهر فقط، ولا يغيّر خطّته.</div>';
+    var spare = 0;
+    if(F.cur) F.rows.forEach(function(r){ if(r.st === "ok") spare += Math.max(0, r.avail - r.proj); });
+    spare = Math.round(spare / 10) * 10;
+    if(F.cur && spare >= 50)
+      h += '<div class="flag" style="margin-top:8px"><b>متوقَّعٌ يفضل ' + fmt(spare) + '</b> من صناديقك لين الراتب.'
+        + ' ويُرحَّل لصناديقه تلقائياً، وتقدر تغطّي منه أيّ صندوقٍ عاجز بـ«غطّه».</div>';
     return h;
   }
 
@@ -14671,6 +14677,42 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     }
     on("[data-envout]", function(b){ envOne(b.getAttribute("data-envout"), "out"); });
     on("[data-envback]", function(b){ envOne(b.getAttribute("data-envback"), "back"); });
+    on("[data-fcover]", function(b){
+      var ck = b.getAttribute("data-fcover"), k = ui.month, F = fundRows(k), dest = null;
+      F.rows.forEach(function(r){ if(r.c.k === ck) dest = r; });
+      if(!dest) return;
+      var need = money(Math.max(-dest.bal, dest.gap));
+      var donors = F.rows.filter(function(r){ return r.c.k !== ck && r.st === "ok" && typeOf(r.c) === "var"; })
+        .map(function(r){ return { c: r.c, spare: Math.floor(Math.max(0, Math.min(r.bal, r.avail - r.proj))) }; })
+        .filter(function(x){ return x.spare >= 10; })
+        .sort(function(x, y){ return y.spare - x.spare; });
+      if(!donors.length){ envOne(ck, "back"); return; }
+      var left = need;
+      donors.forEach(function(x){ x.take = Math.min(x.spare, Math.ceil(left)); left = Math.max(0, left - x.take); });
+      var got = 0; donors.forEach(function(x){ got += x.take; });
+      ask({ title: "غطِّ «" + dest.c.n + "»",
+        msg: "يحتاج <b>" + fmt(need) + "</b> لين الراتب. اقترحتُ أخذه ممّا يُتوقَّع أن يفضل في غيره"
+           + (got < need - 0.5 ? " — <b>ويبقى " + fmt(need - got) + "</b> لا يغطّيه فائضُ الصناديق" : "")
+           + ". عدّل الأرقام أو امسح ما لا تريد.",
+        fields: donors.map(function(x){
+          return { key: x.c.k, label: iconOf(x.c) + " " + x.c.n + " — يفضل فيه " + fmt(x.spare),
+                   type: "number", value: x.take || "" };
+        }),
+        ok: "انقل",
+        onOk: function(v, by){
+          var ref = uid(), tot = 0, n = 0;
+          donors.forEach(function(x){
+            var a = money(by[x.c.k]);
+            if(!(a > 0)) return;
+            envMove(x.c, k, "out", a, "تغطيةٌ لـ«" + dest.c.n + "»", "c:" + ck, ref);
+            tot += a; n++;
+          });
+          if(!n){ toast("لم تكتب مبلغاً"); return; }
+          envMove(dest.c, k, "back", tot, "تغطيةٌ من " + arNum2b(n), "", ref);
+          toast("نُقل " + fmt(tot) + " إلى «" + dest.c.n + "»");
+          save(); render();
+        } });
+    });
 
     on("[data-envundo]", function(b){
       var ref = b.getAttribute("data-envundo");
@@ -16055,7 +16097,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+56";
+  var APP_VERSION = "0.2-beta+57";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
