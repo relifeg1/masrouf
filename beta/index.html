@@ -7898,6 +7898,294 @@ padding:10px 15px;border-top:1px solid var(--line)}
     var box = document.querySelector(".dlghtml");
     if(box) box.innerHTML = dlg.html(vals);
   }
+  var SMS = (function(){
+
+  'use strict';
+
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function norm(t) {
+    return String(t || '')
+      .replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); })
+      .replace(/[‎‏؜‪-‮⁦-⁩]/g, '')
+      .replace(/\r/g, '')
+      .split('\n').map(function (l) { return l.replace(/\s+/g, ' ').trim(); })
+      .filter(Boolean).join('\n');
+  }
+
+  function num(s) { return s == null ? null : parseFloat(String(s).replace(/,/g, '')); }
+  var CUR = '(?:SAR|SR|ريال)', N = '([\\d,]+(?:\\.\\d+)?)';
+  function money(s) {
+    if (!s) return null;
+    var m = s.match(new RegExp(CUR + '[ \\t]*' + N)) || s.match(new RegExp(N + '[ \\t]*' + CUR));
+    return m ? num(m[1]) : null;
+  }
+  function line(t, re) { var m = t.match(re); return m ? m[1].trim() : null; }
+
+  function amountOf(t) {
+    var l = line(t, /^.*?(?:مبلغ|المبلغ|Amount):?(.*)$/m);
+    var fx = l && l.match(/\(SAR ([\d.,]+)\)/);
+    if (fx) return num(fx[1]);
+    return money(l) != null ? money(l) : money(t.split('\n')[0]) != null ? money(t.split('\n')[0]) : money(t);
+  }
+
+  function dateOf(t, bank) {
+    var tm = t.match(/\b(\d{1,2}):(\d{2})\b/), y, mo, d;
+    var dm = t.match(/\b(\d{1,4})-(\d{1,2})-(\d{2,4})\b/);
+    var sm = t.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/);
+    if (dm) {
+      var a = dm[1], b = dm[2], c = dm[3];
+      if (c.length === 4) { if (bank === 'urpay') { d = +a; mo = +b; } else { mo = +a; d = +b; } y = +c; }
+      else if (a.length === 4) { y = +a; mo = +b; d = +c; }
+      else { y = 2000 + +a; mo = +b; d = +c; }
+    } else if (sm) { d = +sm[1]; mo = +sm[2]; y = sm[3].length === 2 ? 2000 + +sm[3] : +sm[3]; }
+    else return null;
+    if (mo > 12 && d <= 12) { var x = mo; mo = d; d = x; }
+    var p = function (v) { return (v < 10 ? '0' : '') + v; };
+    return y + '-' + p(mo) + '-' + p(d) + (tm ? 'T' + p(+tm[1]) + ':' + tm[2] : '');
+  }
+
+  var RATES = { USD: 3.75, EUR: 4.05, GBP: 4.75, AED: 1.02 };
+
+  function clean(s) { return s ? s.replace(/[*;]+\s*$/, '').replace(/\*+$/, '').trim() : null; }
+
+  function bankOf(t) {
+    if (/في المحفظة|الرصيد المتبقي|الرصيد الحالي|رمز التحقق|بطاقة: ?\*\*\*\d{4}|^حوالة محلية|إلى Apple Pay بنجاح/m.test(t)) return 'urpay';
+    if (/عبر:?\d{4};|بطاقة فيزا:سداد|خدمة الادخار الذكي|حوالة بين حساباتك|تم رفض العملية|الاسترداد النقدي|رسوم وضريبة|شراء PoS|بطاقة:\d{4} ?;/.test(t)) return 'rajhi';
+    if (/لدى:|رقم الحساب:|اضافة باستخدام|عملية مرفوضة/.test(t)) return 'd360';
+    return 'alinma';
+  }
+
+  var KINDS = [
+    [/رمز التفعيل|رمز التحقق/, 'otp'],
+    [/إلى Apple Pay بنجاح/, 'notice'],
+    [/^حوالة محلية/m, 'transfer'],                                  // يور باي ما يقول صادرة ولا واردة: تُسأل
+    [/عملية مرفوضة|تم رفض العملية/, 'declined'],
+    [/اضافة باستخدام|إضافة باستخدام|بطاقة فيزا:سداد/, 'topup'],     // تعبئة بطاقة/محفظة من حساب آخر لك
+    [/خدمة الادخار الذكي/, 'saving'],                                 // ادخار آلي إلى حساب ادخار لك
+    [/حوالة بين حساباتك|حوالة صادرة داخلية/, 'self_out'],
+    [/الاسترداد النقدي|كاش باك/, 'cashback'],
+    [/شراء دولي/, 'online'],
+    [/شراء عبر نقاط بيع|شراء PoS|^شراء$/im, 'pos'],
+    [/شراء إنترنت|شراء انترنت/, 'online'],
+    [/حوالة صادرة/, 'transfer_out'],
+    [/حوالة واردة|Incoming (?:Local )?Transfer/i, 'transfer_in']
+  ];
+
+  function parse(text) {
+    var t = norm(text), kind = 'unknown', bank = bankOf(t);
+    for (var i = 0; i < KINDS.length; i++) if (KINDS[i][0].test(t)) { kind = KINDS[i][1]; break; }
+    var r = { bank: bank, kind: kind, amount: amountOf(t), currency: 'SAR', date: dateOf(t, bank) };
+
+    var card = t.match(/(?:بطاقة|البطاقة|عبر):?\s*\**(\d{4})\b/) || t.match(/(?:المنتهية بـ ?|في البطاقة )(\d{4})/);
+    if (card) r.card = card[1];
+    var acc = t.match(/(?:لحساب|رقم الحساب:|حساب|Account)\s*\*(\d{3,4})/i); if (acc) r.account = acc[1];
+    if (/Apple ?Pay|آبل باى|ابل باي/i.test(t)) r.wallet = 'ApplePay';
+    var fee = t.match(/رسوم(?: وضريبة)?:?\s*(?:SAR\s*)?([\d.]+)/); if (fee) r.fee = num(fee[1]);
+    var tot = t.match(/اجمالي المبلغ المستحق:?\s*([\d.,]+)/); if (tot) r.total = num(tot[1]);
+    var balm = t.match(/^(?:رصيد|الرصيد|الرصيد المتبقي|الرصيد الحالي):?\s*(?:ريال\s*)?([\d.,]+)/m); if (balm) r.balance = num(balm[1]);
+    var fx = t.match(/\b([A-Z]{3})\s*([\d.]+)\s*\(SAR/); if (fx) { r.origCurrency = fx[1]; r.origAmount = num(fx[2]); }
+    var ctry = t.match(/^(?:الدولة|دولة):\s*(.+)$/m); if (ctry) r.country = ctry[1];
+
+    if (kind === 'pos' || kind === 'online' || kind === 'declined') {
+      r.merchant = clean(line(t, /^(?:لدى:|الحساب:)\s*(.+)$/m) ||
+        (bank === 'rajhi' ? line(t, /^لـ\s*(.+)$/m) : line(t, /^من:?\s*(.+)$/m)));
+    }
+    if (bank === 'rajhi') {
+      var fr = t.match(/^من:?\s*(\d{4})$/m), to = t.match(/^(?:إلى|الى):?\s*(\d{4})$/m);
+      if (fr) r.fromAccount = fr[1];
+      if (to) r.toAccount = to[1];
+      if (kind === 'cashback') { var cb = t.match(/إضافة ([\d.]+) ريال/); if (cb) r.amount = num(cb[1]); }
+    }
+    if (kind === 'topup' && bank === 'd360') {
+      var src = t.match(/بطاقة:?\s*\*(\d{4})/); if (src) r.fromCard = src[1];
+      var dst = t.match(/إلى:?\s*\*(\d{3,4})/); if (dst) r.account = dst[1];
+      delete r.card;
+    }
+    if (kind === 'transfer_out' || (kind === 'self_out' && bank === 'alinma')) r.to = clean(line(t, /^لـ\s*(.+)$/m));
+    if (kind === 'transfer_in') {
+      var fl = t.match(/^(?:من|From)\s+(.+)$/mi);
+      if (fl) {
+        var parts = fl[1].split(';');
+        r.from = clean(parts[0]);
+        var fa = (parts[1] || '').match(/\*(\d{3,4})/); if (fa) r.fromAccount = fa[1];
+      }
+    }
+    if (bank === 'urpay') {
+      var fc = t.match(/مبلغ:?\s*([A-Z]{3})\s*([\d.,]+)/);
+      if (fc && fc[1] !== 'SAR') { r.origCurrency = fc[1]; r.origAmount = num(fc[2]); var rate = RATES[fc[1]]; r.amount = rate ? Math.round(r.origAmount * rate * 100) / 100 : null; r.estimated = true; }
+      if (r.merchant) r.merchant = r.merchant.replace(/\.\.$/, '');
+      if (!r.merchant && (kind === 'pos' || kind === 'online')) r.merchant = clean(line(t, /^من:\s*(.+)$/m));
+      if (r.merchant) r.merchant = r.merchant.replace(/\.\.$/, '').trim();
+      var rs = t.match(/^السبب:\s*(.+)$/m); if (rs) r.reason = rs[1];
+      if (r.country === '') delete r.country;
+      if (kind === 'online' && /^شراء دولي/m.test(t)) r.international = true;
+    }
+    r.direction = kind === 'pos' || kind === 'online' || kind === 'transfer_out' ? 'out' : kind === 'transfer_in' || kind === 'cashback' ? 'in' : kind === 'transfer' ? 'ask' : 'none';
+    if (kind === 'self_out' && bank === 'rajhi') r.internal = true;   // الرسالة نفسها تقول «بين حساباتك»
+    if (kind === 'topup' || kind === 'saving') r.internal = true;
+    if (r.direction === 'out') r.spent = r.total != null ? r.total : Math.round((r.amount + (r.fee || 0)) * 100) / 100;
+    return r;
+  }
+
+  function pairInternal(list, minutes) {
+    var win = (minutes || 10) * 60000, ms = function (d) { return d ? Date.parse(d) : NaN; };
+    list.forEach(function (o) {
+      if (o.kind !== 'self_out') return;
+      list.forEach(function (i) {
+        if (i.kind === 'transfer_in' && !i.internal && i.amount === o.amount && Math.abs(ms(i.date) - ms(o.date)) <= win) {
+          i.internal = true; o.internal = true; i.pair = o; o.pair = i;
+        }
+      });
+    });
+    return list;
+  }
+
+  function declinedSummary(list) {
+    var g = {};
+    list.forEach(function (r) {
+      if (r.kind !== 'declined') return;
+      var k = (r.merchant || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 12);
+      if (!g[k]) g[k] = { merchant: r.merchant, card: r.card, count: 0, first: r.date, last: r.date, amount: r.amount };
+      var x = g[k]; x.count++; if (r.date < x.first) x.first = r.date; if (r.date > x.last) { x.last = r.date; x.amount = r.amount; }
+    });
+    return Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return b.count - a.count; });
+  }
+
+  var HINTS = [
+    [/sasco|ساسكو|aldrees|الدريس|aramco|أرامكو|petromin|naft|نفط/i, 'fuel'],
+    [/jahez|jahe|جاهز|mrsool|مرسول|hunger|هنقر|keeta|كيتا|toyou|ذا شفز|the chefs/i, 'food'],
+    [/mcdonald|burg|dunkin|starbucks|subway|kfc|albaik|البيك|good morn|cafe|coffee|كوفي|مطعم|shawarma|شاورما/i, 'food'],
+    [/panda|بنده|othaim|العثيمين|danube|الدانوب|tamimi|التميمي|lulu|لولو|carrefour|كارفور|بقالة/i, 'groc'],
+    [/apple\.com|netflix|shahid|spotify|obsidian|icloud|youtube|google\*?\s?one/i, 'subs'],
+    [/google\*?\s?workspace|salla|سلة/i, 'store'],
+    [/playstation|steam|xbox|nintendo/i, 'pers'],
+    [/tabby|tamara|تابي|تمارا/i, 'inst'],
+    [/nahdi|النهدي|dawaa|الدواء|pharma|صيدلية|clinic|عيادة|hospital|مستشفى/i, 'health']
+  ];
+  function suggestFund(merchant) {
+    if (!merchant) return null;
+    for (var i = 0; i < HINTS.length; i++) if (HINTS[i][0].test(merchant)) return HINTS[i][1];
+    return null;
+  }
+    return { parse: parse, pairInternal: pairInternal, declinedSummary: declinedSummary, suggestFund: suggestFund };
+  })();
+  var SMS_MAP = { fuel: "fuel", groc: "grocery", food: "food", subs: "subsc",
+                  health: "health", pers: "personal", inst: "install" };
+  var SMS_NAME = { fuel: /بنزين|وقود|محروقات/, groc: /بقال|مقاضي|تموين/,
+                   food: /مطاعم|مطعم|قهوة|كوفي|أكل/, subs: /اشتراك/, health: /صح|علاج|دواء/,
+                   pers: /شخصي/, inst: /أقساط|قسط/, store: /متجر/ };
+  function smsKey(m){ return String(m || "").toLowerCase().replace(/[^a-z\u0621-\u064a]/g, "").slice(0, 14); }
+  function smsCat(r){
+    var rules = state.smsRules || {}, k = smsKey(r.merchant);
+    if(k && rules[k] && catOf(rules[k])) return rules[k];
+    var f = SMS.suggestFund(r.merchant);
+    if(!f) return "";
+    var c0 = SMS_MAP[f] ? catOf(SMS_MAP[f]) : null;
+    if(c0 && !c0.hidden) return c0.k;
+    var re = SMS_NAME[f], hit = "";
+    if(re) visibleCats().forEach(function(c){ if(!hit && re.test(c.n)) hit = c.k; });
+    return hit;
+  }
+  function smsSplit(txt){
+    return String(txt || "").replace(/\r/g, "")
+      .split(/\n[ \t\u200e\u200f\u061c]*\n+/)
+      .map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+  function smsSig(r){ return [r.bank, r.kind, r.amount, r.date || "", smsKey(r.merchant || r.to)].join("|"); }
+  function smsDay(d){ return d ? (+d.slice(8, 10)) + " " + AR_M[+d.slice(5, 7) - 1] : ""; }
+  function smsDlg(pre){
+    ask({ title: "من رسائل البنك",
+      msg: "الصق رسالةً أو أكثر، وبين كلّ رسالتين سطرٌ فارغ. تُقرأ على جهازك ولا تُرسل لأحد، ولا يُسجَّل شيءٌ قبل أن تراه.",
+      fields: [{ label: "الرسائل", type: "area", key: "t", value: pre || "",
+                 ph: "شراء PoS\nبـSAR 30\nلـ…" }],
+      foot: (navigator.clipboard && navigator.clipboard.readText)
+        ? '<button class="mini" data-smspaste="1">الصق من الحافظة</button>' : "",
+      ok: "اقرأ",
+      guard: function(v, by){ return String(by.t || "").trim() ? "" : "الصق رسالةً أوّلاً"; },
+      onOk: function(v, by){ smsReview(by.t); } });
+  }
+  function smsReview(txt){
+    var L = smsSplit(txt).map(function(t){ return SMS.parse(t); });
+    SMS.pairInternal(L);
+    var seen = {};
+    (state.smsSeen || []).forEach(function(x){ seen[x] = 1; });
+    var batch = {}, rows = [], n = { move: 0, inc: 0, old: 0, junk: 0, lost: 0 };
+    L.forEach(function(r){
+      if(r.kind === "otp" || r.kind === "notice" || r.kind === "declined") return;
+      if(r.kind === "unknown"){ n.lost++; return; }
+      if(r.internal || (r.direction === "none" && r.kind !== "transfer")){ n.move++; return; }
+      if(r.direction === "in"){ n.inc++; return; }
+      var amt = r.direction === "out" ? r.spent : r.amount;
+      if(!(amt > 0)){ n.lost++; return; }
+      var sig = smsSig(r);
+      if(seen[sig]){ n.old++; return; }
+      var d = r.date ? r.date.slice(0, 10) : defaultDate();
+      var twice = !!batch[sig]; batch[sig] = 1;
+      var m0 = state.months[monthOfDate(d)];
+      var had = ((m0 && m0.items) || []).some(function(it){ return it.d === d && Math.abs(num(it.a) - amt) < 0.01; });
+      var why = twice ? "الرسالةُ نفسها مرّتين — مكرّرة؟"
+        : had ? "يشبه مصروفاً سجّلته في اليوم نفسه"
+        : r.kind === "transfer" ? "حوالة لا تقول الرسالةُ لمن — صرفٌ هي؟"
+        : r.kind === "transfer_out" ? "حوالة — اختر بندها إن كانت صرفاً" : "";
+      rows.push({ r: r, a: money(amt), d: d, sig: sig, why: why,
+                  ck: twice || had || /transfer/.test(r.kind) ? "" : smsCat(r) });
+    });
+    var dec = SMS.declinedSummary(L);
+    var h = dec.map(function(x){
+      return '<div class="flag bad">رُفضت «' + esc(x.merchant || "عملية") + '»'
+        + (x.count > 1 ? " " + x.count + " مرّات" : "")
+        + (x.last ? "، آخرها " + esc(smsDay(x.last)) : "")
+        + (x.card ? " · البطاقة " + esc(x.card) : "")
+        + ' — رصيدها ما كفى.</div>';
+    }).join("");
+    var bits = [];
+    if(n.move) bits.push(n.move + " نقلٌ بين حساباتك أو ادخار");
+    if(n.inc) bits.push(n.inc + " دخل");
+    if(n.old) bits.push(n.old + " قرأتُها من قبل");
+    if(n.lost) bits.push(n.lost + " لم أفهمها");
+    if(bits.length) h += '<p class="hintnote">لا تُعرض: ' + esc(bits.join(" · ")) + '.</p>';
+    if(!rows.length){
+      ask({ title: "من رسائل البنك", msg: "ما فيها صرفٌ جديد يُسجَّل.", html: h,
+            fields: [], ok: "تمام", cancel: false });
+      return;
+    }
+    var opts = [{ v: "", n: "لا تسجّل" }].concat(qaCats().map(function(c){ return { v: c.k, n: c.n }; }));
+    var fields = rows.map(function(x, i){
+      var who = x.r.merchant || x.r.to || "حوالة";
+      return { label: fmt(x.a) + (x.r.estimated ? " تقريباً" : "") + " · " + who + " · " + smsDay(x.d)
+                 + (x.r.fee ? " (منها رسوم " + x.r.fee + ")" : "") + (x.why ? " — " + x.why : ""),
+               type: "select", key: "r" + i, value: x.ck, options: opts };
+    });
+    ask({ title: rows.length + (rows.length === 1 ? " مصروف" : " مصروفات") + " من رسائلك",
+      msg: "راجع البند المقترح لكلّ واحد. ما تختار له بنداً يُسجَّل، والبقيّة تُترك.",
+      html: h, fields: fields, ok: "سجّل",
+      onOk: function(v, by){
+        var cnt = 0, sum = 0;
+        if(!state.smsRules) state.smsRules = {};
+        if(!state.smsSeen) state.smsSeen = [];
+        rows.forEach(function(x, i){
+          state.smsSeen.push(x.sig);
+          var ck = by["r" + i];
+          if(!ck || !catOf(ck)) return;
+          var who = x.r.merchant || x.r.to || "";
+          var rec = { id: uid(), c: ck, a: x.a, t: who, d: x.d };
+          if(trackSrc()){
+            var aid = spendAcct(catOf(ck), "");
+            if(aid && acctOf(aid)) rec.acct = aid;
+          }
+          var mk = monthOfDate(rec.d), b0 = catTotal(mk, ck);
+          month(mk).items.push(rec);
+          linkSpend(rec);
+          logAmt(mk, ck, "", b0, catTotal(mk, ck), "add", who);
+          var k = smsKey(x.r.merchant);
+          if(k) state.smsRules[k] = ck;          /* يتعلّم: المتجرُ نفسه يُقترح له بندُه */
+          cnt++; sum += x.a;
+        });
+        if(state.smsSeen.length > 600) state.smsSeen = state.smsSeen.slice(-600);
+        save();
+        toast(cnt ? "سُجّل " + cnt + " بمجموع " + fmt(money(sum)) : "ما سُجّل شيء");
+      } });
+  }
   function quickAddDlg(){
     var CS = qaCats(), def = ui.qaLast && catOf(ui.qaLast) ? ui.qaLast : (CS[0] ? CS[0].k : "");
     var fields = [
@@ -7914,6 +8202,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
     }
     ask({ title: "مصروفٌ جديد", qa: true, live: true, htmlAfter: true, cls: "qadlg", fields: fields,
       html: qaHTML, ok: "سجّل",
+      foot: '<button class="mini" data-smsin="1">من رسالة البنك</button>',
       guard: function(v, by){
         if(!(num(calcAmt(String(by.a)) || by.a) > 0)) return "اكتب المبلغ";
         if(!by.c || !catOf(by.c)) return "اختر البند";
@@ -15404,7 +15693,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+47";
+  var APP_VERSION = "0.2-beta+48";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
@@ -17244,12 +17533,29 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   }
   try{
     document.addEventListener("keydown", kbKey);
+    setTimeout(function(){
+      var hm = /^#sms=(.*)$/.exec(location.hash || "");
+      if(!hm) return;
+      var pre = "";
+      try{ pre = decodeURIComponent(hm[1]); }catch(e){ pre = hm[1]; }
+      try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+      smsDlg(pre);
+    }, 400);
     document.addEventListener("click", function(e){
       var t0 = e.target && e.target.closest ? e.target : null;
       if(!t0) return;
       var b = t0.closest("[data-kbhelp]");
       if(b){ e.preventDefault(); kbHelp(); return; }
       if(t0.closest("[data-qadd]")){ e.preventDefault(); quickAddDlg(); return; }
+      if(t0.closest("[data-smsin]")){ e.preventDefault(); smsDlg(""); return; }
+      if(t0.closest("[data-smspaste]")){
+        e.preventDefault();
+        navigator.clipboard.readText().then(function(x){
+          var ta = document.getElementById("df0");
+          if(ta && x) ta.value = (ta.value.trim() ? ta.value.trim() + "\n\n" : "") + x;
+        }, function(){ toast("المتصفّح لم يسمح بقراءة الحافظة — الصقها بيدك"); });
+        return;
+      }
       if(t0.closest("[data-ptools]")){ e.preventDefault(); ui.planTools = !ui.planTools; render(); return; }
       if(t0.closest("[data-ledopen]")){ e.preventDefault(); ui.ledOpen = !ui.ledOpen; render(); return; }
       var qc = t0.closest("[data-qac]");
