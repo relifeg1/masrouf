@@ -17,7 +17,7 @@
 <title>مصروف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
 
 </head>
 <body>
@@ -27,45 +27,45 @@
   --fs-lg:17px; --fs-xl:21px; --fs-kpi:24px; --fs-display:34px;
   --s1:2px; --s2:4px; --s3:8px; --s4:12px; --s5:16px; --s6:24px;
   --r-bar:4px; --r-ui:10px; --r-card:16px; --r-pill:99px;
-  --bg:#F1F2F5; --card:#FFFFFF; --card-2:#F7F8FA;
-  --ink:#15171C; --ink-2:#5A616E; --ink-3:#646B78;
-  --line:#E2E5EB; --line-2:#CBD1DA;
-  --accent:#4C3AE3; --accent-soft:#EDEAFE;
-  --ok:#0F7355; --ok-2:#2E9E79; --ok-soft:#E2F1EC;
-  --cls-need:#0F7355; --cls-want:#8A5F10; --cls-duty:#B4342B;
-  --warn:#B4342B; --warn-soft:#FBE7E4;
-  --gold:#9A6B12; --gold-soft:#FBF1DC;
-  --track:#E6E9EF;
-  --shadow:0 1px 2px rgba(21,23,28,.05),0 10px 28px -20px rgba(21,23,28,.35);
-  --navbg:rgba(255,255,255,.92);
+  --bg:#F4F3F0; --card:#FFFFFF; --card-2:#EFEEE9;
+  --ink:#16171A; --ink-2:#5C6068; --ink-3:#72767E;
+  --line:#E7E5E0; --line-2:#D3D0C8;
+  --accent:#FF6A1A; --accent-soft:#FFEBDD;
+  --ok:#15803D; --ok-2:#22A35A; --ok-soft:#E3F4E8;
+  --cls-need:#15803D; --cls-want:#9A6400; --cls-duty:#D93C41;
+  --warn:#D93C41; --warn-soft:#FCE6E6;
+  --gold:#9A6400; --gold-soft:#FBF0D9;
+  --track:#EFEEE9;
+  --shadow:0 1px 2px rgba(0,0,0,.05);
+  --navbg:rgba(244,243,240,.94);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0D0F14; --card:#161922; --card-2:#1D212C;
-    --ink:#E9EBF1; --ink-2:#A3AAB9; --ink-3:#858D9C;
-    --line:#252A36; --line-2:#39404F;
-    --accent:#9C8BFF; --accent-soft:#1E1B33;
-    --ok:#4FC49E; --ok-2:#8FE3C4; --ok-soft:#12261F;
-    --cls-need:#4FC49E; --cls-want:#E0B45F; --cls-duty:#E58474;
-    --warn:#E58474; --warn-soft:#2A1815;
-    --gold:#D9A94E; --gold-soft:#2A2214;
-    --track:#222736;
+    --bg:#0B0C0E; --card:#15171A; --card-2:#1E2125;
+    --ink:#F2F3F5; --ink-2:#B4B8BF; --ink-3:#8E939C;
+    --line:#25282D; --line-2:#3A3E45;
+    --accent:#FF6A1A; --accent-soft:#2B1A10;
+    --ok:#3DDC84; --ok-2:#7EE8AE; --ok-soft:#10261A;
+    --cls-need:#3DDC84; --cls-want:#F5B83D; --cls-duty:#FF6161;
+    --warn:#FF6161; --warn-soft:#2C1416;
+    --gold:#F5B83D; --gold-soft:#2A2112;
+    --track:#1E2125;
     --shadow:none;
-    --navbg:rgba(19,22,29,.94);
+    --navbg:rgba(11,12,14,.94);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0D0F14; --card:#161922; --card-2:#1D212C;
-  --ink:#E9EBF1; --ink-2:#A3AAB9; --ink-3:#858D9C;
-  --line:#252A36; --line-2:#39404F;
-  --accent:#9C8BFF; --accent-soft:#1E1B33;
-  --ok:#4FC49E; --ok-2:#8FE3C4; --ok-soft:#12261F;
-  --cls-need:#4FC49E; --cls-want:#E0B45F; --cls-duty:#E58474;
-  --warn:#E58474; --warn-soft:#2A1815;
-  --gold:#D9A94E; --gold-soft:#2A2214;
-  --track:#222736;
+  --bg:#0B0C0E; --card:#15171A; --card-2:#1E2125;
+  --ink:#F2F3F5; --ink-2:#B4B8BF; --ink-3:#8E939C;
+  --line:#25282D; --line-2:#3A3E45;
+  --accent:#FF6A1A; --accent-soft:#2B1A10;
+  --ok:#3DDC84; --ok-2:#7EE8AE; --ok-soft:#10261A;
+  --cls-need:#3DDC84; --cls-want:#F5B83D; --cls-duty:#FF6161;
+  --warn:#FF6161; --warn-soft:#2C1416;
+  --gold:#F5B83D; --gold-soft:#2A2112;
+  --track:#1E2125;
   --shadow:none;
-  --navbg:rgba(19,22,29,.94);
+  --navbg:rgba(11,12,14,.94);
 }
 
 *{box-sizing:border-box}
@@ -80,17 +80,17 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:620px;margin:0 auto;padding:0 16px 108px;width:100%}
-h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.3;text-wrap:balance}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.3;text-wrap:balance}
+.mono{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
 
 .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 12px}
-.brand{font-family:"Alexandria",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.01em}
+.brand{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.01em}
 .mnav{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);
   border-radius:99px;padding:2px;box-shadow:var(--shadow)}
 .mnav button{border:0;background:transparent;color:var(--ink-2);font-size:17px;line-height:1;
   width:32px;height:32px;border-radius:50%;cursor:pointer;font-family:inherit}
 .mnav button:hover{background:var(--card-2);color:var(--ink)}
-.mnav .lbl{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:500;padding:0 4px;min-width:72px;text-align:center}
+.mnav .lbl{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:500;padding:0 4px;min-width:72px;text-align:center}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:14px}
 .card.p{padding:16px}
@@ -102,10 +102,10 @@ h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .hero{padding:24px 24px 16px}
 .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px}
 .lab{font-size:13px;color:var(--ink-3);margin-bottom:2px}
-.big{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:34px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.big{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:34px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
 .big .r{font-size:15px;font-weight:400;color:var(--ink-3);margin-inline-start:5px}
 .side{text-align:left}
-.side .v{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:21px;font-weight:600}
+.side .v{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;font-weight:600}
 .bar{height:10px;border-radius:99px;background:var(--track);overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
 .foot{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-top:8px;gap:12px;flex-wrap:wrap}
@@ -113,7 +113,7 @@ h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow)}
 .stat .lab{margin-bottom:4px}
-.stat .v{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:21px;font-weight:600;line-height:1.15}
+.stat .v{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;font-weight:600;line-height:1.15}
 .stat .s{font-size:11px;color:var(--ink-3);margin-top:2px}
 
 .ledbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;
@@ -125,7 +125,7 @@ h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .ygrid.ledger td{padding:3px 4px}
 .ygrid.ledger td.now{background:var(--accent-soft)}
 .lcell{width:52px;background:transparent;border:1.5px solid transparent;border-radius:8px;
-  padding:5px 4px;color:var(--ink-2);font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;
+  padding:5px 4px;color:var(--ink-2);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;
   font-variant-numeric:tabular-nums;text-align:center;direction:ltr;outline:none;
   -moz-appearance:textfield}
 .lcell::-webkit-outer-spin-button,.lcell::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -143,7 +143,7 @@ h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .daterow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
 .daterow label{font-size:11px;color:var(--ink-3);flex:none}
 .dinp{background:var(--card-2);border:1.5px solid var(--line);border-radius:10px;
-  padding:8px 12px;color:var(--ink);font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;
+  padding:8px 12px;color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;
   outline:none;direction:ltr}
 .dinp:focus{border-color:var(--accent);background:var(--card)}
 .dhint{font-size:11px;color:var(--ink-3)}
@@ -154,11 +154,11 @@ h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;lin
   cursor:pointer;width:26px;height:26px;border-radius:10px;font-size:13px;line-height:1;
   flex:none;font-family:inherit;padding:0}
 .mstrip2 .msy:hover{border-color:var(--accent);color:var(--accent)}
-.mstrip2 .msl{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:11px;color:var(--ink-3);
+.mstrip2 .msl{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3);
   flex:none;min-width:34px;text-align:center}
 .msrow{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;
   -webkit-overflow-scrolling:touch;scrollbar-width:none}
-.msrow .ms i{font-style:normal;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.msrow .ms i{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:10px;opacity:.55;margin-inline-end:4px}
 .msrow .ms.on i{opacity:.85}
 .msrow .ms u{display:none;text-decoration:none}
@@ -207,8 +207,8 @@ h1,h2,h3{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .track{display:block;height:6px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:6px}
 .track i{display:block;height:100%;border-radius:99px}
 .rt{display:block;text-align:left;flex:none}
-.rt .a{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;line-height:1.25}
-.rt .b{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:11px;color:var(--ink-3);line-height:1.3;margin-top:1px}
+.rt .a{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;line-height:1.25}
+.rt .b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3);line-height:1.3;margin-top:1px}
 .row.zero{opacity:.45}
 .row.tap{cursor:pointer}
 .row.tap:hover{background:var(--card-2)}
@@ -227,12 +227,12 @@ border-color:var(--accent);color:var(--accent)}
 .subrow:last-child{border-bottom:0}
 .subrow .tick{width:14px;height:14px;border-radius:4px;flex:none;opacity:.55}
 .subrow .sn{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.subrow .sv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;color:var(--ink-3)}
+.subrow .sv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-3)}
 .subadd{padding:12px 16px 12px}
 
 input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-width:100%}
 .ni{width:84px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:4px 8px;
-  color:var(--ink);font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;
+  color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;
   text-align:center;direction:ltr;outline:none}
 .ni:focus{border-color:var(--accent)}
 .ni.w{width:112px}
@@ -240,7 +240,7 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
 
 .amt-row{display:flex;gap:8px;margin-bottom:11px}
 .amt{flex:1 1 0;min-width:0;background:var(--card-2);border:1.5px solid var(--line);border-radius:16px;
-  padding:12px 16px;color:var(--ink);font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:21px;
+  padding:12px 16px;color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;
   font-weight:600;text-align:center;direction:ltr;outline:none}
 .amt::placeholder{color:var(--ink-3);font-weight:400}
 .amt:focus{border-color:var(--accent);background:var(--card)}
@@ -298,7 +298,7 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
 .item .t{flex:1;min-width:0}
 .item .t b{font-weight:500;font-size:15px}
 .item .t s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3)}
-.item .a{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;flex:none}
+.item .a{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;flex:none}
 
 .empty{text-align:center;color:var(--ink-3);font-size:13px;padding:24px 16px;line-height:1.8}
 .empty b{display:block;color:var(--ink-2);font-weight:600;font-size:15px;margin-bottom:4px}
@@ -309,7 +309,7 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
   border-inline-start:2px solid var(--line-2);padding-inline-start:12px}
 .hintnote b{color:var(--ink-2);font-weight:600}
 .flag b{font-weight:700}
-footer .vtag{opacity:.55;font-size:11px;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+footer .vtag{opacity:.55;font-size:11px;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
       letter-spacing:.2px;white-space:nowrap}
 .savebar{margin:12px 0}
 .wadd .emoface.ro{display:inline-flex;align-items:center;justify-content:center}
@@ -344,14 +344,14 @@ background:transparent;cursor:pointer;padding:0;transition:.12s}
 .schr>b{min-width:0;font-size:14px;font-weight:500;overflow:hidden;
 text-overflow:ellipsis;white-space:nowrap}
 .schr>s{text-decoration:none;font-size:11px;color:var(--ink-3);white-space:nowrap}
-.schr>i{font-style:normal;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:12.5px;
+.schr>i{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:12.5px;
 color:var(--ok);font-weight:600}
 .schr.no>i{color:var(--ink-3);font-weight:400}
 .schr>i.bad{color:var(--warn)}
 .pxr.one{grid-template-columns:minmax(0,1fr) auto}
 .pxr.one>s{min-width:0;white-space:normal}
 .wpxr{display:flex;flex-direction:column}
-.pxr>b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600}
+.pxr>b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .pxr>s{min-width:0;text-decoration:none;font-size:11px;color:var(--ink-3);line-height:1.7}
 .pxr.lo>b{color:var(--ok)}
 .wpx .wact{margin-top:8px}
@@ -405,7 +405,7 @@ padding:20px 14px 14px;cursor:pointer;text-align:center}
 .wbig{font-size:34px;line-height:1.1;filter:saturate(1.05)}
 .wnm3{font-size:15px;font-weight:600;max-width:100%;overflow:hidden;
 text-overflow:ellipsis;white-space:nowrap}
-.wpr{text-decoration:none;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;
+.wpr{text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;
 color:var(--ink-2);font-weight:600}
 .wchips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:2px}
 .wchip{font-size:10.5px;padding:2px 10px;border-radius:99px;background:var(--card-2);
@@ -424,14 +424,14 @@ display:flex;align-items:center;justify-content:center;font-size:17px;overflow:h
 .wtile.open .wtx{min-width:0;display:flex;flex-direction:column;gap:3px}
 .wtile.open .wnm3{font-size:15px;font-weight:600}
 .wtile.open .wchips{justify-content:flex-start;margin:0}
-.wtile.open .rt .a{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:14px}
+.wtile.open .rt .a{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:14px}
 .wtile.open .wtrack{position:absolute;inset-inline:0;bottom:0;margin:0;border-radius:0}
 .wcard.open .wbody{margin-top:0}
 .wcard.open .wcol>*{padding-top:8px}
 .wcard.open .wfoot{padding:9px 16px}
 .wfil{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .wfil .chip i{font-style:normal;margin-inline-start:6px;opacity:.6;
-font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:10px}
+font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px}
 .lnk{color:var(--accent);cursor:pointer}
 .wfab{position:fixed;inset-inline-end:18px;bottom:calc(88px + env(safe-area-inset-bottom));
 width:52px;height:52px;border-radius:99px;border:0;z-index:45;cursor:pointer;
@@ -478,7 +478,7 @@ border:1px solid var(--line);color:var(--ink-3)}
 .simnum b{font-weight:600}
 .simnum s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);margin-top:1px}
 .simrows{display:flex;flex-direction:column;gap:2px}
-.simr>b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600}
+.simr>b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .simr>s{min-width:0;text-decoration:none;font-size:11px;color:var(--ink-3);line-height:1.7}
 .simr.warn>b,.simr.cost>b{color:var(--warn)}
 .wout{}
@@ -616,7 +616,7 @@ footer{text-align:center;color:var(--ink-3);font-size:13px;padding:24px 0 0}
   .f2grid > .f2.half{grid-column:auto}
 }
 .f2 input:focus{border-color:var(--accent);background:var(--card)}
-.f2 input[type=number]{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600;font-size:21px;
+.f2 input[type=number]{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:21px;
   text-align:center;direction:ltr}
 .dacts{display:flex;gap:8px;margin-top:16px}
 .dacts .act{flex:1;padding:12px;font-size:15px;text-align:center;border-radius:16px}
@@ -631,7 +631,7 @@ color:var(--ink-3);transition:.14s}
 .dmore.on>i{transform:rotate(-180deg)}
 .dmore.on{color:var(--accent);border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){ .dmore>i{transition:none} }
-.wrng{display:block;text-decoration:none;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.wrng{display:block;text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
 font-size:10.5px;color:var(--ink-3);margin-top:2px}
 .dlgfoot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
 display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
@@ -651,7 +651,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .dlist li{display:flex;justify-content:space-between;gap:12px;font-size:13px;
   padding:8px 0;border-bottom:1px dashed var(--line)}
 .dlist li:last-child{border-bottom:0}
-.dlist .dv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600}
+.dlist .dv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
 
 .wiz{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:16px;
   margin-bottom:14px;box-shadow:var(--shadow)}
@@ -679,7 +679,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   line-height:1;padding:0 2px;opacity:.7}
 .lchip button:hover{opacity:1}
 
-.tpill{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:10px;padding:2px 8px;border-radius:99px;
+.tpill{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 8px;border-radius:99px;
   margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
 .tp-var{background:var(--card-2);color:var(--ink-3)}
 .tp-fix{background:var(--ok-soft);color:var(--ok)}
@@ -693,13 +693,13 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   border-bottom:1px solid var(--line);background:var(--card-2);font-size:13px;color:var(--ink-2)}
 .capline .fill{height:6px;border-radius:99px;background:var(--track);flex:1;min-width:70px;overflow:hidden}
 .capline .fill i{display:block;height:100%;border-radius:99px}
-.capline b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600;color:var(--ink)}
+.capline b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
 .capwarn{color:var(--warn);font-weight:600}
 .instbox{padding:12px 16px;border-bottom:1px solid var(--line)}
 .instbox:last-child{border-bottom:0}
 .instrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline}
 .instrow .inm{font-size:15px}
-.instrow .iv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600}
+.instrow .iv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .instrow .ix{font-size:11px;color:var(--ink-3);display:block;margin-top:2px}
 .instbar{display:flex;gap:2px;margin-top:7px}
 .instbar i{flex:1;height:6px;border-radius:4px;background:var(--line-2);display:block}
@@ -734,12 +734,12 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   align-items:stretch;justify-content:flex-end;gap:2px}
 .spark i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--line-2)}
 .spark i.last{background:var(--accent)}
-.spark em{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-style:normal;font-size:10px;
+.spark em{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:10px;
   color:var(--ink-3);text-align:center;direction:ltr}
 
 .cmp .cn{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cmp .cv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;color:var(--ink-3)}
-.cmp .cd{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;text-align:left;min-width:74px}
+.cmp .cv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-3)}
+.cmp .cd{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left;min-width:74px}
 .cmp .up{color:var(--warn)}
 .cmp .dn{color:var(--ok)}
 .clsbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--track);margin:10px 0 8px}
@@ -763,7 +763,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .mini.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .f2 textarea{width:100%;background:var(--card-2);border:1.5px solid var(--line);border-radius:16px;
   padding:12px 12px;color:var(--ink);font-size:13px;outline:none;min-height:160px;
-  font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;direction:ltr;text-align:left;resize:vertical}
+  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;direction:ltr;text-align:left;resize:vertical}
 .f2 textarea:focus{border-color:var(--accent)}
 
 @media (min-width:820px){
@@ -836,10 +836,10 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .kl{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:8px}
 .ki{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;
   justify-content:center;font-size:13px;flex:none}
-.kv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:24px;font-weight:600;
+.kv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:24px;font-weight:600;
   line-height:1.15;margin-top:8px;letter-spacing:-.02em;direction:ltr}
 .kd{font-size:11px;color:var(--ink-3);margin-top:4px;line-height:1.6}
-.kd b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600;direction:ltr;display:inline-block}
+.kd b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;direction:ltr;display:inline-block}
 .kd b.kup{color:var(--warn)}
 .kd b.kdn{color:var(--ok)}
 
@@ -858,7 +858,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .alrt .at b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
 .alrt .at s{text-decoration:none;font-size:11px;color:var(--ink-3);line-height:1.7;display:block}
-.alrt .at s b{display:inline;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ink-2);font-size:11px}
+.alrt .at s b{display:inline;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-size:11px}
 
 .sec:has(+ .card){background:var(--card);border:1px solid var(--line);
   border-radius:16px 16px 0 0;padding:13px 16px;margin:20px 0 0;
@@ -880,14 +880,14 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .sortbar .sbt .chip{color:var(--ink-3)}
 .sortbar .sbt .chip.on{color:var(--accent)}
 .ptab.pv{grid-template-columns:minmax(0,1fr) 58px 62px 58px 62px}
-.ptab .pp{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;color:var(--ink-3);
+.ptab .pp{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-3);
   text-align:center;line-height:1.3}
 .ptab .pp s{display:block;text-decoration:none;font-size:10px;margin-top:1px}
 .ptab .pp s.up{color:var(--warn)}
 .ptab .pp s.dn{color:var(--ok)}
 
 .wsum{font-size:13px;line-height:1.75;border-radius:10px;padding:9px 12px;margin-bottom:11px}
-.wsum b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600}
+.wsum b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
 .wsum.ok{background:var(--ok-soft);color:var(--ok)}
 .wsum.bad{background:var(--warn-soft);color:var(--warn)}
 
@@ -906,19 +906,19 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .ires .rq{background:var(--card);padding:11px 15px;display:block}
 .ires .rq s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);
   margin-bottom:3px}
-.ires .rq b{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:21px;
+.ires .rq b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;
   font-weight:600;line-height:1.15;letter-spacing:-.02em;direction:ltr;text-align:right}
 .ires .rq b.dim{color:var(--ink-3);font-weight:400}
 .ires .rq b.up{color:var(--ok)}
 .ires .rq b.dn{color:var(--warn)}
-.ires .rq em{display:block;font-style:normal;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.ires .rq em{display:block;font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:11px;color:var(--ink-3);margin-top:2px;direction:ltr;text-align:right}
 .ispark{display:flex;align-items:flex-end;gap:3px;padding:12px 15px 8px;width:100%}
 .ispark .sb{flex:1 1 0;min-width:0;display:flex;flex-direction:column;
   align-items:stretch;justify-content:flex-end;gap:3px}
 .ispark i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--line-2)}
 .ispark i.last{background:var(--ok-2)}
-.ispark em{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-style:normal;font-size:10px;
+.ispark em{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:10px;
   color:var(--ink-3);text-align:center;direction:ltr}
 .invclose{margin-top:0;padding-top:0;border-top:0}
 .invclose .arow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -952,7 +952,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .qinc .f{display:flex;flex-direction:column;gap:3px;flex:none}
 .qinc .f label{font-size:10px;color:var(--ink-3)}
 .qinc .qi2{width:104px;background:var(--card-2);border:1.5px solid var(--line);
-  border-radius:10px;padding:6px 10px;color:var(--ink);font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+  border-radius:10px;padding:6px 10px;color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:15px;font-weight:600;text-align:center;direction:ltr;outline:none}
 .qinc .qi2:focus{border-color:var(--accent);background:var(--card)}
 .qinc .qsum{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;
@@ -960,7 +960,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .qinc .qs{display:flex;flex-direction:column;gap:1px;text-align:left;
   font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:normal}
 .qinc .qs s{text-decoration:none;font-size:10px;color:var(--ink-3)}
-.qinc .qs b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600}
+.qinc .qs b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600}
 .qinc .qs b.ok{color:var(--ok)}
 .qinc .qs b.bad{color:var(--warn)}
 .qinc .qs.big b{font-size:21px;letter-spacing:-.02em}
@@ -979,13 +979,13 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   background:var(--card);border:1px solid var(--line);border-radius:16px;
   box-shadow:var(--shadow);margin-bottom:10px}
 .qbar .qp{font-size:11px;color:var(--ink-2);flex:none}
-.qbar .qp b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;color:var(--ink)}
+.qbar .qp b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;color:var(--ink)}
 .qbar .qtrack{flex:1 1 90px;min-width:70px;height:6px;border-radius:99px;
   background:var(--track);overflow:hidden}
 .qbar .qtrack i{display:block;height:100%;border-radius:99px;background:var(--ok);
   transition:width .25s}
 .qbar .qh{font-size:11px;color:var(--ink-3);flex:1 1 100%;line-height:1.6}
-.qbar .qh b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ink-2);font-weight:600}
+.qbar .qh b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 @media (min-width:820px){
   .qbar .qh{flex:0 1 auto;margin-inline-start:auto}
 }
@@ -1011,7 +1011,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .frow .fd{width:10px;height:10px;border-radius:3px}
 .frow .fn b{display:block;font-size:15px;font-weight:500}
 .frow .fn s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3)}
-.frow .fv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;text-align:left}
+.frow .fv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
 .frow .fv s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);font-weight:400}
 
 .rbar{display:block;height:5px;border-radius:99px;background:var(--track);
@@ -1025,7 +1025,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .trow .tn b{font-size:15px;font-weight:500}
 .trow .tc{font-size:10px;padding:1px 7px;border-radius:99px;margin-inline-start:6px;
   vertical-align:middle}
-.trow .tv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;text-align:left}
+.trow .tv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
 .trow .tv s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);font-weight:400}
 
 .clsnag{padding:12px 15px;background:var(--gold-soft);color:var(--gold);
@@ -1042,11 +1042,11 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .arow .an b{display:block;font-size:15px;font-weight:500}
 .arow .an s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3)}
 .arow .av{text-align:left}
-.arow .av b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600}
+.arow .av b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600}
 .arow .av b.up{color:var(--warn)}
 .arow .av b.dn{color:var(--ok)}
 .arow .av s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);
-  font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace}
+  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
 
 .srow{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;
   padding:9px 15px;border-bottom:1px solid var(--line)}
@@ -1054,7 +1054,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .srow.tot{background:var(--card-2);font-weight:600}
 .srow .sm{font-size:11px;color:var(--ink-2);white-space:nowrap}
 .srow .sn2{font-size:11px;color:var(--ink-3)}
-.srow .sv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600;text-align:left}
+.srow .sv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;text-align:left}
 .srow .sv.neg{color:var(--warn)}
 .srow .sv s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);font-weight:400}
 
@@ -1070,7 +1070,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
   justify-content:center;font-size:13px}
 .crow .cn{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crow .cn s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);
-  font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace}
+  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
 .crow .cb{display:flex;gap:3px;flex:none}
 .crow .cb .chip{padding:2px 9px;font-size:11px;border-width:1px}
 
@@ -1080,11 +1080,11 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .rrow.bad{background:var(--warn-soft)}
 .rrow .rn b{display:block;font-size:15px;font-weight:600}
 .rrow .rn s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);margin-top:1px}
-.rrow .rv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600}
+.rrow .rv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .rrow.bad .rv{color:var(--warn)}
 .rlist{margin:8px 0 0;padding-inline-start:16px;font-size:13px;line-height:1.8}
-.rlist b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace}
-.rpill{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:10px;padding:2px 7px;border-radius:99px;
+.rlist b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.rpill{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 7px;border-radius:99px;
   margin-inline-start:6px;white-space:nowrap;vertical-align:middle;
   background:var(--card-2);color:var(--ink-3)}
 .rpill.bad{background:var(--warn-soft);color:var(--warn);font-weight:600}
@@ -1097,14 +1097,14 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .brow .bi{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;
   justify-content:center;font-size:13px}
 .brow .bn{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.brow .bv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600}
+.brow .bv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .brow .bv.dim{color:var(--ink-3);font-weight:400}
 .brow .ba{color:var(--ink-3);font-size:11px;text-align:center}
-.brow .bd{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:11px;text-align:left;color:var(--ink-3)}
+.brow .bd{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;text-align:left;color:var(--ink-3)}
 .brow .bd.up{color:var(--warn)}
 .brow .bd.dn{color:var(--ok)}
 .bsum{font-size:13px;line-height:1.7;border-radius:10px;padding:9px 12px}
-.bsum b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600}
+.bsum b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
 .bsum.ok{background:var(--ok-soft);color:var(--ok)}
 .bsum.warn{background:var(--gold-soft);color:var(--gold)}
 .bsum.bad{background:var(--warn-soft);color:var(--warn)}
@@ -1128,13 +1128,13 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .psteps .pstep:hover{background:var(--card-2)}
 .psteps .pstep .sn{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);
   margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.psteps .pstep b{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:21px;
+.psteps .pstep b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;
   font-weight:600;line-height:1.15;letter-spacing:-.02em;direction:ltr;text-align:right}
 .psteps .pstep em{display:block;font-style:normal;font-size:11px;color:var(--ink-2);
   margin-top:3px}
 .psteps .pstep .ss{display:block;font-style:normal;font-size:10px;color:var(--ink-3);
   margin-top:1px}
-.psteps .pstep .sn i{font-style:normal;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.psteps .pstep .sn i{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   color:var(--ink-3);margin-inline-end:5px;font-size:10px}
 .psteps .pstep.l-inc b{color:var(--ink)}
 .psteps .pstep.l-duty b{color:var(--ink-2)}
@@ -1173,7 +1173,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .setnav .snv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   width:100%;text-align:right;border:0;background:transparent;color:var(--ink-2);
   font-family:inherit;font-size:13px;padding:9px 12px;border-radius:10px;cursor:pointer}
-.setnav .snv s{text-decoration:none;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.setnav .snv s{text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:11px;color:var(--ink-3);flex:none}
 .setnav .snv:hover{background:var(--card-2);color:var(--ink)}
 .setnav .snv.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
@@ -1216,7 +1216,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
   .navbrand .nbm{width:28px;height:28px;border-radius:9px;background:var(--accent);
     color:#fff;display:flex;align-items:center;justify-content:center;
     font-size:15px;flex:none}
-  .navbrand b{font-family:"Alexandria",sans-serif;font-size:15px;font-weight:700;
+  .navbrand b{font-family:"Readex Pro",sans-serif;font-size:15px;font-weight:700;
     letter-spacing:-.01em;color:var(--ink);display:block}
   .navbrand .nbt{display:flex;flex-direction:column;gap:1px;min-width:0}
   .navbrand .beta{display:inline-flex;align-items:center;gap:4px;
@@ -1296,8 +1296,8 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
   .wrap{padding:0 40px 44px}
 }
 @media (min-width:1520px){
-  .wrap{padding-inline-start:calc((100vw - 212px - 1280px) / 2);
-        padding-inline-end:calc((100vw - 212px - 1280px) / 2)}
+  .wrap{padding-inline-start:calc((100vw - 232px - 1280px) / 2);
+        padding-inline-end:calc((100vw - 232px - 1280px) / 2)}
 }
 
 
@@ -1305,12 +1305,12 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
   border-bottom:1px solid var(--line);background:var(--card-2)}
 .bankhead .bn{flex:1;min-width:0;font-size:15px;font-weight:600;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
-.bankhead .bv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600}
+.bankhead .bv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600}
 .bankhead .bc{font-size:11px;color:var(--ink-3)}
 .acct{padding-inline-start:24px;cursor:pointer}
 .acct:hover{background:var(--card-2)}
 .acct .an{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acct .av{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;text-align:left}
+.acct .av{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
 .tagline{display:flex;align-items:center;gap:4px;margin-top:3px;flex-wrap:wrap}
 .tag{font-size:10px;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .tag.ops{background:var(--card-2);color:var(--ink-3)}
@@ -1322,7 +1322,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .dbar{display:block;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
 .dbar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
 .dtx{display:block;font-size:11px;color:var(--ink-3);margin-top:5px}
-.dtx b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ink-2);font-weight:600}
+.dtx b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .dtx b.rem{color:var(--warn)}
 .apanel{background:var(--card-2);border-bottom:1px solid var(--line);padding:8px 16px 12px}
 .apanel .lab{margin-bottom:6px}
@@ -1334,23 +1334,23 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .ahint{font-size:10px;color:var(--ink-3);padding:0 0 4px;line-height:1.6}
 .salpill{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--ok-soft);
   color:var(--ok);font-weight:600;white-space:nowrap}
-.spentpill{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600;color:var(--warn)}
+.spentpill{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--warn)}
 .abtns{display:flex;gap:4px;flex-wrap:wrap;margin-top:9px}
 .srcpick{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
 .srcpick .lab{margin-bottom:6px}
-.itemacct{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:10px;padding:2px 4px;
+.itemacct{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 4px;
   border-radius:99px;background:var(--card-2);color:var(--ink-3);margin-inline-start:6px}
 
 .yrow{display:grid;grid-template-columns:64px minmax(0,1fr) 78px;gap:12px;align-items:center;
   padding:8px 16px;border-bottom:1px solid var(--line)}
 .yrow:last-child{border-bottom:0}
 .yrow.now{background:var(--accent-soft)}
-.yrow .ym{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;color:var(--ink-2)}
+.yrow .ym{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-2)}
 .yrow.now .ym{color:var(--accent);font-weight:600}
 .ybars{display:flex;flex-direction:column;gap:2px}
 .ybar{height:7px;border-radius:99px;background:var(--track);overflow:hidden;display:block}
 .ybar i{display:block;height:100%;border-radius:99px}
-.yrow .ys{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600;text-align:left}
+.yrow .ys{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;text-align:left}
 .yrow .ys s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);font-weight:400}
 .yrow.empty{opacity:.4}
 .ylegend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;font-size:11px;
@@ -1369,7 +1369,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
   font-size:13px}
 .ygrid thead .cn{background:var(--card-2);z-index:3}
 .ygrid tbody tr:hover .cn{background:var(--card-2)}
-.ygrid .v{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-variant-numeric:tabular-nums}
+.ygrid .v{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
 .ygrid .z{color:var(--ink-3);opacity:.4}
 .ygrid .tot{font-weight:600;background:var(--card-2)}
 .ygrid tfoot td{font-weight:600;background:var(--card-2);border-bottom:0}
@@ -1378,10 +1378,10 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
   border-bottom:1px solid var(--line)}
 .tl{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .tl:last-child{border-bottom:0}
-.tl .tm{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:11px;color:var(--ink-3);
+.tl .tm{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3);
   flex:none;min-width:62px}
 .tl .tn{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tl .tv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600;color:var(--warn)}
+.tl .tv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--warn)}
 
 .ptab{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px 60px;gap:4px;
   align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
@@ -1400,7 +1400,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .ptab .ptrack{display:block;height:3px;border-radius:99px;background:var(--track);
   overflow:hidden;margin-top:4px}
 .ptab .ptrack i{display:block;height:100%;border-radius:99px}
-.ptab .pv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;text-align:center;
+.ptab .pv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;text-align:center;
   font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .ptab .pv.plan{font-weight:600;color:var(--ink)}
 .ptab .pv.neg{color:var(--warn);font-weight:600}
@@ -1412,7 +1412,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .ptab.zero .pnm b{color:var(--ink-3);font-weight:400}
 .carrybtn{border:0;background:var(--ok-soft);color:var(--ok);border-radius:99px;
   font-size:10px;padding:2px 8px;cursor:pointer;margin-inline-start:5px;
-  font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;white-space:nowrap}
+  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
 .carrybtn.neg{background:var(--warn-soft);color:var(--warn)}
 .carrybtn:hover{filter:brightness(1.15)}
 .sortbar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px 12px;
@@ -1440,7 +1440,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .fitbar.down .ft b{color:var(--warn)}
 .fitbar.up .ft b{color:var(--ok)}
 .fitbar .ft s{text-decoration:none;font-size:13px;color:var(--ink-2);display:block;margin-top:3px}
-.fitbar .ft s b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;display:inline;font-size:13px;color:var(--ink)}
+.fitbar .ft s b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;display:inline;font-size:13px;color:var(--ink)}
 .fitbar .fh{font-size:11px;color:var(--ink-3);margin-top:10px;line-height:1.75}
 .fitbar .fh b{color:var(--ink-2);font-weight:600}
 .hintnote.gcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
@@ -1468,7 +1468,7 @@ padding:3px 6px;transition:background .14s}
 .qtab .qt.has:hover .qsx{border-color:var(--accent);color:var(--accent);
 background:var(--accent-soft)}
 .qtab .qsx{gap:5px;padding:3px 7px 3px 5px}
-.qtab .qsx>em{font-style:normal;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.qtab .qsx>em{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
 font-size:10px;opacity:.75}
 .qtab .qsx.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 .qtab .qsx.on>i{transform:rotate(-180deg)}
@@ -1487,18 +1487,18 @@ animation:qsubIn .18s ease-out both}
 
 .lgr{grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px}
 .lgr .sub{white-space:normal;line-height:1.7}
-.lgr .sub em{font-style:normal;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.lgr .sub em{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
 color:var(--ink-2);font-size:11px}
 .lgmv{display:flex;align-items:center;gap:7px}
 .lgn{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:56px;
 padding:4px 9px;border-radius:9px;background:var(--card-2)}
 .lgn>s{text-decoration:none;font-size:9.5px;color:var(--ink-3)}
-.lgn>b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:14px;font-weight:600;
+.lgn>b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:14px;font-weight:600;
 color:var(--ink-3);font-variant-numeric:tabular-nums;direction:ltr}
 .lgn.to{background:var(--accent-soft)}
 .lgn.to>b{color:var(--ink)}
 .lgmv>i{font-style:normal;color:var(--ink-3);font-size:12px}
-.subh .ds{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:10.5px;color:var(--ink-3)}
+.subh .ds{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10.5px;color:var(--ink-3)}
 .lfil{margin-bottom:10px}
 .lgn.out{background:var(--warn-soft)}
 .lgn.out>b{color:var(--warn)}
@@ -1547,12 +1547,12 @@ color:var(--gold);white-space:nowrap}
 .qtab .qt b{font-size:13px;font-weight:500;display:block;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
 .qtab .qt s{text-decoration:none;font-size:10px;color:var(--ink-3);display:block}
-.qtab .qv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;text-align:center;
+.qtab .qv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;text-align:center;
   color:var(--ink-2);font-variant-numeric:tabular-nums}
 .qtab .qv.neg{color:var(--warn);font-weight:600}
 .qtab .qv.dim{opacity:.35}
 .qtab input.qin{width:100%;background:var(--card-2);border:1.5px solid var(--line);
-  border-radius:10px;padding:8px 4px;color:var(--ink);font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+  border-radius:10px;padding:8px 4px;color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:15px;font-weight:600;text-align:center;direction:ltr;outline:none}
 .qtab input.qin:focus{border-color:var(--accent);background:var(--card)}
 .qtab input.qin.has{border-color:var(--ok);color:var(--ok)}
@@ -1565,24 +1565,24 @@ color:var(--gold);white-space:nowrap}
 .own .od{width:9px;height:9px;border-radius:4px;flex:none}
 .own .on{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .own .os{font-size:11px;color:var(--ink-3);display:block}
-.own .ov{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;text-align:left}
+.own .ov{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
 .own .ov.neg{color:var(--warn)}
 .mstrip{display:grid;grid-template-columns:56px minmax(0,1fr) 66px;gap:12px;align-items:center;
   padding:8px 16px;border-bottom:1px solid var(--line)}
 .mstrip:last-of-type{border-bottom:1px solid var(--line)}
 .mstrip.now{background:var(--accent-soft)}
-.mstrip .mm{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:11px;color:var(--ink-3)}
+.mstrip .mm{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3)}
 .mstrip.now .mm{color:var(--accent);font-weight:600}
 .mstrip .mb{display:flex;flex-direction:column;gap:2px}
 .mstrip .mbar{display:block;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
 .mstrip .mbar i{display:block;height:100%;border-radius:99px}
-.mstrip .mv2{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600;text-align:left}
+.mstrip .mv2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;text-align:left}
 .mstrip .mv2 s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);font-weight:400}
 .invpath{padding:16px 16px}
 .invpath .ip{display:flex;justify-content:space-between;gap:12px;font-size:13px;
   padding:8px 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
 .invpath .ip:last-of-type{border-bottom:0}
-.invpath .ip b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600;color:var(--ink)}
+.invpath .ip b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
 .invpath .ip b.up{color:var(--ok)}
 .invpath .ip b.dn{color:var(--warn)}
 
@@ -1592,7 +1592,7 @@ color:var(--gold);white-space:nowrap}
 .proof .pk{font-size:10px;font-weight:700;color:var(--ok);flex:none}
 .proof.bad .pk{color:var(--warn)}
 .proof .pt{font-size:11px;color:var(--ink-2);line-height:1.7}
-.proof .pt b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600;color:var(--ink)}
+.proof .pt b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
 .proof .pt b.g{color:var(--warn)}
 
 .lgw{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
@@ -1603,8 +1603,8 @@ color:var(--gold);white-space:nowrap}
 .lg .lk.ok{background:var(--ok-soft);color:var(--ok)}
 .lg .lk.warn{background:var(--warn-soft);color:var(--warn)}
 .lg .lt{font-size:11px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lg .ld{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:10px;color:var(--ink-3);direction:ltr}
-.lg .la{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600;direction:ltr}
+.lg .ld{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;color:var(--ink-3);direction:ltr}
+.lg .la{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;direction:ltr}
 .lg .la.ok{color:var(--ok)}
 .lg .la.warn{color:var(--warn)}
 
@@ -1623,21 +1623,21 @@ border:1px solid var(--line);border-radius:16px;gap:8px;justify-content:center}
 .vb{flex:1 1 0;max-width:64px;min-width:0;display:flex;flex-direction:column;
 justify-content:flex-end;align-items:stretch;gap:0}
 .vb i{display:block;width:100%}
-.vb .vn{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:10.5px;
+.vb .vn{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10.5px;
 font-weight:600;text-align:center;margin-bottom:4px;color:var(--ok)}
 .vb.neg .vn{color:var(--warn)}
 .vb i.gap.up{background:var(--ok);border-radius:4px 4px 0 0}
 .vb i.gap.dn{background:var(--warn);border-radius:4px 4px 0 0;opacity:.85}
-.vb em{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-style:normal;font-size:10px;
+.vb em{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:10px;
 color:var(--ink-3);text-align:center;margin-top:5px;direction:ltr}
 .vslg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11px;
 color:var(--ink-3)}
-.vslg b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ink-2);font-weight:600}
+.vslg b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .zrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;
 align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
 .zrow:last-of-type{border-bottom:0}
 .zrow .zl{font-size:13px;color:var(--ink-2)}
-.zrow .zv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:19px;font-weight:600;
+.zrow .zv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:600;
 text-align:left}
 .zrow.big .zv{font-size:25px}
 .zrow .zv.ok{color:var(--ok)}
@@ -1653,8 +1653,8 @@ background:var(--card-2);margin-top:6px}
 color:var(--ink-2)}
 .alleg i{display:inline-block;width:10px;height:10px;border-radius:3px;
 margin-inline-end:5px;vertical-align:middle}
-.alleg b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600}
-.alleg s{text-decoration:none;color:var(--ink-3);font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace}
+.alleg b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
+.alleg s{text-decoration:none;color:var(--ink-3);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
 .ygrid .tsub{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);
 margin-top:2px}
 .itogs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -1692,7 +1692,7 @@ opacity:.45}
   text-overflow:ellipsis;white-space:nowrap}
 .ihead .it s{text-decoration:none;font-size:11px;color:var(--ink-3);display:block;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ihead .iv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:17px;font-weight:600}
+.ihead .iv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600}
 .ibody{padding:12px 16px 16px}
 .ibody .lab{margin-bottom:6px}
 .iedit{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
@@ -1701,14 +1701,14 @@ opacity:.45}
   padding-top:12px;border-top:1px solid var(--line)}
 .perf .pf{display:block;min-width:0}
 .perf .pf s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3)}
-.perf .pf b{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:17px;
+.perf .pf b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;
   font-weight:600;line-height:1.25;direction:ltr}
 .perf .pf b.up{color:var(--ok)}
 .perf .pf b.dn{color:var(--warn)}
 .perf .pf em{font-style:normal;font-size:10px;color:var(--ink-3)}
 .invclose{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .invclose .calc{font-size:11px;color:var(--ink-3);margin-top:8px;line-height:1.7}
-.invclose .calc b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ink-2);font-weight:600}
+.invclose .calc b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .invclose .calc b.up{color:var(--ok)}
 .invclose .calc b.dn{color:var(--warn)}
 .invclose .calc .sep{opacity:.4}
@@ -1719,7 +1719,7 @@ opacity:.45}
 .env:hover{background:var(--card-2)}
 .env .en{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .env .es{font-size:11px;color:var(--ink-3);display:block}
-.env .ev{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;text-align:left;
+.env .ev{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left;
   min-width:56px}
 .env .track{margin-top:5px}
 .env .carry{font-size:10px;padding:2px 4px}
@@ -1728,7 +1728,7 @@ opacity:.45}
   display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .envhead b{font-size:13px;color:var(--ink-2);font-weight:600}
 .envhead s{text-decoration:none;font-size:10px;color:var(--ink-3)}
-.envhead .t{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:13px;font-weight:600;color:var(--ink)}
+.envhead .t{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--ink)}
 
 .freefree{color:var(--ok)}
 .anhead{padding:18px 20px 16px;border-inline-start:3px solid var(--warn)}
@@ -1808,12 +1808,12 @@ padding:10px 15px;border-top:1px solid var(--line)}
   text-overflow:ellipsis;white-space:nowrap}
 .ecard .etx s{text-decoration:none;font-size:11px;color:var(--ink-3);display:block;margin-top:1px}
 .ecard .eamt{text-align:left}
-.ecard .eamt b{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:17px;font-weight:600}
-.ecard .eamt s{display:block;text-decoration:none;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.ecard .eamt b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600}
+.ecard .eamt s{display:block;text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:10px;color:var(--ink-3)}
 .ecard .eamt b.pos{color:var(--ok)}
 .ecard .eamt b.neg{color:var(--warn)}
-.chg{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:10px;padding:2px 8px;border-radius:99px;
+.chg{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 8px;border-radius:99px;
   margin-inline-start:6px;white-space:nowrap}
 .chg.up{background:var(--warn-soft);color:var(--warn)}
 .chg.dn{background:var(--ok-soft);color:var(--ok)}
@@ -1831,6 +1831,122 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .ftab .pj .track i{display:block;height:100%;border-radius:3px}
 .ftab .st{font-size:12px;font-weight:600}
 .ftab .st.ok{color:var(--ok)} .ftab .st.warn{color:var(--gold)} .ftab .st.bad{color:var(--warn)}
+
+.nxv{display:block}
+.nxv .card{border:0;box-shadow:0 0 0 1px var(--line),var(--shadow);border-radius:14px;padding:14px 16px;margin:0}
+.nxv h2,.nxv .card h2{font-size:16px !important;line-height:1.3;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:16px;font-weight:600}
+.nxv h3{font-size:14px;display:flex;justify-content:space-between;margin:14px 0 2px;color:var(--ink-3);font-weight:600}
+.nxv .hint{font-size:13px;color:var(--ink-3)}
+.nxv .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nxv .neg{color:var(--warn)} .nxv .pos{color:var(--ok)} .nxv .wrn{color:var(--gold)}
+.nxv .f1{flex:1;min-width:0}
+.nxv .chip{border:0;background:var(--card-2);border-radius:99px;padding:0 11px;min-height:26px;font-size:12.5px;cursor:pointer;color:var(--ink);box-shadow:0 0 0 1px var(--line);font-family:inherit}
+.nx-k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.nx-kp .l{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--ink-3);font-size:13px}
+.nx-kp .v{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px}
+.nx-big{font:700 26px/1.1 "Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:block}
+.nx-spk{display:flex;gap:3px;align-items:flex-end;height:28px;width:56px}
+.nx-spk i{flex:1;border-radius:2px}
+.nx-t3{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.nx-stack{display:grid;gap:14px;align-content:start}
+.nx-ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.nx-rowb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 8px;margin:0 -4px;border-radius:9px;width:calc(100% + 8px);cursor:pointer}
+.nx-rowb:hover{background:var(--card-2)}
+.nx-rowb:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.nx-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;flex:none;background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--k)}
+.nx-r1,.nx-r2{display:flex;justify-content:space-between;gap:8px}
+.nx-r2{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.nx-bar{height:6px;border-radius:3px;background:var(--card-2);overflow:hidden;margin-top:4px}
+.nx-bar i{display:block;height:100%;border-radius:3px}
+.nx-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.nx-row:last-child{border-bottom:0}
+.nxv .sm{font-size:13.5px}
+.nx-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.nx-avail{display:grid !important;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.nx-dn{border-radius:50%;display:grid;place-items:center;flex:none;margin:auto}
+.nx-dn>div{width:68%;height:68%;border-radius:50%;background:var(--card);display:grid;place-items:center;align-content:center;text-align:center;gap:1px}
+.nx-lg{display:flex;gap:6px;align-items:center;padding:2px 0;font-size:13px}
+.nx-days{display:flex;gap:3px;align-items:flex-end;position:relative}
+.nx-days button{all:unset;flex:1;height:100%;display:flex;align-items:flex-end;cursor:pointer;border-radius:3px}
+.nx-days button i{display:block;width:100%;border-radius:3px;background:var(--ink);opacity:.7}
+.nx-days button.fu{cursor:default}
+.nx-days button.fu i{background:var(--card-2);opacity:1}
+.nx-days button.td i,.nx-days button.sel i{background:var(--accent);opacity:1}
+.nx-days button.sel i{outline:2px solid var(--accent);outline-offset:1px}
+.nx-days button:hover i{opacity:1}
+.nx-pl{position:absolute;inset-inline:0;border-top:1.5px dashed var(--accent);pointer-events:none}
+.nx-pl span{position:absolute;left:0;top:-20px;font-size:12px;color:var(--accent);background:var(--card);padding:0 4px}
+.nx-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:4px}
+.nx-ins{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:10px;background:var(--card-2);margin-top:7px;font-size:14px}
+.nx-ins .nx-dot{margin-top:8px}
+.nx-ins .f1>b{display:block;font-weight:600}
+.nx-ins .f1>s{display:block;text-decoration:none;font-size:12.5px;color:var(--ink-2);margin-top:1px}
+.nx-ins .mini{flex:none;align-self:center}
+.nx-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nx-up>div{border-radius:10px;box-shadow:0 0 0 1px var(--line);padding:8px 10px;display:grid}
+@media (max-width:1180px){ .nx-t3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .nx-t3>.c3{grid-column:1/-1} }
+@media (max-width:860px){ .nx-k4{grid-template-columns:repeat(2,minmax(0,1fr))} .nx-t3{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:420px){ .nx-avail{grid-template-columns:minmax(0,1fr)} }
+
+.nxsp{display:grid;gap:14px}
+.nx-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nx-in{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 12px;min-height:40px;font:inherit;font-size:16px;flex:1;min-width:180px}
+select.nx-in{flex:none;font-size:14px}
+.nx-btn{border:0;background:var(--accent);color:#fff;font-weight:600;border-radius:10px;padding:0 16px;min-height:40px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.nxv .chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.nx-scroll{overflow-x:auto}
+.nx-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.nx-tbl th{font-weight:500;color:var(--ink-3);text-align:start;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px}
+.nx-tbl td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.nx-tbl .e{text-align:end}
+.nx-tbl tr.gh td{background:var(--card-2);font-weight:600;font-size:13.5px}
+.nx-tbl tr.tap{cursor:pointer}
+.nx-tbl tr.tap:hover td{background:color-mix(in srgb,var(--card-2) 60%,transparent)}
+.nx-cell{display:inline-flex;gap:9px;align-items:center}
+.nx-tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;background:color-mix(in srgb,var(--k) 15%,transparent);color:color-mix(in srgb,var(--k) 70%,var(--ink));white-space:nowrap}
+.nx-x{border:0;background:none;color:var(--ink-3);cursor:pointer;border-radius:8px;width:30px;height:30px;font-size:13px}
+.nx-x:hover{background:var(--warn-soft);color:var(--warn)}
+.nx-foot{padding:8px 8px 4px;text-align:end}
+.toast.hasundo{pointer-events:auto;display:flex;gap:12px;align-items:center}
+.toast .tundo{border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer;font-family:inherit}
+@media (max-width:620px){ .nx-tbl .c-cd,.nx-tbl .c-src{display:none} }
+
+.nx-t2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:stretch}
+.nx-roll{min-width:0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+.nx-roll>.nx-rc{flex:0 0 190px;scroll-snap-align:start;text-align:start;border:0;cursor:pointer;font:inherit;color:inherit;display:grid;gap:4px;align-content:start}
+.nx-rc:hover{box-shadow:0 0 0 1.5px var(--accent)}
+.nx-rn{margin-top:6px;font-weight:600}
+.nx-btn.sm{min-height:32px;padding:0 12px;font-size:13.5px;border-radius:8px}
+.nxv .chip.r{background:var(--warn-soft);color:var(--warn);box-shadow:none}
+.nxv .chip.g{background:var(--ok-soft);color:var(--ok);box-shadow:none}
+.nxpl{margin-bottom:14px}
+@media (max-width:860px){ .nx-t2{grid-template-columns:minmax(0,1fr)} }
+
+.nx-seg{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0 8px}
+.nx-seg i{display:block;height:100%}
+.nxmn{margin-bottom:14px}
+
+.nx-t2r{display:grid;gap:14px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.nx-mb{display:flex;gap:8px;align-items:flex-end;height:190px}
+.nx-mb button{all:unset;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;cursor:pointer;gap:4px}
+.nx-mb button i{display:block;border-radius:6px;background:var(--ink);opacity:.18}
+.nx-mb button:hover i{opacity:.35}
+.nx-mb button.on i{background:var(--accent);opacity:1}
+.nx-mb button span{font-size:11.5px;color:var(--ink-3);text-align:center}
+.nx-mb button:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+.nx-share{padding:7px 0;border-bottom:1px solid var(--line)}
+.nx-share:last-child{border-bottom:0}
+.nxrp{margin-bottom:14px}
+@media (max-width:860px){ .nx-t2r{grid-template-columns:minmax(0,1fr)} .nx-mb{height:150px} }
+
+.nx-scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70}
+.nx-drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--bg);z-index:71;overflow-y:auto;padding:18px;box-shadow:20px 0 60px rgba(0,0,0,.3);animation:nxslide .22s ease}
+@keyframes nxslide{from{transform:translateX(-105%)}to{transform:none}}
+.nx-drawer .fdgrid{margin-bottom:10px}
+.nx-h3{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;color:var(--ink-3);font-weight:600}
+.nx-drfoot{margin-top:16px;position:sticky;bottom:-18px;background:var(--bg);padding:10px 0 14px}
+.nx-btn.g{background:var(--card-2);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+@media (prefers-reduced-motion:reduce){ .nx-drawer{animation:none} }
 .ftab .neg{color:var(--warn)}
 .payrev{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .payrev summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
@@ -1868,7 +1984,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
   border-bottom:1px solid var(--line)}
 .eled th:first-child{text-align:right}
 .eled td{padding:8px 4px;text-align:center;border-bottom:1px dashed var(--line);
-  font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-variant-numeric:tabular-nums}
+  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
 .eled td:first-child{text-align:right;color:var(--ink-3);font-size:11px}
 .eled tr:last-child td{border-bottom:0}
 .eled td.bal{font-weight:600;color:var(--ink)}
@@ -1877,7 +1993,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .eacct{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;
   border-top:1px dashed var(--line);font-size:13px;color:var(--ink-3)}
 .eacct b{color:var(--ink-2);font-weight:600}
-.eacct .bal2{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ok);font-weight:600}
+.eacct .bal2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ok);font-weight:600}
 .esum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;padding-top:12px;
   border-top:1px solid var(--line)}
 .esum div{text-align:center}
@@ -1888,7 +2004,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .gmode.full{background:var(--ok);color:#fff;font-weight:600}
 .gcalc{font-size:11px;color:var(--ink-3);margin-top:7px;padding-top:8px;
   border-top:1px dashed var(--line);line-height:1.7}
-.gcalc b{color:var(--ink-2);font-weight:600;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace}
+.gcalc b{color:var(--ink-2);font-weight:600;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
 .grow{cursor:pointer}
 .grow:hover{background:var(--card-2)}
 .grow.done{background:var(--ok-soft)}
@@ -1898,12 +2014,12 @@ padding:10px 15px;border-top:1px solid var(--line)}
   text-overflow:ellipsis;white-space:nowrap}
 .grow .gtx s{text-decoration:none;font-size:11px;color:var(--ink-3);display:block;margin-top:1px}
 .grow .gamt{text-align:left}
-.grow .gamt b{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:17px;font-weight:600}
+.grow .gamt b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600}
 .grow .gamt b.neg{color:var(--warn)}
-.grow .gamt s{display:block;text-decoration:none;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.grow .gamt s{display:block;text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:10px;color:var(--ink-3)}
 .gpanel{background:var(--card-2);border-bottom:1px solid var(--line);padding:12px 16px 16px}
-.esum .sv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:17px;font-weight:600;display:block;margin-top:2px}
+.esum .sv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600;display:block;margin-top:2px}
 .env .ev.neg{color:var(--warn)}
 .env .ev.pos{color:var(--ok)}
 .trail{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
@@ -1911,8 +2027,8 @@ padding:10px 15px;border-top:1px solid var(--line)}
   border-bottom:1px dashed var(--line);align-items:center}
 .trail li:last-child{border-bottom:0}
 .trail li.hd{color:var(--ink-3);font-size:10px;border-bottom:1px solid var(--line)}
-.trail .m{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ink-3);font-size:11px}
-.trail .n{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;text-align:center;
+.trail .m{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-3);font-size:11px}
+.trail .n{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;text-align:center;
   font-variant-numeric:tabular-nums}
 .trail .n.up{color:var(--ok)}
 .trail .n.dn{color:var(--warn)}
@@ -1926,7 +2042,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
   padding-top:12px;border-top:1px solid var(--line)}
 .netrow div{text-align:center}
 .netrow .nl{font-size:11px;color:var(--ink-3);display:block}
-.netrow .nv{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:17px;font-weight:600;display:block;margin-top:2px}
+.netrow .nv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600;display:block;margin-top:2px}
 .kindtag{font-size:10px;padding:2px 8px;border-radius:99px;background:var(--card-2);
   color:var(--ink-3);border:1px solid var(--line);white-space:nowrap}
 .acct.debt .av{color:var(--warn)}
@@ -1935,7 +2051,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .distcard .dl:last-of-type{border-bottom:1px solid var(--line)}
 .distcard .dl .dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .distcard .dl .dn s{text-decoration:none;display:block;font-size:11px;color:var(--ink-3)}
-.distcard .dl .da{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600}
+.distcard .dl .da{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
 .distcard .dl .mark{font-size:15px;text-align:center}
 .distcard .dl.ok{background:var(--ok-soft)}
 .distcard .dl.ok .mark{color:var(--ok)}
@@ -1952,7 +2068,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .atools .mini.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .agroup{padding:8px 16px 8px;font-size:11px;color:var(--ink-3);background:var(--card-2);
   border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.agroup b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ink-2);font-weight:600}
+.agroup b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .acct.pinned .an::before{content:"\1F4CC";font-size:10px;margin-inline-end:5px}
 .acct.arch{opacity:.55}
 .nores{padding:24px 16px;text-align:center;color:var(--ink-3);font-size:13px}
@@ -1960,27 +2076,27 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .wspark .spark i{background:var(--ok)}
 .wspark .spark i.last{background:var(--accent)}
 .wspark .spark i.neg{background:var(--warn)}
-.wspark .foot b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ink-2);font-weight:600}
+.wspark .foot b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .rec{padding:12px 16px 16px}
 .recrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;
   padding:8px 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
 .recrow:last-of-type{border-bottom:0}
-.recrow b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600;color:var(--ink)}
+.recrow b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
 .recrow.sum{border-top:1px solid var(--line);border-bottom:0;margin-top:4px;padding-top:12px}
 .recrow.sum span{font-weight:600;color:var(--ink)}
 .gapbox{border-radius:16px;padding:12px 16px;margin-top:12px;font-size:13px;line-height:1.7}
 .gapbox.ok{background:var(--ok-soft);color:var(--ok)}
 .gapbox.bad{background:var(--warn-soft);color:var(--warn)}
 .gapbox.up{background:var(--gold-soft);color:var(--gold)}
-.gapbox b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:700}
+.gapbox b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:700}
 .snapnote{padding:16px 16px;font-size:13px;color:var(--ink-3);line-height:1.8;text-align:center}
 .logrow{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line)}
 .logrow:last-child{border-bottom:0}
 .logrow .lk{width:6px;height:6px;border-radius:50%;flex:none}
 .logrow .lt{flex:1;min-width:0;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.logrow .la{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-weight:600}
-.logrow .ld{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:10px;color:var(--ink-3)}
-.derived{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:15px;font-weight:600;color:var(--ok);
+.logrow .la{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
+.logrow .ld{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;color:var(--ink-3)}
+.derived{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;color:var(--ok);
   background:var(--ok-soft);border-radius:10px;padding:4px 12px;text-align:center;display:block}
 
 @media (min-width:1180px){
@@ -2168,11 +2284,11 @@ padding:10px 15px;border-top:1px solid var(--line)}
   border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink-3);
   font:inherit;font-size:12px;cursor:pointer}
 .kbhint:hover{color:var(--ink);border-color:var(--ink-3)}
-.kbhint s{text-decoration:none;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.kbhint s{text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:11px}
 .kbl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .kbl li{display:flex;align-items:center;gap:12px;font-size:14px}
-.kbl .kk{min-width:64px;text-align:center;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+.kbl .kk{min-width:64px;text-align:center;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:13px;padding:3px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;
   background:var(--card-2);color:var(--ink)}
 .trail li{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
@@ -2181,13 +2297,13 @@ padding:10px 15px;border-top:1px solid var(--line)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 20px 16px;min-width:0}
 .hero .hlab{font-size:13px;color:var(--ink-2)}
-.hero .hbig{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:44px;font-weight:600;
+.hero .hbig{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:44px;font-weight:600;
   letter-spacing:-.03em;line-height:1.1;margin-top:6px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .hero .hbig small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;font-weight:500;color:var(--ink-3);
   margin-inline-start:8px;letter-spacing:0}
 .hero .hbig.neg{color:var(--warn)}
 .hero .hsub{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.6}
-.hero .hsub b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;color:var(--ink);font-weight:600}
+.hero .hsub b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-weight:600}
 .hero .hbar{position:relative;height:10px;border-radius:99px;background:var(--card-2);margin-top:16px;overflow:visible}
 .hero .hfill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:var(--accent)}
 .hero .hmark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px;
@@ -2215,7 +2331,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
   border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .hero .hs{background:var(--card);padding:11px 14px;min-width:0}
 .hero .hs span{display:block;font-size:12px;color:var(--ink-3)}
-.hero .hs b{display:block;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:19px;font-weight:600;
+.hero .hs b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:600;
   margin-top:3px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .hero .hs b.neg{color:var(--warn)}
 .hero .hs s{display:block;text-decoration:none;font-size:12px;color:var(--ink-3);margin-top:2px;
@@ -2238,7 +2354,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
   .navmon{display:block;margin:2px 0 4px;padding:12px;border-radius:12px;background:var(--card-2);
     border:1px solid var(--line)}
   .navmon .nmt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2)}
-  .navmon .nmt b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:16px;color:var(--ink);font-weight:600}
+  .navmon .nmt b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:16px;color:var(--ink);font-weight:600}
   .navmon .nmt b.neg{color:var(--warn)}
   .navmon .nmb{height:5px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
   .navmon .nmb i{display:block;height:100%;background:var(--accent);border-radius:99px}
@@ -2246,7 +2362,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
   .nav .navmon .navadd{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;
     width:100%;padding:9px 10px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:13px}
   .nav .navmon .navadd:hover{background:var(--accent);color:#fff;filter:brightness(1.08)}
-  .nav .navmon .navadd s{text-decoration:none;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:11px;
+  .nav .navmon .navadd s{text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;
     border:1px solid rgba(255,255,255,.45);border-radius:5px;padding:0 5px;opacity:.9}
   .nav-in{min-height:100%}
 
@@ -2328,11 +2444,11 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .qac.more{background:transparent;border-style:dashed;color:var(--ink-3)}
 .qaleft{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;padding:10px 12px;
   border-radius:10px;background:var(--card-2);font-size:13px;color:var(--ink-2)}
-.qaleft b{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:17px;color:var(--ok);font-weight:600}
+.qaleft b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;color:var(--ok);font-weight:600}
 .qaleft.neg b{color:var(--warn)}
 .qaleft.dim{opacity:.7}
 
-.qadlg #df0{font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:30px;font-weight:600;
+.qadlg #df0{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:30px;font-weight:600;
   text-align:center;min-height:60px;direction:ltr}
 .qadlg .f2grid{margin-bottom:6px}
 
@@ -2377,7 +2493,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .onbprop li.sv .dv{color:var(--ok)}
 .onbprop li.fr{color:var(--ink-3)}
 
-.setfam{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:700;
+.setfam{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:700;
   margin:28px 2px 2px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:64px}
 
 .nav button.ng .g{display:inline-flex;width:22px;height:22px;font-size:0}
@@ -2386,6 +2502,37 @@ padding:10px 15px;border-top:1px solid var(--line)}
 @media (min-width:820px){ .nav button.ng .g{width:19px;height:19px} }
 
 @media (max-width:819px){ .toast{bottom:calc(104px + env(safe-area-inset-bottom))} }
+
+.card{border:0;box-shadow:0 0 0 1px var(--line),var(--shadow);border-radius:14px}
+.brand{font:700 26px/1.2 "Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em}
+.sec h2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:16px}
+.mnav{box-shadow:0 0 0 1px var(--line);border:0}
+@media (min-width:820px){
+  .nav{width:232px;background:var(--bg)}
+  .wrap{margin-inline-start:232px}
+  .nav button{font-size:14px;min-height:42px;color:var(--ink-3)}
+  .nav button.on,.nav button.on:hover{background:var(--card);color:var(--ink);font-weight:600;
+    box-shadow:0 0 0 1px var(--line),var(--shadow)}
+  .nav button:hover{background:var(--card-2);color:var(--ink)}
+  .navbrand{border-bottom:0;padding-bottom:10px}
+  .navbrand b{font-size:18px}
+  .navbrand .nbm{border-radius:8px;width:26px;height:26px}
+  .navmon{background:var(--card);border:0;box-shadow:0 0 0 1px var(--line)}
+  .navpay{border:0;box-shadow:0 0 0 1px var(--line);background:var(--card)}
+}
+@media (max-width:819px){
+  .nav{background:var(--card)}
+  .nav button.on{background:transparent;color:var(--accent);font-weight:700}
+  .nav .navplus span{box-shadow:0 6px 16px rgba(255,106,26,.4)}
+}
+
+.wiz.rit{background:var(--card);border:0;border-radius:14px;box-shadow:0 0 0 2px var(--accent);padding:16px 18px}
+.wiz.rit h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px}
+.wiz.rit .ritsteps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.wiz.rit .ritsteps span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 10px;border-radius:99px;background:var(--card-2);font-size:13px;color:var(--ink-3)}
+.wiz.rit .ritsteps span.d{background:var(--ok-soft);color:var(--ok);text-decoration:line-through}
+.wiz.rit .ritsteps span.on{background:var(--accent);color:#fff;font-weight:600}
+.wiz.rit .act.solid{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
 
 <div id="root"></div>
@@ -5576,8 +5723,8 @@ padding:10px 15px;border-top:1px solid var(--line)}
       + '<title>مصروف</title>'
       + '<link rel="preconnect" href="https://fonts.googleapis.com">'
       + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-      + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700'
-      + '&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">'
+      + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700'
+      + '&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">'
       + '<style id="app-style">' + css + '<' + '/style></head><body><div id="root"></div>'
       + '<script id="app-state" type="application/json">' + json + '<' + '/script>'
       + '<script id="app-script">' + js + '<' + '/script></body></html>';
@@ -5696,6 +5843,62 @@ padding:10px 15px;border-top:1px solid var(--line)}
   function confirmDlg(title, msg, okText, onOk, danger){
     diag("حوار", String(title || "").slice(0, 60));
     ask({ title: title, msg: msg, fields: [], ok: okText || "تأكيد", danger: !!danger, onOk: onOk });
+  }
+
+  function drawerHTML(){
+    var c = ui.drawer ? catOf(ui.drawer) : null;
+    if(!c){ ui.drawer = null; return ""; }
+    var k = ui.month;
+    var av = money(effPlan(c, k)), sp = money(actuals(k).by[c.k] || 0), bal = money(av - sp);
+    var avg = catAvg(c.k, 3), t = typeOf(c), pl = money(catPlan(c, k));
+    var IT = ((state.months[k] || {}).items || []).filter(function(it){ return it.c === c.k; })
+      .sort(function(x, y){ return itemAt(y) - itemAt(x); });
+    var row = (fundRows(k).rows.filter(function(r){ return r.c.k === c.k; })[0]) || null;
+    var box = function(l, v, neg){ return '<div class="fdk"><s>' + l + '</s><b' + (neg ? ' class="neg"' : '') + '>' + v + '</b></div>'; };
+    var h = '<div class="nx-scrim on" data-drclose="1"></div>'
+      + '<aside class="nx-drawer on" role="dialog" aria-modal="true" aria-label="' + esc(c.n) + '">'
+      + '<div class="nx-ch"><span class="nx-cell"><span class="nx-ic" style="--k:' + c.c + ';width:38px;height:38px;font-size:18px">' + iconOf(c) + '</span>'
+      + '<span><h2 style="font-size:19px">' + esc(c.n) + '</h2><span class="hint">' + esc(t === "var" ? "متغيّر" : typeInfo(t).n)
+      + ((c.cards || []).length ? ' · بطاقة •' + esc(c.cards.join(" •")) : '') + '</span></span></span>'
+      + '<button class="nx-x" data-drclose="1" aria-label="أغلق" id="drclose">✕</button></div>'
+      + '<div class="fdgrid" style="margin-top:12px">' + box("الرصيد", fmt(bal), bal < 0) + box("شهرياً", fmt(pl))
+      + box("متوسطك", avg ? fmt(avg) : "—") + box("صُرف", fmt(sp)) + '</div>'
+      + nxBar(av > 0 ? bal / av * 100 : 0, bal < 0 ? "var(--warn)" : c.c)
+      + (row && row.gap > 0.5 && bal >= 0 ? '<div class="nx-ins"><span class="nx-dot" style="background:var(--gold)"></span><span class="f1">بهالسرعة بيعجز ' + fmt(row.gap) + ' قبل الراتب.</span></div>' : '')
+      + (avg && t === "var" && Math.abs(avg - pl) >= Math.max(30, pl * 0.1)
+          ? '<div class="nx-ins"><span class="nx-dot" style="background:var(--' + (avg > pl ? "warn" : "ok") + ')"></span><span class="f1">'
+            + (avg > pl ? 'متوسطك أعلى من خطّته — ارفعها لـ' + fmt(Math.round(avg / 10) * 10) + ' أو خفّف صرفه.'
+                        : 'متوسطك أقلّ من خطّته بـ' + fmt(Math.round(pl - avg)) + ' — تقدر تخفّضها.')
+            + '</span>' + (!(c.subs || []).length ? '<button class="mini" data-sugg="' + esc(c.k) + '|' + Math.round(avg / 10) * 10 + '">اعتمده</button>' : '') + '</div>'
+          : '');
+    if(num(c.wk) > 0){
+      var lim = num(c.wk), ws = wkSpent(c);
+      h += '<h3 class="nx-h3"><span>حدّ الأسبوع</span><span class="num">' + fmt(ws) + ' من ' + fmt(lim) + '</span></h3>'
+        + nxBar(ws / lim * 100, ws > lim ? "var(--warn)" : (ws >= lim / 2 ? "var(--gold)" : "var(--ok)"))
+        + '<div class="hint" style="margin-top:4px">' + (ws > lim ? 'تعدّيته بـ' + fmt(ws - lim) + ' — خفّف لين السبت' : 'باقي ' + fmt(lim - ws) + ' لين السبت') + '</div>';
+    } else if(t === "var"){
+      h += '<h3 class="nx-h3"><span>حدّ الأسبوع</span><button class="chip" data-editcat="' + esc(c.k) + '">حدّد حدّاً</button></h3>';
+    }
+    if(row && row.subs.length){
+      h += '<h3 class="nx-h3"><span>الفروع</span><span class="num">' + arN(row.subs.length, "فرع") + '</span></h3>'
+        + row.subs.map(function(x){
+            return '<div class="nx-row sm" style="display:block"><div class="nx-r1"><span>' + esc(x.x.n) + '</span><span class="num' + (x.bal < 0 ? " neg" : "") + '">' + fmt(x.out) + ' من ' + fmt(x.plan) + '</span></div>'
+              + nxBar(x.plan > 0 ? x.out / x.plan * 100 : 0, x.bal < 0 ? "var(--warn)" : c.c) + '</div>'; }).join("");
+    }
+    h += '<h3 class="nx-h3"><span>حركات ' + esc(mName(k).split(" ")[0]) + '</span><span class="num">' + arN(IT.length, "حركة") + '</span></h3>'
+      + (IT.length ? IT.slice(0, 12).map(function(it){
+          var sx = it.s ? subOf(c, it.s) : null;
+          return '<button class="nx-rowb" data-edit="' + esc(it.id) + '"><span class="f1"><b style="font-weight:500">' + esc(it.t && !/^(إدخال سريع|سُجّل تلقائياً)$/.test(it.t) ? it.t : "—") + '</b>'
+            + '<span class="hint" style="display:block;font-size:12px">' + esc(String(it.d || "").slice(8, 10).replace(/^0/, "") + " " + (AR_M[+String(it.d || "").slice(5, 7) - 1] || "")) + (sx ? ' · ' + esc(sx.n) : '') + ' · ' + esc(nxSrc(it)) + '</span></span>'
+            + '<b class="num">' + fmt(num(it.a)) + '</b></button>'; }).join("")
+          + (IT.length > 12 ? '<p class="hint">و' + arN(IT.length - 12, "حركة") + ' أخرى في «المصروف».</p>' : '')
+        : '<p class="hint">ما طلع منه شي هالشهر.</p>')
+      + '<div class="nx-tools nx-drfoot">'
+      + (bal < 0 || (row && row.gap > 0.5) ? '<button class="nx-btn sm" data-fcover="' + esc(c.k) + '">غطّه</button>' : '')
+      + '<button class="nx-btn sm g" data-envbulk="1">⇄ انقل</button>'
+      + '<button class="nx-btn sm g" data-editcat="' + esc(c.k) + '">عدّل الصندوق</button></div>'
+      + '</aside>';
+    return '<div class="nxv nxdr">' + h + '</div>';
   }
   function dlgHTML(){
     if(!dlg) return "";
@@ -8342,7 +8545,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
   function smsRecord(x, ck){
     if(!state.smsRules) state.smsRules = {};
     var who = x.r.merchant || x.r.to || "";
-    var rec = { id: uid(), c: ck, a: x.a, t: who, d: x.d };
+    var rec = { id: uid(), c: ck, a: x.a, t: who, d: x.d, src: "sms" };
     var sid = smsSubFor(ck, x.r.merchant);
     if(sid) rec.s = sid;
     if(trackSrc()){
@@ -8828,7 +9031,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     PART.mig = migCard();
     PART.funds = fundsCard(k);
     PART.week = (k === todayKey()) ? wkCard() : "";
-    return ["mig","act","spend","alert","week","funds","recon","recent","links"]
+    PART.nx = nxToday(k);
+    return ["mig","act","nx","recon"]
       .map(function(nm){ return PART[nm] || ""; }).join("");
   }
 
@@ -8869,6 +9073,161 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     }).join("") + '</div>';
   }
 
+
+  function nxKpi(lab, val, side, cls, bars, col){
+    return '<div class="card nx-kp"><div class="l"><span>' + lab + '</span>' + (side || "") + '</div>'
+      + '<div class="v"><span class="nx-big ' + (cls || "") + '">' + val + '</span>'
+      + (bars ? '<span class="nx-spk">' + bars.map(function(v){
+          return '<i style="height:' + Math.max(8, Math.min(100, v)).toFixed(0) + '%;background:' + col + '"></i>'; }).join("") + '</span>' : "")
+      + '</div></div>';
+  }
+  function nxDonut(parts, sz, center){
+    var tot = 0; parts.forEach(function(x){ tot += Math.max(0, x[0]); });
+    if(!tot) tot = 1;
+    var a = 0, g = parts.map(function(x){ var s0 = a; a += Math.max(0, x[0]) / tot * 100;
+      return x[1] + " " + s0.toFixed(2) + "% " + a.toFixed(2) + "%"; }).join(",");
+    return '<div class="nx-dn" style="width:' + sz + 'px;height:' + sz + 'px;background:conic-gradient(' + (g || "var(--card-2) 0 100%") + ')"><div>' + center + '</div></div>';
+  }
+  function nxBar(p, c){
+    return '<div class="nx-bar"><i style="width:' + Math.max(0, Math.min(100, p)).toFixed(1) + '%;background:' + c + '"></i></div>';
+  }
+  function nxDay(W, i){
+    var d = new Date(W.a.getTime() + i * 86400000);
+    return d.getDate() + " " + AR_M[d.getMonth()];
+  }
+  function nxDaily(k){
+    var W = dayWindow(k), by = [], m = state.months[k];
+    for(var i = 0; i < W.days; i++) by.push(0);
+    ((m && m.items) || []).forEach(function(it){
+      var c = catOf(it.c);
+      if(!c || isInvCat(c) || typeOf(c) !== "var") return;
+      var d = new Date(String(it.d || "").slice(0, 10) + "T12:00:00");
+      var j = isNaN(d.getTime()) ? 0 : Math.round((d - W.a) / 86400000);
+      j = Math.max(0, Math.min(W.days - 1, j));
+      by[j] += num(it.a);
+    });
+    return { W: W, by: by };
+  }
+  function nxDaysChart(k, h, perDay){
+    var D = nxDaily(k), W = D.W, mx = 150;
+    D.by.forEach(function(v){ if(v > mx) mx = v; });
+    if(perDay > mx) mx = perDay * 1.1;
+    var today = W.cur ? W.gone - 1 : (W.past ? W.days : -1);
+    var html = '<div class="nx-days" style="height:' + h + 'px">' + D.by.map(function(v, i){
+      var fu = i > today;
+      var on = ui.nxDay === i;
+      return '<button type="button" class="' + (fu ? "fu" : "") + (i === today ? " td" : "") + (on ? " sel" : "") + '"'
+        + (fu ? ' tabindex="-1"' : ' data-nxday="' + i + '"')
+        + ' title="' + esc(nxDay(W, i) + ": " + fmt(v)) + '" aria-label="' + esc(nxDay(W, i) + " " + fmt(v)) + '">'
+        + '<i style="height:' + (fu ? 3 : Math.max(3, v / mx * 100)).toFixed(1) + '%"></i></button>';
+    }).join("")
+      + (perDay > 0 && W.cur ? '<div class="nx-pl" style="bottom:' + Math.min(96, perDay / mx * 100).toFixed(1) + '%"><span>' + fmt(perDay) + ' باليوم</span></div>' : "")
+      + '</div><div class="nx-axis"><span>' + esc(nxDay(W, 0)) + '</span><span>' + esc(nxDay(W, W.days - 1)) + '</span></div>';
+    return html;
+  }
+  function nxToday(k){
+    var F = fundRows(k), W = dayWindow(k), inc = income(k), A = actuals(k);
+    var left = W.cur ? Math.max(1, W.days - W.gone + 1) : 0;
+    var isVar = function(c){ return typeOf(c) === "var" && !(c.subs || []).some(function(x){ return !x.off && typeOf(x) !== "var"; }); };
+    var VR = F.rows.filter(function(r){ return isVar(r.c); });
+    var FX = F.rows.filter(function(r){ return !isVar(r.c); });
+    var tot = 0; VR.forEach(function(r){ tot += r.bal; });
+    var perDay = left ? Math.max(0, tot / left) : 0;
+    var pk = shift(k, -1), PD = nxDaily(pk), ND = nxDaily(k), upto = W.cur ? W.gone : W.days;
+    var cur = 0, prev = 0;
+    ND.by.forEach(function(v, i){ if(i < upto) cur += v; });
+    PD.by.forEach(function(v, i){ if(i < upto) prev += v; });
+    var dPct = prev > 0 ? Math.round((cur / prev - 1) * 100) : null;
+    var un = money(inc - allocated());
+    var h = '<div class="nx-k4">'
+      + nxKpi("في صناديقك", fmt(tot), W.cur ? '<span>' + arN(left, "يوم") + '</span>' : "", tot < 0 ? "neg" : "")
+      + nxKpi(W.cur ? "لك اليوم" : "صرف الصناديق", W.cur ? fmt(perDay) : fmt(cur), W.cur ? '<span>باليوم</span>' : "")
+      + nxKpi("صرف الشهر", fmt(A.sum), dPct === null ? "" : '<span class="' + (dPct > 0 ? "neg" : "pos") + '">'
+          + (dPct > 0 ? "+" : "") + dPct + '٪ عن ' + esc(mName(pk).split(" ")[0]) + '</span>')
+      + nxKpi("بلا وجهة", fmt(un), un > 0.5 ? '<button class="chip" data-tab="plan">وزّع</button>' : "", un < 0 ? "neg" : "")
+      + '</div>';
+
+    var rate = function(r){
+      var a = catAvg(r.c.k, 3) / Math.max(1, W.days);
+      if(!(a > 0) && W.gone > 0) a = r.out / W.gone;
+      return a;
+    };
+    var runout = function(r){
+      if(!W.cur || r.bal <= 0) return null;
+      var q = rate(r); if(!(q > 0)) return null;
+      var d = Math.floor(r.bal / q);
+      return d < left ? (W.gone - 1 + d) : null;
+    };
+    var risk = function(r){ return r.avail > 0 ? r.bal / r.avail : (r.bal < 0 ? -1 : 1); };
+    var sorted = VR.slice().sort(function(a, b){ return risk(a) - risk(b); });
+    var col1 = '<div class="card nx-tree"><div class="nx-ch"><h2>' + (W.cur ? "صناديقك لين الراتب" : "صناديق " + esc(mName(k))) + '</h2><span class="hint">الأخطر أوّلاً</span></div>'
+      + (sorted.length ? sorted.map(function(r){
+          var c = r.c, x = r.bal, ro = runout(r), wk = num(c.wk) > 0 ? wkSpent(c) : 0;
+          var sub = x < 0 ? '<span class="neg">ناقص — غطّه</span>'
+                  : x === 0 ? '<span>فارغ</span>'
+                  : ro !== null ? '<span class="wrn">ينفد ' + esc(nxDay(W, ro)) + '</span>'
+                  : (W.cur ? '<span>' + fmt(Math.floor(x / left)) + ' باليوم</span>' : '<span>فضل ' + fmt(x) + '</span>');
+          var wks = num(c.wk) > 0 ? '<span class="' + (wk > num(c.wk) ? "neg" : "") + '">الأسبوع ' + fmt(wk) + ' من ' + fmt(num(c.wk)) + '</span>' : '<span>من ' + fmt(r.avail) + '</span>';
+          return '<button class="nx-rowb" data-fdetail="' + esc(c.k) + '">'
+            + '<span class="nx-ic" style="--k:' + c.c + '">' + iconOf(c) + '</span>'
+            + '<span class="f1"><span class="nx-r1"><b>' + esc(c.n) + '</b><b class="num' + (x < 0 ? " neg" : "") + '">' + fmt(x) + '</b></span>'
+            + nxBar(r.avail > 0 ? x / r.avail * 100 : 0, x < 0 ? "var(--warn)" : c.c)
+            + '<span class="nx-r2">' + sub + wks + '</span></span></button>';
+        }).join("") : '<p class="hint">ما عندك صناديق متغيّرة هالشهر.</p>');
+    if(FX.length){
+      var fxp = 0; FX.forEach(function(r){ fxp += r.avail; });
+      col1 += '<h3><span>التزامات</span><span class="num">' + fmt(fxp) + '</span></h3>'
+        + FX.map(function(r){
+            return '<div class="nx-row sm"><span class="nx-dot" style="background:' + r.c.c + '"></span><span class="f1">' + esc(r.c.n) + '</span>'
+              + '<span class="num hint">' + fmt(r.out) + ' من ' + fmt(r.avail) + '</span></div>'; }).join("");
+    }
+    var self = [];
+    activeGoals().forEach(function(g){ self.push({ n: g.n, c: g.c, v: goalSaved(g) }); });
+    if(state.invest.length) self.push({ n: "الاستثمار", c: "var(--ok-2)", v: investVal() });
+    if(self.length){
+      var sv = 0; self.forEach(function(x){ sv += x.v; });
+      col1 += '<h3><span>لنفسك</span><span class="num">' + fmt(sv) + '</span></h3>'
+        + self.map(function(x){
+            return '<div class="nx-row sm"><span class="nx-dot" style="background:' + x.c + '"></span><span class="f1">' + esc(x.n) + '</span>'
+              + '<span class="num">' + fmt(x.v) + '</span></div>'; }).join("");
+    }
+    col1 += '</div>';
+
+    var pos = VR.filter(function(r){ return r.bal > 0; });
+    var col2 = '<div class="nx-stack">'
+      + '<div class="card nx-avail">' + nxDonut(pos.map(function(r){ return [r.bal, r.c.c]; }), 150,
+          '<span class="hint">متاح</span><span class="nx-big">' + fmt(tot) + '</span>'
+          + (W.cur ? '<span class="hint">' + fmt(perDay) + ' باليوم</span>' : ''))
+      + '<div><h2>' + (W.cur ? "متاح لين الراتب" : "بقي في الصناديق") + '</h2>'
+      + (W.cur ? '<p class="hint" style="margin:4px 0 8px">باقي ' + arN(left, "يوم") + ' على ' + esc(nxDay(W, W.days)) + '</p>' : '<p></p>')
+      + pos.slice(0, 7).map(function(r){
+          return '<div class="nx-lg"><span class="nx-dot" style="background:' + r.c.c + '"></span><span class="f1">' + esc(r.c.n) + '</span><span class="num">' + fmt(r.bal) + '</span></div>'; }).join("")
+      + '</div></div>'
+      + '<div class="card"><div class="nx-ch"><h2>صرفك يوماً بيوم</h2>'
+      + (W.cur ? '<span class="hint">اليوم <b class="num" style="color:var(--ink)">' + fmt(ND.by[W.gone - 1] || 0) + '</b></span>' : '')
+      + '</div>' + nxDaysChart(k, 150, perDay) + '</div></div>';
+
+    var L = alertList(k).map(function(x, i){ x._i = i; return x; }).sort(function(a, b){
+      return ((a.r === undefined ? 4 : a.r) - (b.r === undefined ? 4 : b.r)) || (a._i - b._i); });
+    var TONE = { warn: "warn", gold: "gold", accent: "accent", ok: "ok" };
+    var col3 = '<div class="nx-stack c3"><div class="card"><div class="nx-ch"><h2>خطوتك الجاية</h2><span class="hint">من أرقامك</span></div>'
+      + (L.length ? L.slice(0, 6).map(function(x){
+          return '<div class="nx-ins"><span class="nx-dot" style="background:var(--' + (TONE[x.t] || "ink-3") + ')"></span>'
+            + '<span class="f1"><b>' + x.h + '</b><s>' + x.b + '</s></span>'
+            + (x.btn ? '<button class="mini" ' + x.btn + '>' + esc(x.bl) + '</button>' : '') + '</div>'; }).join("")
+        : '<div class="nx-ins"><span class="nx-dot" style="background:var(--ok)"></span><span class="f1">كل صناديقك بخير.</span></div>');
+    col3 += '</div>';
+    var up = [];
+    allInst(k).slice(0, 3).forEach(function(i){ up.push({ d: "قسط · باقي " + arN(i.left, "شهر"), n: i.n, v: -i.p }); });
+    var instC = {}; allInst(k).forEach(function(i){ instC[i.c.k] = 1; });
+    FX.forEach(function(r){ if(r.avail - r.out > 0.5 && up.length < 5 && !instC[r.c.k]) up.push({ d: "هالشهر", n: r.c.n, v: -(r.avail - r.out) }); });
+    if(W.cur) up.push({ d: nxDay(W, W.days), n: "الراتب", v: income(shift(k, 1)) });
+    if(up.length) col3 += '<div class="card"><div class="nx-ch"><h2>القادم</h2><button class="chip" data-tab="accts">مالي</button></div><div class="nx-up">'
+      + up.map(function(x){ return '<div><span class="hint">' + esc(x.d) + '</span><b>' + esc(x.n) + '</b><b class="num' + (x.v > 0 ? " pos" : "") + '">' + (x.v > 0 ? "+" : "") + fmt(x.v) + '</b></div>'; }).join("")
+      + '</div></div>';
+    col3 += '</div>';
+    return '<div class="nxv spanall">' + h + '<div class="nx-t3">' + col1 + col2 + col3 + '</div></div>';
+  }
   function fundRows(k){
     var A = actuals(k), W = dayWindow(k);
     var leftFrac = W.cur ? Math.max(0, (W.days - W.gone) / W.days) : 0;
@@ -9978,8 +10337,75 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
             + '<td><span class="st ' + st + '">' + esc(say) + '</span></td></tr>';
         }).join("") + '</tbody></table></div>';
   }
+
+  function nxMerchants(mk){
+    var by = {};
+    ((state.months[mk] || {}).items || []).forEach(function(it){
+      var t = String(it.t || "").trim();
+      if(!t || /^(إدخال سريع|سُجّل تلقائياً)$/.test(t)) return;
+      by[t] = (by[t] || 0) + num(it.a);
+    });
+    return Object.keys(by).map(function(t){ return [t, money(by[t])]; })
+      .sort(function(a, b){ return b[1] - a[1]; }).slice(0, 6);
+  }
+  function nxLine(sets, h){
+    var all = []; sets.forEach(function(x){ all = all.concat(x.v); });
+    var mx = Math.max.apply(null, all.concat([1])) * 1.05, W = 600;
+    return '<svg viewBox="0 0 ' + W + ' ' + h + '" preserveAspectRatio="none" style="display:block;width:100%;height:' + h + 'px">'
+      + sets.map(function(x){
+          var n = x.n || x.v.length;
+          var P = x.v.map(function(v, i){ return (W - i * (W / Math.max(1, n - 1))).toFixed(1) + "," + (h - 4 - v / mx * (h - 8)).toFixed(1); });
+          if(!P.length) return "";
+          return (x.fill ? '<polygon points="' + W + ',' + h + ' ' + P.join(" ") + ' ' + P[P.length - 1].split(",")[0] + ',' + h + '" fill="' + x.c + '" opacity=".14"/>' : '')
+            + '<polyline points="' + P.join(" ") + '" fill="none" stroke="' + x.c + '" stroke-width="' + (x.w || 2.2) + '" vector-effect="non-scaling-stroke"/>';
+        }).join("") + '</svg>';
+  }
+  function nxRepHead(k){
+    var MS = [], i;
+    for(i = 11; i >= 0; i--){ var mk = shift(k, -i); if(mk >= planFrom() || actuals(mk).sum > 0) MS.push(mk); }
+    if(!MS.length) MS = [k];
+    var sel = ui.nxRm && MS.indexOf(ui.nxRm) >= 0 ? ui.nxRm : k;
+    var V = MS.map(function(mk){ return actuals(mk).sum; });
+    var done = MS.filter(function(mk){ return mk < todayKey(); });
+    var avg = 0; done.forEach(function(mk){ avg += actuals(mk).sum; }); avg = done.length ? avg / done.length : 0;
+    var mx = Math.max.apply(null, V.concat([1]));
+    var sv = actuals(sel).sum;
+    var h = '<div class="nxv spanall nxrp"><div class="nx-t2r">'
+      + '<div class="card"><div class="nx-ch"><div><span class="hint">صرف الأشهر · اضغط شهراً</span>'
+      + '<span class="nx-big">' + fmt(sv) + ' <span class="hint" style="font-weight:400">' + esc(mName(sel)) + '</span>'
+      + (avg > 0 ? ' <span class="' + (sv > avg ? "neg" : "pos") + '" style="font-size:13px;font-weight:500">' + (sv > avg ? "+" : "−") + Math.abs(Math.round((sv / avg - 1) * 100)) + '٪ عن متوسّطك</span>' : '')
+      + '</span></div></div>'
+      + '<div class="nx-mb">' + MS.map(function(mk, j){
+          return '<button type="button" class="' + (mk === sel ? "on" : "") + '" data-nxrm="' + mk + '" aria-label="' + esc(mName(mk) + " " + fmt(V[j])) + '" title="' + esc(mName(mk) + ": " + fmt(V[j])) + '">'
+            + '<i style="height:' + Math.max(2, V[j] / mx * 100).toFixed(1) + '%"></i><span>' + esc(AR_M[+mk.slice(5) - 1].slice(0, 3)) + '</span></button>';
+        }).join("") + '</div></div>';
+    var MER = nxMerchants(sel);
+    h += '<div class="card"><div class="nx-ch"><h2>أعلى التجّار · ' + esc(mName(sel).split(" ")[0]) + '</h2></div>'
+      + (MER.length ? MER.map(function(r, j){
+          return '<div style="margin:9px 0"><div class="nx-r1"><span>' + esc(r[0]) + '</span><b class="num">' + fmt(r[1]) + '</b></div>'
+            + nxBar(r[1] / MER[0][1] * 100, j ? "var(--ink-3)" : "var(--accent)") + '</div>'; }).join("")
+        : '<p class="hint">اكتب اسم المتجر أو السبب مع كلّ مصروف، ويطلع هنا أين يروح مالك.</p>')
+      + '</div></div>';
+    var ND = nxDaily(k), PD = nxDaily(shift(k, -1)), W = ND.W, upto = W.cur ? W.gone : W.days;
+    var cur = [], run = 0; for(i = 0; i < upto; i++){ run += ND.by[i] || 0; cur.push(run); }
+    var prev = [], r2 = 0; for(i = 0; i < PD.W.days; i++){ r2 += PD.by[i] || 0; prev.push(r2); }
+    var pSame = prev[Math.min(prev.length - 1, Math.max(0, upto - 1))] || 0;
+    var A = actuals(k), tot = 0;
+    var cats = visibleCats().filter(function(c){ return !isInvCat(c) && (A.by[c.k] || 0) > 0; })
+      .map(function(c){ tot += A.by[c.k]; return [c, A.by[c.k]]; }).sort(function(a, b){ return b[1] - a[1]; });
+    h += '<div class="nx-t2r" style="margin-top:14px"><div class="card"><div class="nx-ch"><div><h2>هذا الشهر مقابل الماضي</h2>'
+      + '<span class="hint">صناديق الصرف: صرفت ' + fmt(run) + (W.cur ? ' حتى اليوم' : '') + '، والشهر الماضي ' + fmt(pSame) + ' في نفس اليوم</span></div></div>'
+      + nxLine([{ v: prev, c: "var(--ink-3)", w: 2, n: Math.max(prev.length, W.days) }, { v: cur, c: "#ff6a1a", fill: 1, w: 2.6, n: Math.max(prev.length, W.days) }], 180)
+      + '<div class="nx-axis"><span>' + esc(nxDay(W, 0)) + '</span><span><span style="color:var(--ink-3)">— الماضي</span>  <span style="color:var(--accent)">— هذا الشهر</span></span><span>' + esc(nxDay(W, W.days - 1)) + '</span></div></div>'
+      + '<div class="card"><h2>الصناديق هذا الشهر</h2>' + (cats.length ? cats.map(function(x){
+          var pc = tot > 0 ? x[1] / tot * 100 : 0;
+          return '<div class="nx-share"><div class="nx-r1"><span>' + esc(x[0].n) + '</span><b class="num">' + fmt(x[1]) + '</b></div>'
+            + '<div style="display:flex;align-items:center;gap:6px"><i style="height:6px;border-radius:3px;width:' + Math.min(80, pc * 1.6).toFixed(1) + '%;background:' + x[0].c + '"></i><span class="hint" style="font-size:12px">' + Math.round(pc) + '٪</span></div></div>';
+        }).join("") : '<p class="hint">ما فيه صرف بعد.</p>') + '</div></div></div>';
+    return h;
+  }
   function viewRep(){
-    var MS = repMonths(), h = "";
+    var MS = repMonths(), h = nxRepHead(ui.month);
     var PICKS = [3, 6, 12];
     var isAn = (ui.repTab !== "show");
     h += '<div class="wfil lfil nospan">'
@@ -10584,10 +11010,41 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     return wishHTML(ui.month);
   }
 
+
+  function nxPlanHead(k){
+    var inc = income(k), al = allocated(), un = money(inc - al);
+    var parts = [];
+    visibleCats().forEach(function(c){ var v = catPlan(c, k); if(v > 0) parts.push([v, c.c]); });
+    activeGoals().forEach(function(g){ var v = goalMonthly(g, k); if(v > 0) parts.push([v, g.c]); });
+    if(!invCat() && planInv() > 0) parts.push([planInv(), "var(--ok-2)"]);
+    if(un > 0) parts.push([un, "var(--card-2)"]);
+    var F = fundRows(k).rows;
+    var h = '<div class="nxv spanall nxpl"><div class="nx-t2">'
+      + '<div class="card nx-avail">' + nxDonut(parts, 128,
+          '<span class="hint">بلا وجهة</span><span class="nx-big" style="color:' + (un < 0 ? "var(--warn)" : "var(--accent)") + '">' + fmt(un) + '</span>')
+      + '<div><span class="hint">دخل ' + esc(mName(k)) + '</span><span class="nx-big">' + fmt(inc) + '</span>'
+      + '<div class="hint">مخصّص ' + fmt(al) + (inc > 0 ? ' · ' + Math.round(al / inc * 100) + '٪' : '') + '</div>'
+      + '<div class="nx-tools" style="margin-top:10px">'
+      + (un > 0.5 ? '<button class="nx-btn sm" data-alloc="1">وزّع الباقي</button>'
+         : un < -0.5 ? '<span class="chip r">الخطة أعلى من دخلك بـ' + fmt(-un) + '</span>'
+         : '<span class="chip g">كل ريال له وجهة</span>')
+      + '</div></div></div>'
+      + '<div class="nx-roll" aria-label="الصناديق">' + F.map(function(r){
+          var c = r.c, t = typeOf(c), subsN = (c.subs || []).filter(function(x){ return !x.off; }).length;
+          return '<button class="card nx-rc" data-fdetail="' + esc(c.k) + '">'
+            + '<span class="nx-r1"><span class="nx-ic" style="--k:' + c.c + '">' + iconOf(c) + '</span>'
+            + '<span class="hint">' + (subsN ? arN(subsN, "فرع") + ' · ' : '') + esc(t === "var" ? "متغيّر" : typeInfo(t).n) + '</span></span>'
+            + '<b class="nx-rn">' + esc(c.n) + '</b>'
+            + '<span class="num ' + (r.bal < 0 ? "neg" : "hint") + '" style="font-size:13px">' + fmt(r.bal) + ' باقي</span>'
+            + nxBar(r.avail > 0 ? r.bal / r.avail * 100 : 0, r.bal < 0 ? "var(--warn)" : c.c)
+            + '<span class="hint num" style="font-size:12.5px;text-align:left;display:block">من ' + fmt(r.avail) + '</span></button>';
+        }).join("") + '</div></div></div>';
+    return h;
+  }
   function viewPlan(){
     var k = ui.month, o = incObj(k), inc = income(k);
     var al = allocated(), un = inc - al;
-    var h = "";
+    var h = nxPlanHead(k);
 
     h += '<div class="card incard"><div class="increr">'
       + '<span class="inclab">دخل ' + esc(mName(k)) + '</span>'
@@ -10624,12 +11081,6 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     h += ritualCard();
     h += doneBanner();
 
-    h += '<div class="flag ' + (un === 0 ? "ok" : (un > 0 ? "hint" : "bad")) + '">'
-      + (un === 0 ? 'موزَّع بالكامل — كل ريال له وجهة.'
-         : un > 0 ? 'غير مخصص: <b>' + fmt(un) + '</b> ريال.'
-              + '<div class="acts"><button class="act solid" data-alloc="1">'
-              + 'وزّع الباقي</button></div>'
-                  : 'تجاوزت دخل هذا الشهر بـ <b>' + fmt(-un) + '</b> ريال.') + '</div>';
 
     var bc = baseCost(), diff = inc - bc;
     if(bc > 0 && Math.abs(diff) >= 1){
@@ -11305,6 +11756,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + 'افتح ' + esc(mName(ui.jumpTo)) + '</button>'
         + '<button class="act" data-clearjump="1">تمام</button></div></div>';
     }
+    h += nxSpend(k);
     h += viewQuick();
     var _tailAt = h.length;
 
@@ -11384,6 +11836,99 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     var d = String((it && it.d) || "");
     var t = Date.parse(d + "T12:00:00");
     return isNaN(t) ? 0 : t;
+  }
+
+  function nxSrc(it){
+    if(it.src === "sms") return "رسالة البنك";
+    if(it.auto) return "تلقائيّ";
+    if(itemWish(it)) return "أمنية";
+    if(it.q) return "الجدول";
+    return "يدويّ";
+  }
+  function nxSpend(k){
+    var m = state.months[k] || {}, W = dayWindow(k);
+    var IT = (Array.isArray(m.items) ? m.items : []).slice();
+    var STEP = itemSteps(k);
+    var dayOf = function(it){
+      var d = new Date(String(it.d || "").slice(0, 10) + "T12:00:00");
+      var j = isNaN(d.getTime()) ? 0 : Math.round((d - W.a) / 86400000);
+      return Math.max(0, Math.min(W.days - 1, j));
+    };
+    var q = String(ui.nxQ || "").trim(), fb = ui.nxFb || "";
+    var L = IT.filter(function(it){
+      if(fb && it.c !== fb) return false;
+      if(ui.nxDay != null && dayOf(it) !== ui.nxDay) return false;
+      if(q){
+        var c = catOf(it.c);
+        var hay = [it.t || "", String(it.a), c ? c.n : ""].join(" ");
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).sort(function(a, b){ return itemAt(b) - itemAt(a); });
+    var A = actuals(k), pk = shift(k, -1), PD = nxDaily(pk), ND = nxDaily(k);
+    var upto = W.cur ? W.gone : W.days, cur = 0, prev = 0;
+    ND.by.forEach(function(v, i){ if(i < upto) cur += v; });
+    PD.by.forEach(function(v, i){ if(i < upto) prev += v; });
+    var dPct = prev > 0 ? Math.round((cur / prev - 1) * 100) : null;
+    var tot = 0; fundRows(k).rows.forEach(function(r){ if(typeOf(r.c) === "var") tot += r.bal; });
+    var left = W.cur ? Math.max(1, W.days - W.gone + 1) : 0;
+    var h = '<div class="nxv spanall nxsp">'
+      + '<div class="card"><div class="nx-ch"><div><span class="hint">صرف ' + esc(mName(k)) + '</span>'
+      + '<span class="nx-big">' + fmt(A.sum)
+      + (dPct === null ? '' : ' <span class="' + (dPct > 0 ? "neg" : "pos") + '" style="font-size:13px;font-weight:500">'
+          + (dPct > 0 ? "+" : "") + dPct + '٪ عن ' + esc(mName(pk).split(" ")[0]) + ' في نفس اليوم</span>')
+      + '</span></div>'
+      + (ui.nxDay != null
+          ? '<button class="chip on" data-nxday="' + ui.nxDay + '">' + esc(nxDay(W, ui.nxDay)) + ' ✕</button>'
+          : '<span class="hint">اضغط يوماً لتصفية الدفتر</span>')
+      + '</div>' + nxDaysChart(k, 130, left ? Math.max(0, tot / left) : 0) + '</div>'
+      + '<div class="nx-tools"><input class="nx-in" id="nxq" type="search" placeholder="ابحث بالتاجر أو المبلغ أو الصندوق" value="' + esc(ui.nxQ || "") + '">'
+      + '<select class="nx-in" id="nxfb" style="width:auto"><option value="">كل الصناديق</option>'
+      + visibleCats().filter(function(c){ return !isInvCat(c); }).map(function(c){
+          return '<option value="' + esc(c.k) + '"' + (fb === c.k ? " selected" : "") + '>' + esc(c.n) + '</option>'; }).join("")
+      + '</select><button class="nx-btn" data-qadd="1">+ مصروف</button></div>';
+    var days = [], seen = {};
+    L.forEach(function(it){ var d = String(it.d || "").slice(0, 10); if(!seen[d]){ seen[d] = []; days.push(d); } seen[d].push(it); });
+    var today = todayDate();
+    h += '<div class="card" style="padding:6px 12px"><div class="nx-scroll"><table class="nx-tbl"><thead><tr>'
+      + '<th>التاجر أو السبب</th><th>الصندوق</th><th class="c-cd">البطاقة</th><th class="c-src">المصدر</th><th class="e">المبلغ</th><th class="e">الرصيد بعده</th><th></th></tr></thead><tbody>';
+    if(!days.length)
+      h += '<tr><td colspan="7" class="hint" style="padding:18px 8px">' + (IT.length ? "ما فيه حركة تطابق البحث." : "ما سجّلت شي في " + esc(mName(k)) + " بعد.") + '</td></tr>';
+    days.forEach(function(d){
+      var its = seen[d], sum = 0; its.forEach(function(it){ sum += num(it.a); });
+      var dd = new Date(d + "T12:00:00");
+      var lab = isNaN(dd.getTime()) ? d : (["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][dd.getDay()]
+        + " " + dd.getDate() + " " + AR_M[dd.getMonth()]);
+      h += '<tr class="gh"><td colspan="4">' + esc(lab) + (d === today ? ' · اليوم' : '') + '</td><td class="e num">' + fmt(sum) + '</td><td></td><td></td></tr>';
+      h += its.map(function(it){
+        var c = catOf(it.c), sx = c && it.s ? subOf(c, it.s) : null, st = STEP[it.id];
+        var after = c && st && !isInvCat(c) ? money(effPlan(c, monthOfDate(it.d || defaultDate())) - st.o) : null;
+        var ac = it.acct && acctOf(it.acct) ? acctName(it.acct) : ((c && (c.cards || [])[0]) ? "•" + c.cards[0] : "");
+        var nm = it.t && !/^(إدخال سريع|سُجّل تلقائياً)$/.test(it.t) ? it.t : (c ? c.n : "—");
+        return '<tr class="tap" data-edit="' + esc(it.id) + '">'
+          + '<td><span class="nx-cell"><span class="nx-ic" style="--k:' + ((c && c.c) || "#888") + '">' + (c ? iconOf(c) : "•") + '</span>' + esc(nm) + '</span></td>'
+          + '<td><span class="nx-tag" style="--k:' + ((c && c.c) || "#888") + '">' + esc(c ? c.n : "بندٌ محذوف") + (sx ? ' · ' + esc(sx.n) : '') + '</span></td>'
+          + '<td class="c-cd hint">' + esc(ac) + '</td>'
+          + '<td class="c-src hint">' + esc(nxSrc(it)) + '</td>'
+          + '<td class="e num"><b>' + fmt(num(it.a)) + '</b></td>'
+          + '<td class="e num' + (after !== null && after < 0 ? " neg" : " hint") + '">' + (after === null ? "—" : fmt(after)) + '</td>'
+          + '<td class="e"><button class="nx-x" data-nxdel="' + esc(it.id) + '" aria-label="احذف" title="احذف">✕</button></td></tr>';
+      }).join("");
+    });
+    h += '</tbody></table></div>'
+      + (L.length ? '<div class="nx-foot hint">' + arN(L.length, "حركة") + ' · ' + fmt(L.reduce(function(s2, it){ return s2 + num(it.a); }, 0)) + '</div>' : '')
+      + '</div></div>';
+    return h;
+  }
+  function toastUndo(msg, undo){
+    var t = document.getElementById("toast");
+    if(!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
+    t.innerHTML = '<span>' + esc(msg) + '</span><button type="button" class="tundo">تراجع</button>';
+    t.classList.add("on", "hasundo");
+    var b = t.querySelector(".tundo");
+    b.onclick = function(){ t.classList.remove("on", "hasundo"); clearTimeout(t._h); undo(); };
+    clearTimeout(t._h);
+    t._h = setTimeout(function(){ t.classList.remove("on", "hasundo"); }, 5000);
   }
   function spendLogHTML(k){
     var m = state.months[k] || {};
@@ -12002,6 +12547,62 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + ' والسداد يكون بتحويل من حساب إلى هذا الالتزام.</div>';
   }
 
+
+  function nxEmgGoal(){
+    var g = null;
+    activeGoals().forEach(function(x){ if(!g && (/طوار|طواري|احتياط/.test(x.n || "") || x.e === "🛟")) g = x; });
+    return g;
+  }
+  function nxMoney(k){
+    var hasA = accts().length;
+    var inv = investVal(), invIn = investIn(), gain = inv - invIn;
+    var eg = nxEmgGoal(), emg = eg ? goalSaved(eg) : 0;
+    var need = 0; visibleCats().forEach(function(c){ if(!isInvCat(c)) need += catPlan(c, k); });
+    var months = need > 0 ? emg / need : 0;
+    var debt = liabTotal(k);
+    var boxes = 0; fundRows(k).rows.forEach(function(r){ if(typeOf(r.c) === "var" && r.bal > 0) boxes += r.bal; });
+    var goalsOther = 0; activeGoals().forEach(function(g){ if(g !== eg) goalsOther += goalSaved(g); });
+    var cash = hasA ? Math.max(0, opsAssets()) : 0;
+    var assets = hasA ? assetTotal() : (savedTotal() + inv);
+    var nw = assets - debt;
+    var h = '<div class="nxv spanall nxmn"><div class="nx-k4">'
+      + nxKpi("صافي ثروتك", fmt(nw), hasA ? "" : '<span>أهداف + استثمار</span>', nw < 0 ? "neg" : "")
+      + nxKpi("الاستثمار", fmt(inv), invIn > 0 ? '<span class="' + (gain >= 0 ? "pos" : "neg") + '">' + (gain >= 0 ? "+" : "") + (gain / invIn * 100).toFixed(1) + '٪</span>' : "")
+      + nxKpi("الطوارئ تكفيك", eg ? months.toFixed(1) + ' شهر' : "—", eg ? '<span>هدفك 6</span>' : '<span>ما عندك صندوق طوارئ</span>')
+      + nxKpi("عليك", fmt(debt), "", debt > 0 ? "neg" : "")
+      + '</div><div class="nx-t3">';
+    var SEG = [["الاستثمار", inv, "var(--ok-2)"], ["الطوارئ", emg, "#1f6feb"], ["أهداف أخرى", goalsOther, "#8b5cf6"],
+               ["نقد تشغيليّ", cash, "var(--ok)"], ["في صناديق الصرف", hasA ? 0 : boxes, "#d99a1e"]].filter(function(x){ return x[1] > 0; });
+    var segT = 0; SEG.forEach(function(x){ segT += x[1]; });
+    h += '<div class="card"><div class="nx-ch"><h2>وين فلوسك الحين</h2><span class="hint">' + fmt(segT) + '</span></div>'
+      + (segT > 0 ? '<div class="nx-seg">' + SEG.map(function(x){ return '<i style="flex:' + x[1] + ';background:' + x[2] + '"></i>'; }).join("") + '</div>' : '')
+      + SEG.map(function(x){ return '<div class="nx-row sm"><span class="nx-dot" style="background:' + x[2] + '"></span><span class="f1">' + x[0] + '</span><span class="num">' + fmt(x[1]) + '</span></div>'; }).join("")
+      + (debt > 0 ? '<div class="nx-row sm"><span class="nx-dot" style="background:var(--warn)"></span><span class="f1">عليك</span><span class="num neg">−' + fmt(debt) + '</span></div>' : '')
+      + '</div>';
+    h += '<div class="card nx-avail">' + nxDonut([[Math.min(6, months), "#1f6feb"], [Math.max(0, 6 - months), "var(--card-2)"]], 100,
+        '<b class="nx-big" style="font-size:20px">' + (eg ? months.toFixed(1) : "0") + '</b><span class="hint">شهر</span>')
+      + '<div><h2>صندوق الطوارئ</h2>'
+      + (eg ? '<div class="hint">' + fmt(emg) + ' من ' + fmt(need * 6) + ' (ستة أشهر من خطّتك)</div>'
+          + (goalMonthly(eg, k) > 0 && emg < need * 6
+              ? '<div style="margin-top:6px;font-size:13.5px">بـ' + fmt(goalMonthly(eg, k)) + ' شهرياً توصل ستة أشهر بعد ' + arN(Math.ceil((need * 6 - emg) / goalMonthly(eg, k)), "شهر") + '.</div>'
+              : '')
+          + (goalRepayLeft && goalRepayLeft(eg, k) > 0 ? '<div class="hint" style="margin-top:4px">تردّ له ' + fmt(goalRepayLeft(eg, k)) + ' باقي.</div>' : '')
+          + '<div class="nx-tools" style="margin-top:8px"><button class="nx-btn sm" data-tab="plan">افتح أهدافك</button></div>'
+        : '<div class="hint">أضف هدفاً باسم «صندوق الطوارئ» من الخطة، وتشوف هنا كم شهر يكفيك.</div>')
+      + '</div></div>';
+    var IL = allInst(k);
+    h += '<div class="card c3"><div class="nx-ch"><h2>الأقساط</h2><span class="hint">متى تتحرّر</span></div>'
+      + (IL.length ? IL.map(function(i){
+          var tot = Math.max(i.left, num(i.x.n) || num(i.x.months) || i.left);
+          return '<div class="nx-row" style="border-inline-start:3px solid ' + (i.left <= 1 ? "var(--ok)" : "var(--gold)") + ';padding-inline-start:10px;display:block">'
+            + '<div class="nx-r1"><b>' + esc(i.n) + '</b><span class="chip g">تتحرّر ' + esc(i.end ? mName(i.end) : "—") + '</span></div>'
+            + '<div class="hint">' + fmt(i.p) + ' شهرياً · باقي ' + arN(i.left, "شهر") + ' · ' + fmt(i.p * i.left) + '</div>'
+            + nxBar(tot > 0 ? (1 - i.left / tot) * 100 : 0, "var(--accent)") + '</div>';
+        }).join("") + '<div class="nx-tools" style="margin-top:8px"><button class="nx-btn sm" data-instcheck="1">قبل ما تقسّط شي جديد</button></div>'
+        : '<p class="hint">ما عليك أقساط. 👌</p>')
+      + '</div></div></div>';
+    return h;
+  }
   function viewAccts(){
     var A = accts(), h = "";
     var ops = opsAssets();
@@ -12010,7 +12611,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     state.invest.forEach(function(v){ invSum += linkedSum("i:" + v.id); });
 
     var AS = assetTotal(), LB = liabTotal(ui.month), NW = AS - LB;
-    h += '<div class="kpis">'
+    h += nxMoney(ui.month);
+    if(false) h += '<div class="kpis">'
       + kpi("▲", NW < 0 ? "warn" : "gold", "صافي ثروتك", fmt(NW), "",
             "الأصول ناقص الالتزامات")
       + kpi("◈", "ok", "أصولك", fmt(AS), "", arN(A.length, "حساب") + " في " + arN(banks().length, "جهة") + "")
@@ -13280,7 +13882,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + guideCard() + body
       + '<footer>' + (saveBlocked ? 'الحفظ متعذّر — اقرأ التنبيه أعلاه' : saveProof())
       + ' <span class="vtag">مصروف ' + esc(verLabel()) + '</span></footer></div>'
-      + navbar() + dlgHTML();
+      + navbar() + (dlg ? "" : drawerHTML()) + dlgHTML();
       applyNotes();
       if(state.arDigits) try{
         var tw = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT, null), tn;
@@ -13310,6 +13912,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.tab === "plan" && /(flag|mixline|wiz)/.test(c)) return false;
     if(/\bnospan\b/.test(c)) return false;
     if(/\b(invcard|addbtn|spanall)\b/.test(c)) return true;
+    if(/\bgcard\b/.test(c)) return true;
     if(/\b(topbar|mstrip2|kpis|spendbar|autobar|grid|dcols|modesw|wiz|hero|subtabs|dlinks)\b/.test(c)) return true;
     if(el.tagName === "FOOTER") return true;
     if(el.classList.contains("card") &&
@@ -14850,8 +15453,10 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           });
           if(!n){ toast("لم تكتب مبلغاً"); return; }
           envMove(dest.c, k, "back", tot, "تغطيةٌ من " + arNum2b(n), "", ref);
-          toast("نُقل " + fmt(tot) + " إلى «" + dest.c.n + "»");
           save(); render();
+          toastUndo("نُقل " + fmt(tot) + " إلى «" + dest.c.n + "»", function(){
+            if(envUndo(k, ref)){ save(); render(); toast("رُدّت التغطية"); }
+          });
         } });
     });
 
@@ -15469,37 +16074,41 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     });
     on("[data-wizfixskip]", function(){ month(ui.month).setup = "fix"; save(); render(); });
     on("[data-fdetail]", function(b, e){
-      if(e && e.target && e.target.closest("button")) return;
-      var c = catOf(b.getAttribute("data-fdetail")), k = ui.month;
-      if(!c) return;
-      var av = money(effPlan(c, k)), sp = money(actuals(k).by[c.k] || 0), bal = money(av - sp);
-      var avg = catAvg(c.k, 3), t = typeOf(c);
-      var IT = ((state.months[k] || {}).items || []).filter(function(it){ return it.c === c.k; })
-        .sort(function(x, y){ return String(y.d).localeCompare(String(x.d)); });
-      var box = function(l, v, neg){ return '<div class="fdk"><s>' + l + '</s><b' + (neg ? ' class="neg"' : '') + '>' + v + '</b></div>'; };
-      var html = '<div class="fdgrid">' + box("الرصيد", fmt(bal), bal < 0) + box("شهرياً", fmt(money(catPlan(c, k))))
-        + box("متوسطك", avg ? fmt(avg) : "—") + box("صُرف هالشهر", fmt(sp)) + '</div>'
-        + '<p class="hint" style="margin:8px 0">' + esc(t === "var" ? "متغيّر" : typeInfo(t).n)
-        + ((c.cards || []).length ? ' · بطاقة •' + esc(c.cards.join(" •")) : '')
-        + (num(c.wk) > 0 ? ' · حدّ أسبوعيّ ' + fmt(num(c.wk)) : '')
-        + (num(c.wp) > 0 ? ' · تنبيه عند ' + c.wp + '٪ من الدخل' : '')
-        + (avg && t === "var" && Math.abs(avg - catPlan(c, k)) >= Math.max(30, catPlan(c, k) * 0.1)
-            ? '<br>' + (avg > catPlan(c, k) ? 'متوسطك أعلى من خطّته — ارفعها لـ' + fmt(Math.round(avg / 10) * 10) + ' أو خفّف صرفه.'
-                                              : 'متوسطك أقلّ من خطّته بـ' + fmt(Math.round(catPlan(c, k) - avg)) + ' — تقدر تخفّضها.')
-            : '') + '</p>'
-        + (IT.length
-            ? '<ul class="dlist">' + IT.slice(0, 8).map(function(it){
-                return '<li><span>' + esc(it.t && !/^(إدخال سريع|سُجّل تلقائياً)$/.test(it.t) ? it.t : "—")
-                  + ' <span class="hint">' + esc(String(it.d || "").slice(5).replace("-", "/")) + '</span></span>'
-                  + '<span class="dv">' + fmt(num(it.a)) + '</span></li>'; }).join("")
-              + (IT.length > 8 ? '<li><span class="hint">و' + arN(IT.length - 8, "حركة") + ' أخرى في «المصروف»</span><span></span></li>' : '')
-              + '</ul>'
-            : '<p class="hint">ما طلع منه شي هالشهر.</p>')
-        + '<div class="acts" style="margin-top:10px">'
-        + (bal < 0 || av - sp < 0 ? '<button class="mini" data-fcover="' + esc(c.k) + '">غطّه</button>' : '')
-        + '<button class="mini" data-envbulk="1">انقل بين الصناديق</button>'
-        + '<button class="mini" data-editcat="' + esc(c.k) + '">عدّل الصندوق</button></div>';
-      ask({ title: iconOf(c) + " " + c.n, msg: html, ok: "تمام", onOk: function(){} });
+      if(e && e.target && e.target.closest("button") && e.target.closest("button") !== b) return;
+      var ck = b.getAttribute("data-fdetail");
+      if(!catOf(ck)) return;
+      ui.drawer = ck; ui._drFocus = true; render();
+    });
+    on("[data-drclose]", function(){ ui.drawer = null; render(); });
+    if(ui.drawer && ui._drFocus){ ui._drFocus = false; var _dc = document.getElementById("drclose"); if(_dc) try{ _dc.focus(); }catch(eF){} }
+    on("[data-nxdel]", function(b, e){
+      if(e) e.stopPropagation();
+      var id = b.getAttribute("data-nxdel"), mk = ui.month, m = month(mk), gone = null, at = -1;
+      m.items.forEach(function(it, i){ if(it.id === id){ gone = it; at = i; } });
+      if(!gone) return;
+      unlinkSpend(gone);
+      m.items.splice(at, 1);
+      save(); render();
+      var c = catOf(gone.c);
+      toastUndo("حُذف " + fmt(num(gone.a)) + (c ? " من «" + c.n + "»" : ""), function(){
+        var mm = month(mk); mm.items.splice(Math.min(at, mm.items.length), 0, gone);
+        linkSpend(gone); save(); render();
+      });
+    });
+    (function(){
+      var qi = document.getElementById("nxq"), fs = document.getElementById("nxfb");
+      if(qi) qi.oninput = function(){
+        ui.nxQ = qi.value; clearTimeout(ui._nxqT);
+        ui._nxqT = setTimeout(function(){ ui.focusId = "nxq"; render();
+          var el = document.getElementById("nxq"); if(el){ el.focus(); var n = el.value.length; try{ el.setSelectionRange(n, n); }catch(e2){} } }, 250);
+      };
+      if(fs) fs.onchange = function(){ ui.nxFb = fs.value; render(); };
+    })();
+    on("[data-nxrm]", function(b){ ui.nxRm = b.getAttribute("data-nxrm"); render(); });
+    on("[data-nxday]", function(b){
+      var i = +b.getAttribute("data-nxday");
+      ui.nxDay = ui.nxDay === i ? null : i;
+      render();
     });
     on("[data-payprep]", function(b){
       ui.month = b.getAttribute("data-payprep"); ui.tab = "dash";
@@ -16330,7 +16939,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+61";
+  var APP_VERSION = "0.2-beta+62";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
@@ -16367,7 +16976,9 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           setInterval(function(){ try{ reg.update(); }catch(e){} }, 3600000);
         })["catch"](function(){});
         var reloaded = false;
+        var hadCtl = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener("controllerchange", function(){
+          if(!hadCtl){ hadCtl = true; return; }
           if(reloaded) return;
           reloaded = true;
           location.reload();
@@ -18163,6 +18774,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         if(kbClick("[data-dcancel]")){ e.preventDefault(); return; }
         dlg = null; render(); e.preventDefault(); return;
       }
+      if(ui.drawer){ ui.drawer = null; render(); e.preventDefault(); }
       return;
     }
     if(dlg || e.ctrlKey || e.metaKey || e.altKey) return;
