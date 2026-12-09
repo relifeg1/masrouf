@@ -2791,7 +2791,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
     if(num(state.v) < 15){
       state.cats.forEach(function(c){ c.ro = true; });
     }
-    state.v = 15;
+    state.v = SCHEMA;
   }
 
   function month(k){ if(!state.months[k]) state.months[k] = { items: [], inc: null }; return state.months[k]; }
@@ -8260,6 +8260,16 @@ padding:10px 15px;border-top:1px solid var(--line)}
     return { done: done, pend: R.rows.length - done.length,
              dec: L.filter(function(r){ return r.kind === "declined"; }).length };
   }
+  function upgCard(){
+    var f = null; try{ f = localStorage.getItem("kh_upgnote"); }catch(e){}
+    if(!f || !snapInfo()) return "";
+    return '<div class="card upgnote"><div class="ch"><b>حدّثنا طريقة حفظ بياناتك</b></div>'
+      + '<p class="ms">أضفنا لبياناتك ما تحتاجه الميزات الجديدة، وما حذفنا ولا غيّرنا شيئاً منها. '
+      + 'ونسخةُ ما قبل التحديث محفوظة في جهازك. نزّلها واحفظها خارجه لتكون في أمان.</p>'
+      + '<div class="acts"><button class="act solid" data-snapdl="1">نزّل النسخة</button>'
+      + '<button class="act" data-upgok="1">لاحقاً</button></div></div>';
+  }
+
   function smsPendCard(){
     var p = state.smsPend || [];
     if(!p.length) return "";
@@ -8331,6 +8341,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
 
     cut("spend");
 
+    h += upgCard();
     h += smsPendCard();
     h += ritualCard();
     h += doneBanner();
@@ -12840,6 +12851,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
              + esc(String((snapInfo() || {}).ver || "")) + '</b>. فلو أخطأ '
              + 'التحديث رجعتَ إليها بضغطة.</span></span>'
              + '<span class="cmodes">'
+             + '<button class="mini" data-snapdl="1">نزّلها</button>'
              + '<button class="mini" data-snapback="1">ارجع إليها</button>'
              + '<button class="mini" data-snapdrop="1">احذفها</button></span></div>')
           : ('<div class="mrow off"><span class="mn">٣ · وإن أخطأ تحديث'
@@ -15420,6 +15432,17 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           render();
         }, true);
     });
+    on("[data-snapdl]", function(){
+      if(snapFile()){
+        try{ localStorage.removeItem("kh_upgnote"); }catch(e){}
+        toast("نُزّلت — احفظها خارج الجهاز");
+      } else toast("تعذّر التنزيل هنا");
+      render();
+    });
+    on("[data-upgok]", function(){
+      try{ localStorage.removeItem("kh_upgnote"); }catch(e){}
+      render();
+    });
     on("[data-snapdrop]", function(){
       confirmDlg("احذف لقطةَ ما قبل التحديث؟",
         "هي نسخةٌ من بياناتك حُفظت تلقائياً قبل آخر تحديث. حذفُها يعني "
@@ -15775,7 +15798,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+49";
+  var APP_VERSION = "0.2-beta+50";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
@@ -16275,16 +16298,25 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
 
   var SNAPKEY = "kh_snap_beta", VERKEY = "kh_ver_beta";
 
+  var SCHEMA = 15;
+  var schemaRose = 0;                            /* البنية قبل الترقية إن ارتفعت */
+  function schemaOf(raw){
+    try{ return num((JSON.parse(raw) || {}).v); }catch(e){ return 0; }
+  }
   function snapBeforeUpdate(){
     var prev = null, raw = null;
     try{ prev = localStorage.getItem(VERKEY); }catch(e){}
     try{ localStorage.setItem(VERKEY, APP_VERSION); }catch(e){}
-    if(!prev || prev === APP_VERSION) return;    /* أوّل تشغيل، أو لا جديد */
     try{ raw = localStorage.getItem(LSKEY); }catch(e){}
     if(!raw || raw.length < 40) return;          /* لا بيانات تستحقّ */
+    var sv = schemaOf(raw);
+    if(sv && sv < SCHEMA) schemaRose = sv;
+    if((!prev || prev === APP_VERSION) && !schemaRose) return;
+    var old = snapInfo();
+    if(old && schemaOf(old.data) < sv) return;
     try{
       localStorage.setItem(SNAPKEY, JSON.stringify({
-        ver: prev, at: new Date().toISOString(), data: raw }));
+        ver: prev || APP_VERSION, schema: sv, at: new Date().toISOString(), data: raw }));
     }catch(e){
       try{ localStorage.removeItem(SNAPKEY); }catch(e2){}
     }
@@ -16310,6 +16342,15 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     }catch(e){ return false; }
   }
   function snapDrop(){ try{ localStorage.removeItem(SNAPKEY); }catch(e){} }
+  function snapFile(){
+    var o = snapInfo(); if(!o) return false;
+    var d; try{ d = JSON.parse(o.data); }catch(e){ return false; }
+    var txt = JSON.stringify({ kind: "masrouf-backup", appVer: String(o.ver || ""),
+      schema: num(d.v), at: o.at, "ملحوظة": "لقطةُ ما قبل التحديث، حفظها التطبيق تلقائياً.",
+      extras: {}, state: d }, null, 2);
+    return downloadFile("masrouf-before-update-" + String(o.at || "").slice(0, 10) + ".json",
+                        txt, "application/json");
+  }
 
   function storageMode(){
     if(gdLinked()) return "drive";
@@ -17492,6 +17533,9 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   storageFacts();
   snapBeforeUpdate();     /* قبل migrate — اللقطة للبنية القديمة لا المرقّاة */
   migrate();
+  if(schemaRose && num(state.v) > schemaRose){
+    try{ localStorage.setItem("kh_upgnote", String(schemaRose)); }catch(e){}
+  }
   try{
     var st0 = state.startTab || "last";
     ui.tab = st0 === "last" ? (sessionStorage.getItem("kh_tab") || "dash") : st0;
