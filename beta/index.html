@@ -5139,8 +5139,22 @@ padding:10px 15px;border-top:1px solid var(--line)}
     var gv = goalInv(g);
     if(gv) return num(gv.m);
     var m = state.months[mk || ui.month];
-    if(m && m.gm && m.gm[g.id] !== undefined) return num(m.gm[g.id]);
-    return num(g.m);
+    if(m && m.gm && m.gm[g.id] !== undefined) return num(m.gm[g.id]) + goalRepay(g, mk);
+    return num(g.m) + goalRepay(g, mk);
+  }
+  function goalRepay(g, mk){
+    var o = g && g.owe;
+    if(!o || !(num(o.a) > 0) || !(num(o.n) > 0) || !o.from) return 0;
+    mk = mk || ui.month;
+    if(mk < o.from || mk >= shift(o.from, num(o.n))) return 0;
+    return Math.ceil(num(o.a) / num(o.n));
+  }
+  function goalRepayLeft(g, mk){
+    var o = g && g.owe;
+    if(!goalRepay(g, mk)) return 0;
+    var i = 0, k = o.from;
+    while(k <= mk && i < 600){ i++; k = shift(k, 1); }
+    return Math.max(0, num(o.n) - i + 1);
   }
   function goalMoved(g, mk){
     var m = state.months[mk];
@@ -10839,10 +10853,16 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           + (tg > 0 && !done ? '<span class="sep">·</span>المتبقي <b>' + fmt(tg - sv) + '</b>' : "")
           + '<span class="gacts">'
           + '<button class="mini" data-geditb="' + g.id + '">تعديل</button>'
+          + (g.arch || goalCat(g) || goalInv(g) ? "" : ('<button class="mini" data-gwd="' + g.id + '">سحبتُ منه</button>'))
           + (g.arch ? "" : ('<button class="mini" data-goarch="' + g.id + '">أرشفه</button>'))
           + '<button class="mini bad" data-delgoal="' + g.id + '">احذفه</button>'
           + '</span></div>'
           + (goalWhy(g) ? '<div class="gcalc" style="border-top:0;margin-top:0">' + goalWhy(g) + '</div>' : "")
+          + (goalRepay(g, k)
+              ? '<div class="flag" style="margin:4px 0 8px">↩ تردّ له <b>' + fmt(goalRepay(g, k)) + '</b> شهرياً فوق قسطه'
+                + ' — بقي ' + arN(goalRepayLeft(g, k), "شهر") + ' من ردّ ' + fmt(g.owe.a)
+                + ' <button class="mini" data-gwdend="' + g.id + '">أوقف الردّ</button></div>'
+              : "")
           + '<div class="linkrow"><div class="lab">الحساب الذي يُحفظ فيه هذا الهدف</div>'
           + acctSelect("data-gsel", g.id, "g:" + g.id)
           + linkedChips("g:" + g.id, "", "data-gunlink")
@@ -15118,6 +15138,35 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           toast("صار " + fmt(v) + " شهرياً"); save(); render();
         });
     });
+    on("[data-gwd]", function(b){
+      var g = byId(state.goals, b.getAttribute("data-gwd"));
+      if(!g) return;
+      var sv = goalSaved(g), linked = goalFromAccts(g);
+      ask({ title: "سحبتَ من «" + g.n + "»",
+        msg: "مُدَّخرُه الآن <b>" + fmt(sv) + "</b>. "
+           + (linked ? "رصيدُه يُقرأ من حسابه المرتبط، فسجّل السحب هناك — وهنا تضع خطّة ردّه."
+                     : "يُخصم المبلغ من مُدَّخره، ويُضاف ردُّه شهرياً فوق قسطه حتى يعود.")
+           + " الردُّ يقلّل ما يبقى لصرفك، فاختر مدّةً تقدر عليها.",
+        fields: [{ key: "a", label: "كم سحبت؟", type: "number", value: "" },
+                 { key: "n", label: "تردّه على كم شهر؟", type: "number", value: 6 }],
+        ok: "سجّل",
+        onOk: function(v, by){
+          var a = money(by.a), n = Math.max(1, Math.round(num(by.n) || 6));
+          if(!(a > 0)) return;
+          if(!linked && !goalCat(g) && !goalInv(g)) g.saved = money(Math.max(0, num(g.saved) - a));
+          var prev = g.owe && goalRepay(g, ui.month) ? money(num(g.owe.a) - goalRepay(g, ui.month) * (num(g.owe.n) - goalRepayLeft(g, ui.month))) : 0;
+          g.owe = { a: money(a + Math.max(0, prev)), n: n, from: ui.month };
+          save(); render();
+          toast("تردّ " + fmt(goalRepay(g, ui.month)) + " شهرياً لمدّة " + arN(n, "شهر"));
+        } });
+    });
+    on("[data-gwdend]", function(b){
+      var g = byId(state.goals, b.getAttribute("data-gwdend"));
+      if(!g) return;
+      confirmDlg("أوقف ردّ «" + g.n + "»", "يتوقّف الردّ الشهريّ ويبقى قسطُه كما هو.", "أوقف", function(){
+        delete g.owe; save(); render(); toast("أُوقف الردّ");
+      });
+    });
     on("[data-goarch]", function(b){
       var id = b.getAttribute("data-goarch"), g = null;
       g = byId(state.goals, id);
@@ -16097,7 +16146,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+57";
+  var APP_VERSION = "0.2-beta+58";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
