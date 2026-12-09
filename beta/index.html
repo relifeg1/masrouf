@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; frame-src https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://*.supabase.co; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; frame-src https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://*.supabase.co https://*.muzanlab.com https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4C3AE3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D0F14" media="(prefers-color-scheme: dark)">
@@ -8098,15 +8098,19 @@ padding:10px 15px;border-top:1px solid var(--line)}
       msg: "الصق رسالةً أو أكثر، وبين كلّ رسالتين سطرٌ فارغ. تُقرأ على جهازك ولا تُرسل لأحد، ولا يُسجَّل شيءٌ قبل أن تراه.",
       fields: [{ label: "الرسائل", type: "area", key: "t", value: pre || "",
                  ph: "شراء PoS\nبـSAR 30\nلـ…" }],
-      foot: (navigator.clipboard && navigator.clipboard.readText)
-        ? '<button class="mini" data-smspaste="1">الصق من الحافظة</button>' : "",
+      foot: ((navigator.clipboard && navigator.clipboard.readText)
+        ? '<button class="mini" data-smspaste="1">الصق من الحافظة</button>' : "")
+        + '<button class="mini" data-smsbox="1">' + (smsBox() ? "التسجيل التلقائي: مربوط" : "التسجيل التلقائي") + '</button>',
       ok: "اقرأ",
       guard: function(v, by){ return String(by.t || "").trim() ? "" : "الصق رسالةً أوّلاً"; },
       onOk: function(v, by){ smsReview(by.t); } });
   }
-  function smsReview(txt){
-    var L = smsSplit(txt).map(function(t){ return SMS.parse(t); });
+  function smsParseAll(texts){
+    var L = texts.map(function(t){ var r = SMS.parse(t); r.raw = t; return r; });
     SMS.pairInternal(L);
+    return L;
+  }
+  function smsRows(L){
     var seen = {};
     (state.smsSeen || []).forEach(function(x){ seen[x] = 1; });
     var batch = {}, rows = [], n = { move: 0, inc: 0, old: 0, junk: 0, lost: 0 };
@@ -8127,9 +8131,33 @@ padding:10px 15px;border-top:1px solid var(--line)}
         : had ? "يشبه مصروفاً سجّلته في اليوم نفسه"
         : r.kind === "transfer" ? "حوالة لا تقول الرسالةُ لمن — صرفٌ هي؟"
         : r.kind === "transfer_out" ? "حوالة — اختر بندها إن كانت صرفاً" : "";
-      rows.push({ r: r, a: money(amt), d: d, sig: sig, why: why,
+      rows.push({ r: r, raw: r.raw, a: money(amt), d: d, sig: sig, why: why,
                   ck: twice || had || /transfer/.test(r.kind) ? "" : smsCat(r) });
     });
+    return { rows: rows, n: n };
+  }
+  function smsRecord(x, ck){
+    if(!state.smsRules) state.smsRules = {};
+    var who = x.r.merchant || x.r.to || "";
+    var rec = { id: uid(), c: ck, a: x.a, t: who, d: x.d };
+    if(trackSrc()){
+      var aid = spendAcct(catOf(ck), "");
+      if(aid && acctOf(aid)) rec.acct = aid;
+    }
+    var mk = monthOfDate(rec.d), b0 = catTotal(mk, ck);
+    month(mk).items.push(rec);
+    linkSpend(rec);
+    logAmt(mk, ck, "", b0, catTotal(mk, ck), "add", who);
+    var k = smsKey(x.r.merchant);
+    if(k) state.smsRules[k] = ck;          /* يتعلّم: المتجرُ نفسه يُقترح له بندُه */
+  }
+  function smsSeenAdd(sig){
+    if(!state.smsSeen) state.smsSeen = [];
+    state.smsSeen.push(sig);
+    if(state.smsSeen.length > 600) state.smsSeen = state.smsSeen.slice(-600);
+  }
+  function smsReview(txt, fromPend){
+    var L = smsParseAll(smsSplit(txt)), R = smsRows(L), rows = R.rows, n = R.n;
     var dec = SMS.declinedSummary(L);
     var h = dec.map(function(x){
       return '<div class="flag bad">رُفضت «' + esc(x.merchant || "عملية") + '»'
@@ -8145,6 +8173,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
     if(n.lost) bits.push(n.lost + " لم أفهمها");
     if(bits.length) h += '<p class="hintnote">لا تُعرض: ' + esc(bits.join(" · ")) + '.</p>';
     if(!rows.length){
+      if(fromPend){ state.smsPend = []; save(); }
       ask({ title: "من رسائل البنك", msg: "ما فيها صرفٌ جديد يُسجَّل.", html: h,
             fields: [], ok: "تمام", cancel: false });
       return;
@@ -8161,30 +8190,82 @@ padding:10px 15px;border-top:1px solid var(--line)}
       html: h, fields: fields, ok: "سجّل",
       onOk: function(v, by){
         var cnt = 0, sum = 0;
-        if(!state.smsRules) state.smsRules = {};
-        if(!state.smsSeen) state.smsSeen = [];
+        if(fromPend) state.smsPend = [];
         rows.forEach(function(x, i){
-          state.smsSeen.push(x.sig);
+          smsSeenAdd(x.sig);
           var ck = by["r" + i];
           if(!ck || !catOf(ck)) return;
-          var who = x.r.merchant || x.r.to || "";
-          var rec = { id: uid(), c: ck, a: x.a, t: who, d: x.d };
-          if(trackSrc()){
-            var aid = spendAcct(catOf(ck), "");
-            if(aid && acctOf(aid)) rec.acct = aid;
-          }
-          var mk = monthOfDate(rec.d), b0 = catTotal(mk, ck);
-          month(mk).items.push(rec);
-          linkSpend(rec);
-          logAmt(mk, ck, "", b0, catTotal(mk, ck), "add", who);
-          var k = smsKey(x.r.merchant);
-          if(k) state.smsRules[k] = ck;          /* يتعلّم: المتجرُ نفسه يُقترح له بندُه */
+          smsRecord(x, ck);
           cnt++; sum += x.a;
         });
-        if(state.smsSeen.length > 600) state.smsSeen = state.smsSeen.slice(-600);
         save();
         toast(cnt ? "سُجّل " + cnt + " بمجموع " + fmt(money(sum)) : "ما سُجّل شيء");
       } });
+  }
+  function smsBox(){ return String(state.smsBox || ""); }
+  function smsBoxDlg(){
+    ask({ title: "التسجيل التلقائي",
+      msg: "الصق رابطَ صندوق الرسائل كما هو، ومعه <b>?k=</b> والمفتاح. يسحب مصروف منه رسائلَ البنك كلّما فتحته، ويسجّل ما يعرف بندَه.",
+      fields: [{ label: "رابط الصندوق", key: "u", value: smsBox(), ph: "https://…/in?k=…" }],
+      foot: smsBox() ? '<button class="mini bad" data-smsboxoff="1">افصل الصندوق</button>' : "",
+      ok: "احفظ",
+      guard: function(v, by){
+        var u = String(by.u || "").trim();
+        return !u || /^https:\/\/[^\s?#]+\?k=[\w-]{16,}$/.test(u) ? "" : "الرابط يبدأ بـ https وينتهي بـ ?k= والمفتاح";
+      },
+      onOk: function(v, by){
+        state.smsBox = String(by.u || "").trim();
+        save();
+        if(state.smsBox) smsPull(true);
+      } });
+  }
+  var _smsBusy = false;
+  function smsPull(loud){
+    var u = smsBox();
+    if(!u || _smsBusy || (navigator.onLine === false)) return;
+    _smsBusy = true;
+    var got = null;
+    fetch(u, { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(j){
+      if(!j || !j.ok){ if(loud) toast("الصندوق رفض المفتاح — تأكّد من الرابط"); return null; }
+      var items = j.items || [];
+      if(!items.length){ if(loud) toast("الصندوق مربوط · ما فيه رسائل جديدة"); return null; }
+      got = smsAuto(items.map(function(x){ return String(x.t || ""); }));
+      return fetch(u + "&del=" + encodeURIComponent(items.map(function(x){ return x.id; }).join(",")),
+                   { cache: "no-store" });
+    }).then(function(){
+      if(!got) return;
+      var parts = [];
+      if(got.done.length) parts.push("سُجّل تلقائياً: " + got.done.join(" · "));
+      if(got.pend) parts.push(got.pend + " تنتظر بندها في «اليوم»");
+      if(got.dec) parts.push(got.dec + " عملية مرفوضة");
+      if(parts.length) toast(parts.join(" — "));
+      render();
+    }).catch(function(){ if(loud) toast("تعذّر الوصول للصندوق"); })
+      .then(function(){ _smsBusy = false; });
+  }
+  function smsAuto(texts){
+    var L = smsParseAll(texts), R = smsRows(L), done = [];
+    if(!state.smsPend) state.smsPend = [];
+    R.rows.forEach(function(x){
+      if(x.ck && catOf(x.ck)){
+        smsSeenAdd(x.sig);
+        smsRecord(x, x.ck);
+        done.push(fmt(x.a) + " " + catOf(x.ck).n);
+      } else if(x.raw && state.smsPend.indexOf(x.raw) < 0){
+        state.smsPend.push(x.raw);
+      }
+    });
+    if(state.smsPend.length > 200) state.smsPend = state.smsPend.slice(-200);
+    save();
+    return { done: done, pend: R.rows.length - done.length,
+             dec: L.filter(function(r){ return r.kind === "declined"; }).length };
+  }
+  function smsPendCard(){
+    var p = state.smsPend || [];
+    if(!p.length) return "";
+    return '<div class="flag hint"><b>' + p.length + (p.length === 1 ? " رسالة" : " رسائل")
+      + ' من البنك</b> تنتظر بندها — ما عرفتُ متجرها.'
+      + '<div class="acts"><button class="act" data-smspend="1">راجعها</button></div></div>';
   }
   function quickAddDlg(){
     var CS = qaCats(), def = ui.qaLast && catOf(ui.qaLast) ? ui.qaLast : (CS[0] ? CS[0].k : "");
@@ -8250,6 +8331,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
 
     cut("spend");
 
+    h += smsPendCard();
     h += ritualCard();
     h += doneBanner();
     cut("act");
@@ -15693,7 +15775,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+48";
+  var APP_VERSION = "0.2-beta+49";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
@@ -17533,6 +17615,17 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   }
   try{
     document.addEventListener("keydown", kbKey);
+    setTimeout(function(){ smsPull(false); }, 1800);
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState === "visible") smsPull(false);
+    });
+    setTimeout(function(){
+      var bm = /^#smsbox=(.*)$/.exec(location.hash || "");
+      if(!bm) return;
+      try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+      var bu = ""; try{ bu = decodeURIComponent(bm[1]); }catch(e){}
+      state.smsBox = bu; smsBoxDlg();
+    }, 450);
     setTimeout(function(){
       var hm = /^#sms=(.*)$/.exec(location.hash || "");
       if(!hm) return;
@@ -17548,6 +17641,9 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(b){ e.preventDefault(); kbHelp(); return; }
       if(t0.closest("[data-qadd]")){ e.preventDefault(); quickAddDlg(); return; }
       if(t0.closest("[data-smsin]")){ e.preventDefault(); smsDlg(""); return; }
+      if(t0.closest("[data-smsbox]")){ e.preventDefault(); smsBoxDlg(); return; }
+      if(t0.closest("[data-smsboxoff]")){ e.preventDefault(); state.smsBox = ""; save(); closeDlg(); toast("فُصل الصندوق"); return; }
+      if(t0.closest("[data-smspend]")){ e.preventDefault(); smsReview((state.smsPend || []).join("\n\n"), true); return; }
       if(t0.closest("[data-smspaste]")){
         e.preventDefault();
         navigator.clipboard.readText().then(function(x){
