@@ -1832,6 +1832,24 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .ftab .st{font-size:12px;font-weight:600}
 .ftab .st.ok{color:var(--ok)} .ftab .st.warn{color:var(--gold)} .ftab .st.bad{color:var(--warn)}
 .ftab .neg{color:var(--warn)}
+.payrev{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.payrev summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
+.ftab tr.tap{cursor:pointer}
+.ftab tr.tap:hover td{background:var(--card-2)}
+.fdgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fdk{background:var(--card-2);border-radius:10px;padding:8px 10px}
+.fdk s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3)}
+.fdk b{font-size:16px}
+.fdk b.neg{color:var(--warn)}
+@media (max-width:520px){ .fdgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.navpay{display:none}
+@media (min-width:820px){ .navpay{display:flex !important} }
+.navpay{margin:0 0 6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.navpay .npl{width:100%;font-size:11px;color:var(--ink-3)}
+.navpay b{font-size:15px}
+.navpay .nps{font-size:12px;color:var(--ink-2)}
+.navpay .mini{margin-inline-start:auto}
+@media (max-width:819px){ .navpay{display:none !important} }
 .wkrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
 .wkrow .wkcard{margin:0;padding:12px 14px}
 .wkh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -7451,6 +7469,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
     var h = '<div class="wiz rit"><h3>بدايةُ ' + esc(mName(k)) + '</h3>' + head;
     if(step === 1){
       var o = incObj(k);
+      h += payReview(shift(k, -1));
       h += '<p>كم يدخلك هذا الشهر؟ ومنه تُحسب خطّتُك كلُّها.</p>'
         + '<div class="row2">'
         + '<div class="f"><label for="wsal">الراتب</label>'
@@ -7503,6 +7522,22 @@ padding:10px 15px;border-top:1px solid var(--line)}
         + '<button class="act" data-tab="plan">راجع الخطّة</button></div>';
     }
     return h + '</div>';
+  }
+  function payReview(pk){
+    var m = state.months[pk];
+    if(!m || !(m.items || []).length) return "";
+    var R = fundRows(pk).rows.filter(function(r){ return typeOf(r.c) === "var"; });
+    if(!R.length) return "";
+    var over = 0, left = 0;
+    R.forEach(function(r){ if(r.bal < 0) over += -r.bal; else left += r.bal; });
+    return '<details class="payrev"><summary><b>كيف مشى ' + esc(mName(pk)) + '</b> — '
+      + (over > 0.5 ? '<span style="color:var(--warn)">تجاوزت بـ' + fmt(over) + '</span> · ' : '')
+      + 'بقي في الصناديق ' + fmt(left) + ' ويُرحَّل لها</summary>'
+      + '<table class="ftab" style="margin-top:6px"><thead><tr><th>الصندوق</th><th>كان متاح</th><th>صُرف</th><th>بقي</th></tr></thead><tbody>'
+      + R.map(function(r){
+          return '<tr><td>' + esc(iconOf(r.c) + " " + r.c.n) + '</td><td>' + fmt(r.avail) + '</td><td>' + fmt(r.out) + '</td>'
+            + '<td' + (r.bal < 0 ? ' class="neg"' : '') + '>' + fmt(r.bal) + '</td></tr>'; }).join("")
+      + '</tbody></table></details>';
   }
   function paySuggest(mk){
     if(doneMonths().length < 2) return [];
@@ -7722,6 +7757,18 @@ padding:10px 15px;border-top:1px solid var(--line)}
       + '<div class="nmb"><i style="width:' + p.toFixed(1) + '%"></i></div>'
       + '<div class="nms">' + (left < 0 ? "تجاوزتَ دخلك" : "يبقى من " + fmt(inc)) + '</div>'
       + '<button class="navadd" data-qadd="1" title="أضف مصروفاً · N">+ أضف مصروفاً<s>N</s></button>'
+      + '</div>' + navPay();
+  }
+  function navPay(){
+    var nk = shift(todayKey(), 1), d = mkFirst(nk);
+    var t = new Date(todayDate() + "T12:00:00"), p = new Date(d + "T12:00:00");
+    var n = Math.max(0, Math.round((p - t) / 86400000));
+    var ready = (state.months[nk] || {}).setup === true;
+    return '<div class="navpay"><span class="npl">الراتب القادم</span>'
+      + '<b>' + num(d.slice(8, 10)) + ' ' + AR_M[num(d.slice(5, 7)) - 1] + '</b>'
+      + '<span class="nps">' + (n === 0 ? "اليوم" : n === 1 ? "بكرة" : "بعد " + arN(n, "يوم")) + '</span>'
+      + (ready ? '<span class="nps" style="color:var(--ok)">✓ توزيعه جاهز</span>'
+               : '<button class="mini" data-payprep="' + nk + '">جهّز التوزيع</button>')
       + '</div>';
   }
   function navUpdate(){
@@ -7752,11 +7799,12 @@ padding:10px 15px;border-top:1px solid var(--line)}
   function alertList(k){
     var out = [], A = actuals(k), inc = income(k), un = inc - allocated();
     if(un < 0)
-      out.push({ i: "!", t: "warn", h: "خطتك تتجاوز دخل الشهر",
-        b: "بـ <b>" + fmt(-un) + "</b> ريال. راجع «الخطة» وقلّص بنداً." });
+      out.push({ i: "!", t: "warn", r: 1, h: "خطتك تتجاوز دخل الشهر",
+        b: "بـ <b>" + fmt(-un) + "</b> ريال. راجع «الخطة» وقلّص بنداً.",
+        btn: 'data-tab="plan"', bl: "افتح الخطة" });
     else if(un > 0)
-      out.push({ i: "◔", t: "gold", h: fmt(un) + " " + cur() + " بلا وجهة",
-        b: "افتح «الخطة» وأعطِ كل ريال بنداً أو هدفاً." });
+      out.push({ i: "◔", t: "gold", r: 5, h: fmt(un) + " " + cur() + " بلا وجهة",
+        b: "أعطِ كل ريال صندوقاً أو هدفاً.", btn: 'data-tab="plan"', bl: "وزّعه" });
     var over = [];
     visibleCats().forEach(function(c){
       var av = effPlan(c, k), sp = A.by[c.k] || 0;
@@ -7772,14 +7820,33 @@ padding:10px 15px;border-top:1px solid var(--line)}
         b: over.slice(0, 3).map(function(x){
              return esc(x.n) + " <b>+" + fmt(x.d) + "</b>"; }).join(" · ")
            + (over.length > 3 ? " …" : "")
-           + " — مجموعها <b>" + fmt(tot) + "</b> ريالاً." });
+           + " — مجموعها <b>" + fmt(tot) + "</b> ريالاً.", r: 0 });
+    }
+    if(k === todayKey()){
+      var FR = fundRows(k).rows.filter(function(r){ return r.st !== "ok" && r.gap > 0.5 && r.bal >= 0; });
+      FR.slice(0, 2).forEach(function(r){
+        out.push({ i: "◐", t: "gold", r: 2, h: "«" + esc(r.c.n) + "» بيعجز " + fmt(r.gap) + " قبل الراتب",
+          b: "صرفُه ماشي أسرع من خطّته. غطّه الحين من صندوقٍ يفضل فيه.",
+          btn: 'data-fcover="' + esc(r.c.k) + '"', bl: "غطّه" });
+      });
+      visibleCats().forEach(function(c){
+        if(!(num(c.wk) > 0)) return;
+        var sp = wkSpent(c);
+        if(sp > num(c.wk)) out.push({ i: "⌐", t: "warn", r: 1, h: "تعدّيت حدّ «" + esc(c.n) + "» الأسبوعيّ",
+          b: "صرفت <b>" + fmt(sp) + "</b> من حدّ " + fmt(num(c.wk)) + " — خفّف لين السبت." });
+      });
+      var nk = shift(k, 1), pd = new Date(mkFirst(nk) + "T12:00:00"), td = new Date(todayDate() + "T12:00:00");
+      var nd = Math.round((pd - td) / 86400000);
+      if(nd >= 0 && nd <= 3 && (state.months[nk] || {}).setup !== true)
+        out.push({ i: "◷", t: "accent", r: 3, h: "الراتب " + (nd === 0 ? "اليوم" : nd === 1 ? "بكرة" : "بعد " + arN(nd, "يوم")),
+          b: "جهّز توزيعه: المبالغ المقترحة للصناديق والتحويلات.", btn: 'data-payprep="' + nk + '"', bl: "جهّز التوزيع" });
     }
     var pi = planInv();
     if(pi > 0){
       var d = distMap(k), put = 0;
       for(var key in d){ if(key.charAt(0) === "i") put += num(d[key]); }
-      if(!put) out.push({ i: "◺", t: "gold", h: "الاستثمار لم يُموَّل هذا الشهر",
-        b: "خطتك <b>" + fmt(pi) + "</b> ريال ولم يخرج منها شيء بعد." });
+      if(!put) out.push({ i: "◺", t: "gold", r: 6, h: "الاستثمار لم يُموَّل هذا الشهر",
+        b: "خطتك <b>" + fmt(pi) + "</b> ريال ولم يخرج منها شيء بعد.", btn: 'data-tab="inv"', bl: "افتح مالي" });
     }
     state.invest.forEach(function(v){
       var g = invGainOf(v, k), prev = invValAt(v, shift(k, -1));
@@ -7794,13 +7861,17 @@ padding:10px 15px;border-top:1px solid var(--line)}
   function alertPanel(k){
     var L = alertList(k);
     if(!L.length)
-      return '<div class="flag ok">لا شيء يحتاج انتباهك — دخلك موزَّع وبنودك داخل خططها.</div>';
-    return '<div class="sec"><h2>يحتاج انتباهك</h2><span class="hint">'
-      + L.length + '</span></div><div class="card">'
+      return '<div class="flag ok">ما عندك شي الحين — كل الصناديق ماشية على خطّتها.</div>';
+    L = L.map(function(x, i){ x._i = i; return x; }).sort(function(a, b){
+      return ((a.r === undefined ? 4 : a.r) - (b.r === undefined ? 4 : b.r)) || (a._i - b._i); });
+    return '<div class="sec"><h2>خطوتك الجاية</h2><span class="hint">'
+      + 'مرتّبة حسب الأهم · ' + L.length + '</span></div><div class="card">'
       + L.map(function(x){
           return '<div class="alrt"><span class="ad" style="background:var(--' + x.t
             + '-soft);color:var(--' + x.t + ')">' + x.i + '</span>'
-            + '<span class="at"><b>' + x.h + '</b><s>' + x.b + '</s></span></div>';
+            + '<span class="at"><b>' + x.h + '</b><s>' + x.b + '</s></span>'
+            + (x.btn ? '<button class="mini" style="align-self:center;flex:none" ' + x.btn + '>' + esc(x.bl) + '</button>' : '')
+            + '</div>';
         }).join("") + '</div>';
   }
   function topCat(mk){
@@ -8757,7 +8828,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     PART.mig = migCard();
     PART.funds = fundsCard(k);
     PART.week = (k === todayKey()) ? wkCard() : "";
-    return ["mig","act","spend","week","funds","recon","alert","recent","links"]
+    return ["mig","act","spend","alert","week","funds","recon","recent","links"]
       .map(function(nm){ return PART[nm] || ""; }).join("");
   }
 
@@ -8853,7 +8924,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
                 : r.gap > 0.5 ? ("بيعجز " + fmt(r.gap))
                 : r.st === "warn" ? "تعدّى حدّه"
                 : (F.cur && r.avail - r.proj >= 1 ? "يفضل " + fmt(r.avail - r.proj) : "ماشي");
-      return '<tr><td><span class="fn"><span class="ic" style="background:' + c.c + '22;color:' + c.c + '">'
+      return '<tr class="tap" data-fdetail="' + esc(c.k) + '"><td><span class="fn"><span class="ic" style="background:' + c.c + '22;color:' + c.c + '">'
         + iconOf(c) + '</span>' + esc(c.n)
         + ((c.cards || []).length ? ' <s style="text-decoration:none;color:var(--ink-3);font-weight:400;font-size:11px">•'
             + esc(c.cards.join(" •")) + '</s>' : '') + '</span></td>'
@@ -10673,8 +10744,11 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + (cry ? '<button class="carrybtn' + (cry < 0 ? " neg" : "") + '" data-carry="' + c.k + '">'
                  + (cry > 0 ? "مُرحَّل +" : "مُرحَّل −") + fmt(Math.abs(cry)) + '</button>' : "")
         + '<span class="chev' + (open ? " on" : "") + '">▾</span></b>'
-        + '<s>' + (subs.length ? arN(subs.length, "فرع") + ' · ' : "")
+        + '<s>' + (typeOf(c) !== "var" ? typeInfo(typeOf(c)).n + ' · ' : "")
+        + (subs.length ? arN(subs.length, "فرع") + ' · ' : "")
+        + ((c.cards || []).length ? "بطاقة •" + esc(c.cards.join(" •")) + " · " : "")
         + (catAcct(c) ? "💳 " + esc(catAcct(c).n) + " · " : "")
+        + (catAvg(c.k, 3) > 0 && !isInvCat(c) ? "متوسطك " + fmt(catAvg(c.k, 3)) + " · " : "")
         + (inc ? Math.round(avail/inc*100) + '٪ من الدخل' : "&nbsp;") + '</s>'
         + (avail || sp
             ? '<span class="ptrack"><i style="width:' + (w*100) + '%;background:'
@@ -11473,6 +11547,10 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + (wh && it.t && it.t !== wh.n
           && !/^(إدخال سريع|سُجّل تلقائياً)$/.test(it.t)
           ? (' · ' + esc(it.t)) : "")
+      + (st && c && !isInvCat(c)
+          ? (function(){ var bl = money(effPlan(c, monthOfDate(it.d || defaultDate())) - st.o);
+              return ' · <span style="color:' + (bl < 0 ? "var(--warn)" : "var(--ink-2)") + '">بقي فيه ' + fmt(bl) + '</span>'; })()
+          : "")
       + '</s></span>'
       + (st
           ? ('<span class="lgmv"><span class="lgn"><s>كان</s><b>'
@@ -15390,6 +15468,43 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       save(); render();
     });
     on("[data-wizfixskip]", function(){ month(ui.month).setup = "fix"; save(); render(); });
+    on("[data-fdetail]", function(b, e){
+      if(e && e.target && e.target.closest("button")) return;
+      var c = catOf(b.getAttribute("data-fdetail")), k = ui.month;
+      if(!c) return;
+      var av = money(effPlan(c, k)), sp = money(actuals(k).by[c.k] || 0), bal = money(av - sp);
+      var avg = catAvg(c.k, 3), t = typeOf(c);
+      var IT = ((state.months[k] || {}).items || []).filter(function(it){ return it.c === c.k; })
+        .sort(function(x, y){ return String(y.d).localeCompare(String(x.d)); });
+      var box = function(l, v, neg){ return '<div class="fdk"><s>' + l + '</s><b' + (neg ? ' class="neg"' : '') + '>' + v + '</b></div>'; };
+      var html = '<div class="fdgrid">' + box("الرصيد", fmt(bal), bal < 0) + box("شهرياً", fmt(money(catPlan(c, k))))
+        + box("متوسطك", avg ? fmt(avg) : "—") + box("صُرف هالشهر", fmt(sp)) + '</div>'
+        + '<p class="hint" style="margin:8px 0">' + esc(t === "var" ? "متغيّر" : typeInfo(t).n)
+        + ((c.cards || []).length ? ' · بطاقة •' + esc(c.cards.join(" •")) : '')
+        + (num(c.wk) > 0 ? ' · حدّ أسبوعيّ ' + fmt(num(c.wk)) : '')
+        + (num(c.wp) > 0 ? ' · تنبيه عند ' + c.wp + '٪ من الدخل' : '')
+        + (avg && t === "var" && Math.abs(avg - catPlan(c, k)) >= Math.max(30, catPlan(c, k) * 0.1)
+            ? '<br>' + (avg > catPlan(c, k) ? 'متوسطك أعلى من خطّته — ارفعها لـ' + fmt(Math.round(avg / 10) * 10) + ' أو خفّف صرفه.'
+                                              : 'متوسطك أقلّ من خطّته بـ' + fmt(Math.round(catPlan(c, k) - avg)) + ' — تقدر تخفّضها.')
+            : '') + '</p>'
+        + (IT.length
+            ? '<ul class="dlist">' + IT.slice(0, 8).map(function(it){
+                return '<li><span>' + esc(it.t && !/^(إدخال سريع|سُجّل تلقائياً)$/.test(it.t) ? it.t : "—")
+                  + ' <span class="hint">' + esc(String(it.d || "").slice(5).replace("-", "/")) + '</span></span>'
+                  + '<span class="dv">' + fmt(num(it.a)) + '</span></li>'; }).join("")
+              + (IT.length > 8 ? '<li><span class="hint">و' + arN(IT.length - 8, "حركة") + ' أخرى في «المصروف»</span><span></span></li>' : '')
+              + '</ul>'
+            : '<p class="hint">ما طلع منه شي هالشهر.</p>')
+        + '<div class="acts" style="margin-top:10px">'
+        + (bal < 0 || av - sp < 0 ? '<button class="mini" data-fcover="' + esc(c.k) + '">غطّه</button>' : '')
+        + '<button class="mini" data-envbulk="1">انقل بين الصناديق</button>'
+        + '<button class="mini" data-editcat="' + esc(c.k) + '">عدّل الصندوق</button></div>';
+      ask({ title: iconOf(c) + " " + c.n, msg: html, ok: "تمام", onOk: function(){} });
+    });
+    on("[data-payprep]", function(b){
+      ui.month = b.getAttribute("data-payprep"); ui.tab = "dash";
+      render(); window.scrollTo(0, 0);
+    });
     on("[data-payapply]", function(b){
       var mk = b.getAttribute("data-payapply"), own = planOwn(mk), n = 0;
       q("[data-paysug]").forEach(function(el){
@@ -16215,7 +16330,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+60";
+  var APP_VERSION = "0.2-beta+61";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
