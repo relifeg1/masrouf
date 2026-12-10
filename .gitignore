@@ -9,3 +9,6 @@ supabase.json
 desktop/node_modules/
 desktop/out/
 desktop/offline/
+_dist*.txt
+/_*.html
+/beta/_*.html
