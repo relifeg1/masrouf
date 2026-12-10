@@ -1924,6 +1924,9 @@ select.nx-in{flex:none;font-size:14px}
 
 .nx-seg{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0 8px}
 .nx-seg i{display:block;height:100%}
+.nx-segbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0 12px}
+.nx-segbar i{display:block;height:100%;min-width:4px}
+.nx-t2m.nxtop{align-items:stretch}.nx-t2m.nxtop>.card{margin:0}.nx-t2m.nxtop .wspark{padding-top:6px;border:0;margin-bottom:0}
 .nxmn{margin-bottom:14px}
 
 .nx-t2r{display:grid;gap:14px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
@@ -13140,7 +13143,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
                ["نقد تشغيليّ", cash, "var(--ok)"], ["في صناديق الصرف", hasA ? 0 : boxes, "#d99a1e"]].filter(function(x){ return x[1] > 0; });
     var segT = 0; SEG.forEach(function(x){ segT += x[1]; });
     h += '<div class="card"><div class="nx-ch"><h2>وين فلوسك الحين</h2><span class="hint">' + fmt(segT) + '</span></div>'
-      + (segT > 0 ? '<div class="nx-seg">' + SEG.map(function(x){ return '<i style="flex:' + x[1] + ';background:' + x[2] + '"></i>'; }).join("") + '</div>' : '')
+      + (segT > 0 ? '<div class="nx-segbar">' + SEG.map(function(x){ return '<i style="flex:' + x[1] + ';background:' + x[2] + '"></i>'; }).join("") + '</div>' : '')
       + SEG.map(function(x){ return '<div class="nx-row sm"><span class="nx-dot" style="background:' + x[2] + '"></span><span class="f1">' + x[0] + '</span><span class="num">' + fmt(x[1]) + '</span></div>'; }).join("")
       + (debt > 0 ? '<div class="nx-row sm"><span class="nx-dot" style="background:var(--warn)"></span><span class="f1">عليك</span><span class="num neg">−' + fmt(debt) + '</span></div>' : '')
       + '</div>';
@@ -13220,10 +13223,12 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       h += '<div class="wspark">'
         + '<div class="lab">صافي ثروتك شهراً بشهر</div>' + netSpark() + '</div>';
     }
+    h += '</div>';
+    cutA("net");
+    h += '<div class="sec"><h2>تسوية ' + esc(mName(ui.month)) + '</h2><span class="hint">هل كل ريال مفسَّر؟</span></div><div class="card">';
     if(REC){
       var g = REC.gap, cls = Math.abs(g) < 1 ? "ok" : (g < 0 ? "bad" : "up");
       h += '<div class="rec">'
-        + '<div class="lab">تسوية ' + esc(mName(ui.month)) + '</div>'
         + '<div class="recrow"><span>رصيدك آخر ' + esc(mName(REC.prev)) + '</span><b>' + fmt(REC.a0) + '</b></div>'
         + '<div class="recrow"><span>+ دخل الشهر</span><b>' + fmt(REC.inc) + '</b></div>'
         + '<div class="recrow"><span>− مصروف سجّلته</span><b>' + fmt(REC.sp) + '</b></div>'
@@ -13254,7 +13259,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     }
     h += '</div>';
 
-    cutA("net");
+    cutA("rec");
     var dc = distCard(ui.month);
     if(dc){
       h += '<div class="sec"><h2>توزيع ' + esc(mName(ui.month)) + '</h2>'
@@ -13391,10 +13396,12 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     cutA("note");
     var C = function(x){ return secCard(x || ""); };
     return '<div class="nxv spanall nxmn">' + MP.kpi
-      + '<div class="nx-t2m">' + C(SG.net) + MP.where + '</div>'
-      + '<div class="nx-t3m"><div class="nx-col">' + C(SG.accts) + SG.note + '</div>'
-      + '<div class="nx-col">' + MP.emg + C(SG.where) + '</div>'
-      + '<div class="nx-col">' + MP.inst + C(SG.debt) + C(SG.dist) + '</div></div></div>';
+      + '<div class="nx-t2m nxtop">' + C(SG.net) + MP.where + '</div>'
+      + '<div class="nx-t2m"><div class="nx-col">' + C(SG.accts) + SG.note + '</div>'
+      + '<div class="nx-col">' + MP.emg + MP.inst + C(SG.debt) + '</div></div>'
+      + '<div class="nx-t3m"><div class="nx-col">' + C(SG.where) + '</div>'
+      + '<div class="nx-col">' + C(SG.rec) + '</div>'
+      + '<div class="nx-col">' + C(SG.dist) + '</div></div></div>';
   }
 
   function viewEnv(){
@@ -17644,7 +17651,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+68";
+  var APP_VERSION = "0.2-beta+69";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
