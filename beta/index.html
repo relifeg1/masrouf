@@ -2644,6 +2644,148 @@ select.nx-in{flex:none;font-size:14px}
 .wiz.rit .ritsteps span.d{background:var(--ok-soft);color:var(--ok);text-decoration:line-through}
 .wiz.rit .ritsteps span.on{background:var(--accent);color:#fff;font-weight:600}
 .wiz.rit .act.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ═══ مطابقة النموذج المعتمد (beta+67) ═══ */
+:root{--muted:var(--ink-3);--acc:var(--accent);--bad:var(--warn);--bg2:var(--card-2);
+  --fg:var(--ink);--line2:var(--line-2)}
+/* الشريط العلويّ: عنوان وسطر، وحبّة الشهر وزرّ المصروف */
+.topbar{border-bottom:0 !important;align-items:center !important;padding:18px 0 4px;margin-bottom:16px}
+.topbar .brand{font:700 26px/1.2 "Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em}
+.topbar .hsub{font-size:14px;color:var(--ink-3);margin-top:2px}
+.topbar .tact{gap:8px}
+.mnav{border:0;box-shadow:0 0 0 1px var(--line);background:var(--card);border-radius:99px;
+  padding:0 6px;min-height:36px;gap:0}
+.mnav button{width:26px;height:30px;border-radius:99px;font-size:15px;color:var(--ink-3)}
+.mnav .lbl,.mnav button.lbl{width:auto;height:auto;min-width:0;padding:0 4px;background:none;border:0;
+  font:400 14px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+.mnav button.lbl:hover{background:none;color:var(--accent)}
+.btnpri{border:0;border-radius:10px;min-height:40px;padding:0 16px;font-size:15px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.gear{width:40px;height:40px;border-radius:10px;border:0;box-shadow:0 0 0 1px var(--line);
+  background:var(--card);color:var(--ink-2);font-size:16px}
+.gear.on{box-shadow:0 0 0 1px var(--accent)}
+.mstrip2{display:none !important}
+/* قائمة الأشهر */
+.mpscrim{position:fixed;inset:0;background:#0008;z-index:90}
+.mpbox{position:fixed;z-index:91;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(480px,calc(100% - 32px));max-height:92vh;overflow-y:auto;background:var(--bg);
+  border-radius:18px;padding:18px;box-shadow:0 30px 80px #0007}
+.mphead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mphead h2{margin:0;flex:1;font:700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.mpy{display:inline-flex;align-items:center;gap:2px;font-size:14px}
+.mpy b{font-weight:600;padding:0 4px}
+.mpy button,.mpx{border:0;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);
+  border-radius:8px;min-height:32px;min-width:32px;padding:0 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.mprow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 6px;
+  margin:0 -6px;border-radius:9px;width:calc(100% + 12px);cursor:pointer}
+.mprow:hover,.mprow.on{background:var(--card-2)}
+.mprow b{flex:1;font-weight:700;font-size:15px}
+.mprow.future{opacity:.5}
+.mprow .mpm{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mprow .mpn{width:64px;text-align:end;font-variant-numeric:tabular-nums}
+.mprow .mpn.neg{color:var(--warn)}.mprow .mpn.pos{color:var(--ok)}
+.mprow:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* الشريط الجانبي كما في النموذج */
+@media (min-width:820px){
+  .nav{width:232px;background:var(--bg);border-inline-end:1px solid var(--line);padding:16px 12px}
+  .nav-in{padding:0;gap:2px;height:100%;min-height:0}
+  .navbrand{display:flex !important;align-items:center;gap:9px;margin:0 6px 14px;padding:0;border:0;
+    font:700 18px "Readex Pro",sans-serif;color:var(--ink)}
+  .navbrand .nbm{width:24px;height:24px;border-radius:8px;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font:700 13px "Readex Pro",sans-serif;flex:none}
+  .navbrand b{font-size:18px;font-weight:700}
+  .nav button.ng,.nav .nfi{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;
+    border:0;background:none;color:var(--ink-3);text-align:start;min-height:42px;width:100%;
+    font:inherit;font-size:15px;cursor:pointer}
+  .nav button.ng:hover,.nav .nfi:hover{background:var(--card-2);color:var(--ink)}
+  .nav button.ng.on,.nav button.ng.on:hover,.nav .nfi.on,.nav .nfi.on:hover{background:var(--card);color:var(--ink);
+    font-weight:600;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+  .nav button.ng .g{width:18px;height:18px}
+  .nav button.ng .g svg{stroke-width:2}
+  .nav .nfi svg{width:18px;height:18px;flex:none}
+  .nav .nfi.acc,.nav .nfi.acc:hover{color:var(--accent)}
+  .nav .nfi s{margin-inline-start:auto;text-decoration:none;font-size:12px;color:var(--ink-3);font-weight:400}
+  .navsp{flex:1}
+  .nav .syncchip{margin:2px 10px 4px;align-self:flex-start}
+  .nav .navupd.nme{display:flex;align-items:center;gap:9px;padding:10px 8px 0;margin:6px 0 0;
+    border:0;border-top:1px solid var(--line);border-radius:0;background:none;opacity:1;
+    color:var(--ink);text-align:start;width:100%;min-height:0;font:inherit;font-size:15px;cursor:pointer}
+  .nav .navupd.nme:hover{background:none}
+  .nme .nmav{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font:700 13px "Readex Pro",sans-serif;flex:none}
+  .nme .nmtx{display:flex;flex-direction:column;line-height:1.4;min-width:0}
+  .nme .nmtx s{text-decoration:none;font-size:12.5px;color:var(--ink-3);white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .nav .navupd.nme.has .nmtx s{color:var(--ok)}
+  .navmon,.navpay,.nav .kbhint{display:none !important}
+}
+@media (max-width:819px){
+  .nav .nfi,.nav .navsp,.nav .syncchip,.nav .navupd,.nav .navbrand{display:none !important}
+  .topbar{flex-wrap:wrap !important;padding-top:14px}
+  .topbar .htxt{flex:1 1 100%}
+  .topbar .hsub{white-space:normal}
+  .topbar .tact{flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start}
+  .topbar .tact .btnpri{display:inline-flex !important}
+  .topbar .mnav{height:auto;min-height:36px}
+  .topbar .gear{margin-inline-start:auto}
+  .topbar .brand{font-size:22px}
+}
+
+/* أزرار وحبوب وشرائح كما في النموذج */
+.chip{border:0;background:var(--card-2);box-shadow:0 0 0 1px var(--line);color:var(--ink);
+  border-radius:99px;padding:0 12px;min-height:32px;font-size:13.5px;font-weight:400}
+.chip.on,.v-plan .chip.on,.v-plan .sortbar .chip.on,.qasubs .chip.on{background:var(--ink);color:var(--bg);
+  box-shadow:none;border-color:transparent;font-weight:400}
+.act,.mini{border:0;box-shadow:0 0 0 1px var(--line);background:var(--card);color:var(--ink);
+  border-radius:8px;font-weight:500}
+.act{min-height:32px;padding:0 11px;font-size:13.5px}
+.mini{min-height:28px;padding:0 10px;font-size:12.5px}
+.act:hover,.mini:hover{border-color:transparent;color:var(--ink);background:var(--card-2)}
+.act.solid,.wiz.rit .act.solid{background:var(--accent);color:#fff;box-shadow:none;font-weight:600}
+.act.solid:hover{background:var(--accent);color:#fff;filter:brightness(1.06)}
+.mini.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.act.danger{background:var(--warn);color:#fff;box-shadow:none}
+.subtabs{border:0;background:var(--card-2);border-radius:10px;padding:3px;gap:2px}
+.subtabs button{min-height:30px;padding:0 11px;border-radius:8px;font-size:13.5px;color:var(--ink-3);font-weight:400}
+.subtabs button.on{background:var(--card);color:var(--ink);font-weight:400;
+  box-shadow:var(--shadow),0 0 0 1px var(--line)}
+/* الإعدادات: قائمة كقائمة النموذج */
+.setnav .snv{border-radius:10px;min-height:38px;color:var(--ink-3)}
+.setnav .snv:hover{background:var(--card-2);color:var(--ink)}
+.setnav .snv.on,.setnav .snv.on:hover{background:var(--card);color:var(--ink);font-weight:600;
+  box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.setnav .snv.on s{color:var(--ink-3)}
+.setnav .snvfam{font-size:12px;color:var(--ink-3)}
+/* شرح الشاشة: كملاحظة النموذج */
+.hintnote.gcard{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--card-2);
+  border:0;border-radius:10px;padding:9px 12px;font-size:14px;color:var(--ink-2)}
+.hintnote.gcard .mini{margin-inline-start:auto}
+/* بطاقة «وصل الراتب»: بطاقة عاديّة بلا إطار برتقاليّ */
+.wiz,.wiz.rit{border:0;border-radius:14px;box-shadow:0 0 0 1px var(--line),var(--shadow);
+  background:var(--card);padding:14px 16px}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .wiz{background:linear-gradient(180deg,#191b1f,#141619)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .wiz{background:linear-gradient(180deg,#191b1f,#141619)}
+}
+.wiz.rit .ritsteps .rn,.wiz.rit .ritsteps .rn *{background:none !important;padding:0 !important;
+  border:0 !important;box-shadow:none !important;text-align:start}
+.wiz.rit .ritsteps>span{padding:8px 4px !important}
+.wiz.rit .ritsteps .rn b{font-weight:600;color:var(--ink)}
+.wiz.rit .ritsteps .rn small{color:var(--ink-3)}
+.wiz.rit .ritsteps .on .rn b{color:var(--ink)}
+@media (min-width:820px){ .topbar .gear{display:none} }
+@media (max-width:819px){
+  .topbar .tact{flex-wrap:nowrap}
+  .topbar .gear,.topbar .syncdot{width:36px;height:36px;min-width:36px;min-height:36px}
+}
+.hintnote.gcard{position:relative;width:100%;padding-inline-end:34px}
+.wiz.rit .ritsteps .rn{align-items:flex-start}
+.hintnote.gcard{max-width:none !important}
+.flag{border:0 !important;border-radius:14px;box-shadow:none}
+.flag.ok{background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.flag.bad{background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.subtabs [role="tab"][aria-selected="true"],.subtabs button.on{color:var(--ink)}
 </style>
 
 <div id="root"></div>
@@ -7989,11 +8131,11 @@ select.nx-in{flex:none;font-size:14px}
     }
     var act = "";
     if(t === "dash" || t === "plan" || t === "env")
-      act = '<button class="btnpri" data-qadd="1">+ أضف مصروفاً</button>';
+      act = '<button class="btnpri" data-qadd="1">+ مصروف</button>';
     else if(t === "spend")
       act = '<button class="btnpri" data-tab="plan">راجع الخطة</button>';
     else if(t === "accts" || t === "inv")
-      act = '<button class="btnpri" data-qadd="1">+ أضف مصروفاً</button>';
+      act = '<button class="btnpri" data-qadd="1">+ مصروف</button>';
     return { t: N[t] || "اليوم", s: sub, a: act };
   }
   function topbar(){
@@ -8019,11 +8161,41 @@ select.nx-in{flex:none;font-size:14px}
             + '<span class="lbl">' + esc(curYear()) + '</span>'
             + '<button data-ynav="1" aria-label="السنة التالية" title="السنة التالية">›</button></div>'
           : '<div class="mnav"><button data-nav="-1" aria-label="الشهر السابق" title="الشهر السابق · →">‹</button>'
-            + '<span class="lbl">' + esc(mName(ui.month)) + '</span>'
+            + '<button class="lbl" data-mpick="1" title="اختر شهراً">' + esc(ui.month.slice(0, 4) === todayKey().slice(0, 4) ? AR_M[+ui.month.slice(5) - 1] : mName(ui.month)) + payLeftTxt() + '</button>'
             + '<button data-nav="1" aria-label="الشهر التالي" title="الشهر التالي · ←">›</button></div>')
       + syncChipHTML(true)
       + '<button class="gear' + (ui.tab === "set" ? " on" : "") + '" data-settab="1" title="الإعدادات">⚙</button>'
-      + '</div></div>' + monthStrip();
+      + '</div></div>' + (ui.mpick ? monthPick() : "");
+  }
+  function payDays(){
+    var d = mkFirst(shift(todayKey(), 1));
+    var t = new Date(todayDate() + "T12:00:00"), p = new Date(d + "T12:00:00");
+    return { d: d, n: Math.max(0, Math.round((p - t) / 86400000)) };
+  }
+  function payLeftTxt(){
+    if(ui.month !== todayKey()) return "";
+    var n = payDays().n;
+    return n > 0 ? ' · باقي ' + arN(n, "يوم") : "";
+  }
+  function monthPick(){
+    var y = stripYear(), now = todayKey(), rows = "";
+    for(var i = 12; i >= 1; i--){
+      var mk = y + "-" + pad(i), has = monthHasData(mk);
+      var inc2 = has ? income(mk) : 0, sp2 = has ? actuals(mk).sum : 0, net = inc2 - sp2;
+      rows += '<button class="mprow' + (mk === ui.month ? " on" : "") + (mk > now ? " future" : "")
+        + '" data-gomonth="' + mk + '">'
+        + '<b>' + esc(AR_M[i - 1]) + ' ' + esc(y) + (mk === now ? ' · الحالي' : '') + '</b>'
+        + '<span class="mpm">' + (has ? 'دخل ' + fmt(inc2) + ' · صرف ' + fmt(sp2) : 'لا بيانات') + '</span>'
+        + '<span class="mpn ' + (has ? (net < 0 ? "neg" : "pos") : "") + '">'
+        + (has ? (net < 0 ? "-" : "") + fmt(Math.abs(net)) : "—") + '</span></button>';
+    }
+    return '<div class="mpscrim" data-mpick="0"></div>'
+      + '<div class="mpbox" role="dialog" aria-modal="true" aria-label="الأشهر">'
+      + '<div class="mphead"><h2>الأشهر</h2>'
+      + '<span class="mpy"><button data-stripy="1" aria-label="السنة التالية">‹</button>'
+      + '<b>' + esc(y) + '</b><button data-stripy="-1" aria-label="السنة السابقة">›</button></span>'
+      + '<button class="mpx" data-mpick="0" aria-label="إغلاق">✕</button></div>'
+      + rows + '</div>';
   }
   var BETA_TABS = { inv: 1 };
   function tabBeta(k){ return !!BETA_TABS[k]; }
@@ -8073,21 +8245,16 @@ select.nx-in{flex:none;font-size:14px}
     var hid = [];
     shown.forEach(function(g){ navKids(g).forEach(function(k){ hid.push(k); }); });
     return '<div class="nav"><div class="nav-in">'
-      + '<div class="navbrand"><span class="nbm">◈</span>'
-      + '<span class="nbt"><b>مصروف</b>'
-      + '<s class="beta">'
-      + (channel() ? 'قناة التجربة' : 'إصدار تجريبي')
-      + ' · ' + esc(verLabel()) + '</s>'
-      + syncChipHTML(false) + '</span></div>'
-      + navMonth()
+      + '<div class="navbrand"><span class="nbm">م</span><b>مصروف</b></div>'
       + shown.slice(0, half).map(btn).join("")
       + '<button class="navplus" data-qadd="1" aria-label="أضف مصروفاً"><span>+</span></button>'
       + shown.slice(half).map(btn).join("")
       + hid.map(function(k){
           return '<button data-tab="' + k + '" class="navhid" tabindex="-1" aria-hidden="true">' + (SUB_N[k] || k) + '</button>';
         }).join("")
+      + '<div class="navsp"></div>'
+      + navFoot()
       + navUpdate()
-      + '<button class="kbhint" data-kbhelp="1" title="اختصارات لوحة المفاتيح">⌨ اختصارات <s>/</s></button>'
       + '</div></div>';
   }
   function navMonth(){
@@ -8113,14 +8280,42 @@ select.nx-in{flex:none;font-size:14px}
                : '<button class="mini" data-payprep="' + nk + '">جهّز التوزيع</button>')
       + '</div>';
   }
+  var NF_I = {
+    pay: '<path d="M12 3v18M5 10l7-7 7 7"/>',
+    moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>'
+  };
+  function nfIcon(k){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + NF_I[k] + '</svg>';
+  }
+  function isDark(){
+    var t = theme();
+    if(t !== "auto") return t === "dark";
+    try{ return window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){ return false; }
+  }
+  function navFoot(){
+    var P = payDays(), nk = shift(todayKey(), 1);
+    var ready = (state.months[nk] || {}).setup === true;
+    var when = P.n === 0 ? "اليوم" : P.n === 1 ? "بكرة" : "بعد " + arN(P.n, "يوم");
+    var dark = isDark();
+    return '<button class="nfi acc" ' + (ready ? 'data-gomonth="' + nk + '"' : 'data-payprep="' + nk + '"')
+      + ' title="الراتب القادم ' + esc(num(P.d.slice(8, 10)) + ' ' + AR_M[num(P.d.slice(5, 7)) - 1]) + '">'
+      + nfIcon("pay") + '<span>' + (ready ? "توزيع الراتب جاهز" : "جهّز يوم الراتب") + '</span>'
+      + '<s>' + esc(when) + '</s></button>'
+      + '<button class="nfi" data-themetog="1">' + nfIcon(dark ? "sun" : "moon")
+      + '<span>' + (dark ? "الوضع الفاتح" : "الوضع الداكن") + '</span></button>'
+      + '<button class="nfi' + (ui.tab === "set" ? " on" : "") + '" data-settab="1">' + nfIcon("gear")
+      + '<span>الإعدادات</span></button>'
+      + syncChipHTML(false);
+  }
   function navUpdate(){
-    if(window.claude && window.claude.use) return "";   /* لا تحديث داخل أرتفاكت */
-    var waiting = !!swWaiting;
-    return '<button class="navupd' + (waiting ? " has" : "") + '" data-navupd="1"'
+    var inArt = !!(window.claude && window.claude.use);   /* لا تحديث داخل أرتفاكت */
+    var waiting = !inArt && !!swWaiting;
+    return '<button class="navupd nme' + (waiting ? " has" : "") + '"' + (inArt ? "" : ' data-navupd="1"')
       + ' title="' + esc(waiting ? "نسخة جديدة جاهزة" : "النسخة " + verLabel()) + '">'
-      + '<span class="g">' + (waiting ? "⬆" : "◷") + '</span>'
-      + (waiting ? 'تحديث جاهز' : 'النسخة')
-      + '<span class="nvv">' + esc(waiting ? "جديد" : verLabel()) + '</span>'
+      + '<b class="nmav">م</b><span class="nmtx"><span>مصروف</span>'
+      + '<s>' + esc(waiting ? "تحديث جاهز · اضغط" : (channel() ? "قناة التجربة" : "إصدار تجريبي") + " · " + verLabel()) + '</s></span>'
       + (waiting ? '<span class="nvdot"></span>' : "") + '</button>';
   }
   function kpi(icon, tone, lab, val, delta, note){
@@ -14782,7 +14977,13 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       save(); render();
     });
     on("[data-clearjump]", function(){ ui.jumpTo = null; render(); });
+    on("[data-mpick]", function(b){ ui.mpick = b.getAttribute("data-mpick") === "1"; render(); });
+    on("[data-themetog]", function(){
+      state.theme = isDark() ? "light" : "dark";
+      applyTheme(); save(); render();
+    });
     on("[data-gomonth]", function(b){
+      ui.mpick = false;
       ui.month = b.getAttribute("data-gomonth");
       ui.jumpTo = null;
       ui.stripYear = ui.month.slice(0, 4);
@@ -17035,7 +17236,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       state.nisab = Math.max(0, Math.round(v));
       save(); render();
     });
-    on("[data-theme]", function(b){
+    on("button[data-theme]", function(b){
       state.theme = b.getAttribute("data-theme");
       applyTheme(); toast("السمة: " + b.textContent);
       save(); render();
@@ -17272,7 +17473,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+66";
+  var APP_VERSION = "0.2-beta+67";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
