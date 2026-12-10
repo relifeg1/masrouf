@@ -9463,7 +9463,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
      اسم الملفّ هو اسم الاختصار بعد إضافته، فلا يُغيَّر. */
   /* الاختصار الموقَّع يحمل رابط القناة داخله (beta/#sms=)، فلا يُعرض في الحيّة
      حتى يُوقَّع اختصارٌ برابطها ويوضع في shortcuts/ بجذر المستودع، ثم تُقلب هذه true. */
-  var SMS_IOS_LIVE = true;   /* shortcuts/ في الجذر: موقَّع برابط الحيّة (0.3) */
+  var SMS_IOS_LIVE = true;   /* shortcuts/ في الجذر: موقَّع برابط https://masrouf.muzanlab.com/ (وbeta/shortcuts برابط /beta/) */
   function smsIosOn(){ return SMS_IOS_LIVE || /-beta|dev/.test(APP_VERSION); }
   var SMS_IOS = [
     { f: "مصروف-رسالة.shortcut", n: "مصروف-رسالة", tag: "يفتح مصروف",
