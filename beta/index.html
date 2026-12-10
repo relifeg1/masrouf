@@ -314,6 +314,11 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
 .iost{font-size:11px;border-radius:99px;padding:1px 9px;background:var(--line-2);color:var(--ink-2)}
 .iosc p{font-size:13px;color:var(--ink-3);line-height:1.7;margin:0 0 10px}
 .iosc a.mini{display:inline-block;padding:8px 14px;font-size:13px;text-decoration:none}
+.iosg{margin-top:6px}
+.iosg h4{font-size:14px;font-weight:700;color:var(--ink);margin:16px 0 6px}
+.iosg ol{margin:0;padding-inline-start:22px;font-size:13px;color:var(--ink-2);line-height:1.8}
+.iosg li{margin-bottom:4px}
+.iosg b{color:var(--ink);font-weight:600}
 footer .vtag{opacity:.55;font-size:11px;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
       letter-spacing:.2px;white-space:nowrap}
 .savebar{margin:12px 0}
@@ -9372,6 +9377,43 @@ select.nx-in{flex:none;font-size:14px}
     { f: "مصروف-صندوق.shortcut", n: "مصروف-صندوق", tag: "بالخلفية",
       d: "يرسل الرسالة لصندوقك بصمت بدون ما يفتح شي، ومصروف يسجّلها أول ما تفتحه. يحتاج رابط الصندوق من «التسجيل التلقائي»، ويسألك عنه وقت الإضافة." } */
   ];
+  /* الشرح الكامل تحت زرّ التحميل. الكلمات بالإنجليزي كما تظهر في الآيفون. */
+  var IOS_GUIDE = [
+    { h: "ثبّت الاختصار", s: [
+      "افتح هذي الصفحة من <b>Safari</b> على الآيفون، واضغط <b>نزّل الاختصار</b> فوق.",
+      "إذا سألك Safari اختر <b>Download</b>. بعدها اضغط سهم التنزيلات فوق، أو افتح تطبيق <b>Files</b> ثم <b>Downloads</b>.",
+      "اضغط على ملف <b>مصروف-رسالة</b>، فينفتح تطبيق <b>Shortcuts</b>.",
+      "اضغط <b>Add Shortcut</b>. صار الاختصار عندك في <b>Library</b>."
+    ]},
+    { h: "خلّه يشتغل لحاله مع كل رسالة من البنك (iOS 27)", s: [
+      "في تطبيق <b>Shortcuts</b> افتح <b>Library</b> ثم <b>Automation</b>، واضغط <b>+</b> فوق. إذا انفتحت شاشة <b>Describe a shortcut</b> اضغط <b>Edit</b>.",
+      "اختر فئة <b>Automation</b> ثم <b>Message</b>.",
+      "اضغط <b>Sender</b> واختر البنك كما يظهر في رسايله (مثل AlRajhiBank). إذا ما لقيته، استخدم <b>Message contains</b> واكتب كلمة دايم تجي في رسايل الشراء مثل «شراء».",
+      "اضغط السهم <b>›</b> جنب المحفّز: خلّ <b>Automation</b> شغّال، وطفّ <b>Confirm Before Run</b>. هذي اللي تخليه يشتغل بدون ما يسألك.",
+      "ابحث في الإجراءات عن <b>Run Shortcut</b> وأضفه تحت المحفّز، واضغط كلمة <b>Shortcut</b> فيه واختر <b>مصروف-رسالة</b>.",
+      "اضغط السهم الصغير على طرف الإجراء، وعند <b>Input</b> اختر <b>Shortcut Input</b> (نص الرسالة).",
+      "اضغط <b>Done</b>. بتلقى الأتمتة في Library ثم Automation وهي شغّالة.",
+      "عندك أكثر من بنك؟ كرّر الخطوات لكل بنك."
+    ]},
+    { h: "كيف تستخدمه", s: [
+      "تشتري بالبطاقة كالعادة. أول ما توصلك رسالة البنك، ينفتح مصروف من نفسه والعملية معبّاة.",
+      "تشوف المبلغ والمتجر والبند المقترح. غيّر البند لو تبي، واضغط سجّل. مصروف يتعلّم بند كل متجر ويقترحه لك المرة الجاية.",
+      "الرسايل تنقرى على جوالك بس وما تنرسل لأحد، ولا يتسجّل شي قبل ما تشوفه.",
+      "أول مرة يشتغل، الآيفون يسألك عن الإذن: اضغط <b>Allow</b> ثم <b>Always Allow</b>."
+    ]},
+    { h: "إذا ما اشتغل", s: [
+      "صار يسألك قبل التشغيل؟ <b>Confirm Before Run</b> رجع شغّال، طفّه مرة ثانية.",
+      "ما انفتح مصروف؟ تأكّد إن <b>Sender</b> نفس اسم البنك في الرسايل بالضبط، أو جرّب <b>Message contains</b>.",
+      "انفتح مصروف بس ما فيه رسالة؟ تأكّد إن الإدخال <b>Shortcut Input</b> مو فاضي.",
+      "وتقدر دايم تسجّل يدوي: انسخ الرسالة وافتح «من رسائل البنك» واضغط «الصق من الحافظة»."
+    ]}
+  ];
+  function iosGuide(){
+    return '<div class="iosg">' + IOS_GUIDE.map(function(g, i){
+      return '<h4>' + (i + 1) + '. ' + g.h + '</h4><ol>'
+        + g.s.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ol>';
+    }).join("") + '</div>';
+  }
   function smsIosDlg(){
     var ios = /iP(hone|ad|od)/.test(navigator.userAgent || "")
       || (/Macintosh/.test(navigator.userAgent || "") && navigator.maxTouchPoints > 1);
@@ -9381,10 +9423,7 @@ select.nx-in{flex:none;font-size:14px}
             + '<p>' + esc(x.d) + '</p>'
             + '<a class="mini" href="shortcuts/' + encodeURIComponent(x.f) + '">نزّل الاختصار</a></div>';
         }).join("")
-      + '<p class="hintnote"><b>بعد التحميل:</b> افتح الملف ← <b>Add Shortcut</b>.</p>'
-      + '<p class="hintnote"><b>وعشان يشتغل لحاله</b> (iOS 27): في Shortcuts افتح <b>Library</b> ← <b>Automation</b> ← <b>+</b> ← <b>Message</b>، '
-      + 'اختر البنك في <b>Sender</b>، وطفّ <b>Confirm Before Run</b> من السهم جنبه. بعدها أضف <b>Run Shortcut</b> واختر الاختصار، '
-      + 'وخلّ مدخله <b>Shortcut Input</b>. كرّرها لكل بنك.</p>';
+      + iosGuide();
     ask({ title: "اختصار الآيفون",
       msg: "ثبّته مرّة، وتوصل رسائل البنك لمصروف من نفسها بدون نسخ ولا لصق.",
       fields: [], html: h, ok: "تمام", cancel: false });
