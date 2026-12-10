@@ -1466,6 +1466,8 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .hintnote.gcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
 margin:0 15px 12px;line-height:1.7}
 .hintnote.gcard b{color:var(--ink)}
+.mrow.stk{grid-template-columns:minmax(0,1fr)}
+.mrow.stk .cmodes{flex:initial;gap:6px}
 .mrow.subh{padding-top:14px;margin-top:5px;border-top:1px solid var(--line)}
 .mrow.subh .mn{font-weight:700;color:var(--ink)}
 .card>.mrow.subh:first-child{border-top:0;margin-top:0;padding-top:0}
@@ -9518,7 +9520,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       + SMS_IOS.map(function(x){
           return '<div class="iosc"><div class="iosh"><b>' + esc(x.n) + '</b><span class="iost">' + esc(x.tag) + '</span></div>'
             + '<p>' + esc(x.d) + '</p>'
-            + '<a class="mini" href="shortcuts/' + encodeURIComponent(x.f) + '">نزّل الاختصار</a></div>';
+            + '<a class="mini" href="shortcuts/' + encodeURIComponent(x.f) + '" download>نزّل الاختصار</a></div>';
         }).join("")
       + iosGuide();
     ask({ title: "اختصار الآيفون",
@@ -14952,7 +14954,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     h += '<div class="sec"><h2>التبويبات</h2>'
       + '<span class="hint">' + (hiddenTabs().length ? hiddenTabs().length + " مخفيّاً" : "كلها ظاهرة")
       + '</span></div><div class="card">'
-      + '<div class="mrow"><span class="mn">ما تريد رؤيته في الشريط'
+      + '<div class="mrow stk"><span class="mn">ما تريد رؤيته في الشريط'
       + '<span class="ms">اللوحة والإعدادات لا تُخفيان — بهما تعود</span></span>'
       + '<span class="cmodes">'
       + TABS_ALL.filter(function(t){ return t[0] !== "dash"; }).map(function(t){
