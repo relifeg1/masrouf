@@ -306,6 +306,27 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
 .iosg ol{margin:0;padding-inline-start:22px;font-size:13px;color:var(--ink-2);line-height:1.8}
 .iosg li{margin-bottom:4px}
 .iosg b{color:var(--ink);font-weight:600}
+.smsmon{max-width:640px !important;width:min(640px,100%) !important}
+.smsmonbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:4px 0 12px}
+.smsmonbar .cmodes{display:flex;flex-wrap:wrap;gap:6px}
+.smsl{border:1.5px solid var(--line-2);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.smsl.bad{border-color:var(--warn)}
+.smslh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.smst{font-size:11.5px;border-radius:99px;padding:1px 9px;background:var(--line-2);color:var(--ink-2)}
+.smst.ok{background:var(--ok-soft);color:var(--ok)}
+.smst.bad,.smst.warn{background:var(--warn-soft);color:var(--warn)}
+.smsmeta{font-size:12px;color:var(--ink-3);margin-inline-start:auto}
+.smskv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:13px;margin-bottom:8px}
+.smsk{color:var(--ink-3)}
+.smsv{color:var(--ink);overflow-wrap:anywhere}
+.smsv i{color:var(--ink-3);font-style:normal}
+.smsv i.miss{color:var(--warn)}
+.smsraw{font-size:12.5px;line-height:1.7;font-family:inherit;white-space:pre-wrap;word-break:break-word;margin:0 0 8px;
+  padding:8px 10px;border-radius:8px;background:var(--card-2,var(--bg2));color:var(--ink-2);border:1px solid var(--line)}
+.smsacts{display:flex;flex-wrap:wrap;gap:6px}
+.smslearn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-bottom:12px}
+.smsmore{width:100%}
+.dlg.smsmon{overflow:auto}
 footer .vtag{opacity:.55;font-size:11px;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
       letter-spacing:.2px;white-space:nowrap}
 .savebar{margin:12px 0}
@@ -9065,7 +9086,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     var sm = t.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/);
     if (dm) {
       var a = dm[1], b = dm[2], c = dm[3];
-      if (c.length === 4) { if (bank === 'urpay') { d = +a; mo = +b; } else { mo = +a; d = +b; } y = +c; }
+      if (c.length === 4) { if (bankById(bank).dmy) { d = +a; mo = +b; } else { mo = +a; d = +b; } y = +c; }
       else if (a.length === 4) { y = +a; mo = +b; d = +c; }
       else { y = 2000 + +a; mo = +b; d = +c; }
     } else if (sm) { d = +sm[1]; mo = +sm[2]; y = sm[3].length === 2 ? 2000 + +sm[3] : +sm[3]; }
@@ -9079,11 +9100,36 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
 
   function clean(s) { return s ? s.replace(/[*;]+\s*$/, '').replace(/\*+$/, '').trim() : null; }
 
+  /* ── البنوك: جدولٌ واحد ──
+     لإضافة بنك (الخطوات كاملة في guards/sms_samples.txt):
+       ١) عيّنات من رسائله في guards/sms_samples.txt بما يُنتظر منها، وشغّل guards/smstest.py
+       ٢) سطرٌ هنا: id ثابت، n اسمه، sig بصمتُه — عباراتٌ لا تجي إلا في رسائله
+          (الترتيب مهم: أوّل بصمةٍ تطابق تغلب)، dmy إن كتب التاريخ يوم-شهر-سنة بأربع خانات
+       ٣) إن جاء بعبارة نوعٍ جديدة («خصم شراء»…) أضفها في KINDS تحت
+       ٤) وإن خالف شكلُ حقلٍ ما يعرفه parse (المبلغ، البطاقة، المتجر) فاستثناءٌ باسمه في parse
+     ومن لا بصمة له يُقرأ بالقواعد العامّة ويُنسب للافتراضي (fallback) ظنّاً لا يقيناً. */
+  var BANKS = [
+    { id: 'urpay', n: 'يور باي', dmy: true,
+      sig: /في المحفظة|الرصيد المتبقي|الرصيد الحالي|رمز التحقق|بطاقة: ?\*\*\*\d{4}|^حوالة محلية|إلى Apple Pay بنجاح/m },
+    { id: 'rajhi', n: 'الراجحي',
+      sig: /عبر:?\d{4};|بطاقة فيزا:سداد|خدمة الادخار الذكي|حوالة بين حساباتك|تم رفض العملية|الاسترداد النقدي|رسوم وضريبة|شراء PoS|بطاقة:\d{4} ?;/ },
+    { id: 'd360', n: 'D360',
+      sig: /لدى:|رقم الحساب:|اضافة باستخدام|عملية مرفوضة/ },
+    { id: 'alinma', n: 'الإنماء', fallback: true, sig: null }
+  ];
+  function bankById(id) {
+    for (var i = 0; i < BANKS.length; i++) if (BANKS[i].id === id) return BANKS[i];
+    return {};
+  }
+  function bankHit(t) {
+    for (var i = 0; i < BANKS.length; i++) if (BANKS[i].sig && BANKS[i].sig.test(t)) return BANKS[i];
+    return null;
+  }
   function bankOf(t) {
-    if (/في المحفظة|الرصيد المتبقي|الرصيد الحالي|رمز التحقق|بطاقة: ?\*\*\*\d{4}|^حوالة محلية|إلى Apple Pay بنجاح/m.test(t)) return 'urpay';
-    if (/عبر:?\d{4};|بطاقة فيزا:سداد|خدمة الادخار الذكي|حوالة بين حساباتك|تم رفض العملية|الاسترداد النقدي|رسوم وضريبة|شراء PoS|بطاقة:\d{4} ?;/.test(t)) return 'rajhi';
-    if (/لدى:|رقم الحساب:|اضافة باستخدام|عملية مرفوضة/.test(t)) return 'd360';
-    return 'alinma';
+    var b = bankHit(t);
+    if (b) return b.id;
+    for (var i = 0; i < BANKS.length; i++) if (BANKS[i].fallback) return BANKS[i].id;
+    return 'unknown';
   }
 
   var KINDS = [
@@ -9102,10 +9148,23 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     [/حوالة واردة|Incoming (?:Local )?Transfer/i, 'transfer_in']
   ];
 
-  function parse(text) {
-    var t = norm(text), kind = 'unknown', bank = bankOf(t);
+  /* عباراتٌ علّمها المستخدم من «مراقب الرسائل»: [{ p: "نصّ", k: "pos" }].
+     تُجرَّب بعد KINDS وحدها، فلا تغيّر رسالةً يفهمها التطبيق أصلاً. */
+  function learnedKind(t, learned) {
+    var L = learned || [];
+    for (var i = 0; i < L.length; i++) {
+      var p = norm(L[i] && L[i].p).replace(/\d/g, '');
+      if (p.length >= 3 && t.replace(/\d/g, '').indexOf(p) >= 0 && L[i].k) return L[i].k;
+    }
+    return '';
+  }
+  function parse(text, learned) {
+    var t = norm(text), kind = 'unknown', bank = bankOf(t), how = 'kinds';
     for (var i = 0; i < KINDS.length; i++) if (KINDS[i][0].test(t)) { kind = KINDS[i][1]; break; }
+    if (kind === 'unknown') { var lk = learnedKind(t, learned); if (lk) { kind = lk; how = 'learned'; } }
     var r = { bank: bank, kind: kind, amount: amountOf(t), currency: 'SAR', date: dateOf(t, bank) };
+    if (!bankHit(t)) r.bankGuess = true;
+    if (how === 'learned') r.learned = true;
 
     var card = t.match(/(?:بطاقة|البطاقة|عبر):?\s*\**(\d{4})\b/) || t.match(/(?:المنتهية بـ ?|في البطاقة )(\d{4})/);
     if (card) r.card = card[1];
@@ -9132,6 +9191,8 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       var dst = t.match(/إلى:?\s*\*(\d{3,4})/); if (dst) r.account = dst[1];
       delete r.card;
     }
+    if (!r.merchant && ((r.learned && (kind === 'pos' || kind === 'online')) || kind === 'unknown'))
+      r.merchant = clean(line(t, /^(?:لدى|لـ|من|عند|التاجر|المتجر|At|Merchant)[:\s]*(.+)$/mi));
     if (kind === 'transfer_out' || (kind === 'self_out' && bank === 'alinma')) r.to = clean(line(t, /^لـ\s*(.+)$/m));
     if (kind === 'transfer_in') {
       var fl = t.match(/^(?:من|From)\s+(.+)$/mi);
@@ -9198,7 +9259,8 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     for (var i = 0; i < HINTS.length; i++) if (HINTS[i][0].test(merchant)) return HINTS[i][1];
     return null;
   }
-    return { parse: parse, pairInternal: pairInternal, declinedSummary: declinedSummary, suggestFund: suggestFund };
+    return { parse: parse, pairInternal: pairInternal, declinedSummary: declinedSummary, suggestFund: suggestFund,
+             banks: BANKS, bankName: function (id) { return bankById(id).n || id || ''; } };
   })();
   var SMS_MAP = { fuel: "fuel", groc: "grocery", food: "food", subs: "subsc",
                   health: "health", pers: "personal", inst: "install" };
@@ -9261,7 +9323,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
   }
   function smsSig(r){ return [r.bank, r.kind, r.amount, r.date || "", smsKey(r.merchant || r.to)].join("|"); }
   function smsDay(d){ return d ? (+d.slice(8, 10)) + " " + AR_M[+d.slice(5, 7) - 1] : ""; }
-  function smsDlg(pre){
+  function smsDlg(pre, src){
     ask({ title: "من رسائل البنك",
       msg: "الصق رسالةً أو أكثر، وبين كلّ رسالتين سطرٌ فارغ. تُقرأ على جهازك ولا تُرسل لأحد، ولا يُسجَّل شيءٌ قبل أن تراه.",
       fields: [{ label: "الرسائل", type: "area", key: "t", value: pre || "",
@@ -9272,10 +9334,10 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
         + '<button class="mini" data-smsios="1">اختصار الآيفون</button>',
       ok: "اقرأ",
       guard: function(v, by){ return String(by.t || "").trim() ? "" : "الصق رسالةً أوّلاً"; },
-      onOk: function(v, by){ smsReview(by.t); } });
+      onOk: function(v, by){ smsReview(by.t, false, by.t === pre && src ? src : "paste"); } });
   }
   function smsParseAll(texts){
-    var L = texts.map(function(t){ var r = SMS.parse(t); r.raw = t; return r; });
+    var L = texts.map(function(t){ var r = SMS.parse(t, state.smsLearn); r.raw = t; return r; });
     SMS.pairInternal(L);
     return L;
   }
@@ -9284,14 +9346,15 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     (state.smsSeen || []).forEach(function(x){ seen[x] = 1; });
     var batch = {}, rows = [], n = { move: 0, inc: 0, old: 0, junk: 0, lost: 0 };
     L.forEach(function(r){
-      if(r.kind === "otp" || r.kind === "notice" || r.kind === "declined") return;
-      if(r.kind === "unknown"){ n.lost++; return; }
-      if(r.internal || (r.direction === "none" && r.kind !== "transfer")){ n.move++; return; }
-      if(r.direction === "in"){ n.inc++; return; }
+      if(r.kind === "otp" || r.kind === "notice" || r.kind === "declined"){ r.o = r.kind; return; }
+      if(r.kind === "unknown"){ n.lost++; r.o = "lost"; return; }
+      if(r.internal || (r.direction === "none" && r.kind !== "transfer")){ n.move++; r.o = "move"; return; }
+      if(r.direction === "in"){ n.inc++; r.o = "inc"; return; }
       var amt = r.direction === "out" ? r.spent : r.amount;
-      if(!(amt > 0)){ n.lost++; return; }
+      if(!(amt > 0)){ n.lost++; r.o = "lost"; return; }
       var sig = smsSig(r);
-      if(seen[sig]){ n.old++; return; }
+      if(seen[sig]){ n.old++; r.o = "old"; return; }
+      r.o = "rev";
       var d = r.date ? r.date.slice(0, 10) : defaultDate();
       var twice = !!batch[sig]; batch[sig] = 1;
       var m0 = state.months[monthOfDate(d)];
@@ -9328,8 +9391,9 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     state.smsSeen.push(sig);
     if(state.smsSeen.length > 600) state.smsSeen = state.smsSeen.slice(-600);
   }
-  function smsReview(txt, fromPend){
+  function smsReview(txt, fromPend, src){
     var L = smsParseAll(smsSplit(txt)), R = smsRows(L), rows = R.rows, n = R.n;
+    smsLogAll(L, src || "paste");
     var dec = SMS.declinedSummary(L);
     var h = dec.map(function(x){
       return '<div class="flag bad">رُفضت «' + esc(x.merchant || "عملية") + '»'
@@ -9343,9 +9407,11 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     if(n.inc) bits.push(n.inc + " دخل");
     if(n.old) bits.push(n.old + " قرأتُها من قبل");
     if(n.lost) bits.push(n.lost + " لم أفهمها");
-    if(bits.length) h += '<p class="hintnote">لا تُعرض: ' + esc(bits.join(" · ")) + '.</p>';
+    if(bits.length) h += '<p class="hintnote">لا تُعرض: ' + esc(bits.join(" · ")) + '.'
+      + (n.lost && smsLogOn() ? ' <button class="mini" data-smsmon="1">افتح مراقب الرسائل</button>' : '') + '</p>';
     if(!rows.length){
-      if(fromPend){ state.smsPend = []; save(); }
+      if(fromPend) state.smsPend = [];
+      save();
       ask({ title: "من رسائل البنك", msg: "ما فيها صرفٌ جديد يُسجَّل.", html: h,
             fields: [], ok: "تمام", cancel: false });
       return;
@@ -9366,8 +9432,9 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
         rows.forEach(function(x, i){
           smsSeenAdd(x.sig);
           var ck = by["r" + i];
-          if(!ck || !catOf(ck)) return;
+          if(!ck || !catOf(ck)){ smsLogPut(x.r, src, "skip"); return; }
           smsRecord(x, ck);
+          smsLogPut(x.r, src, "rec", ck);
           cnt++; sum += x.a;
         });
         save();
@@ -9480,20 +9547,292 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
   }
   function smsAuto(texts){
     var L = smsParseAll(texts), R = smsRows(L), done = [];
+    smsLogAll(L, "box");
     if(!state.smsPend) state.smsPend = [];
     R.rows.forEach(function(x){
       if(x.ck && catOf(x.ck)){
         smsSeenAdd(x.sig);
         smsRecord(x, x.ck);
+        smsLogPut(x.r, "box", "rec", x.ck);
         done.push(fmt(x.a) + " " + catOf(x.ck).n);
-      } else if(x.raw && state.smsPend.indexOf(x.raw) < 0){
-        state.smsPend.push(x.raw);
+      } else {
+        smsLogPut(x.r, "box", "pend");
+        if(x.raw && state.smsPend.indexOf(x.raw) < 0) state.smsPend.push(x.raw);
       }
     });
     if(state.smsPend.length > 200) state.smsPend = state.smsPend.slice(-200);
     save();
     return { done: done, pend: R.rows.length - done.length,
              dec: L.filter(function(r){ return r.kind === "declined"; }).length };
+  }
+  /* ── مراقب الرسائل ──
+     كلُّ رسالةٍ تصل (رابط الاختصار، اللصق، الصندوق) تُحفظ بنصّها وما صار لها،
+     فيُقرأ ما لم يُفهم ويُصحَّح، وتُصدَّر عيّناتٌ لإضافة بنكٍ أو عبارة.
+     التحليل لا يُخزَّن: يُعاد وقت العرض بالمحلّل الحاليّ، فما يُصلَح يظهر أثرُه فوراً. */
+  var SMS_LOG_MAX = 300;
+  var SMS_OUT = {
+    rec: ["سُجّلت", "ok"], rev: ["عُرضت ولم تُحفظ", "warn"], skip: ["تُركت بلا بند", ""],
+    pend: ["تنتظر بندها", "warn"], lost: ["لم أفهمها", "bad"], otp: ["رمز تحقّق", ""],
+    notice: ["إشعار، مو عملية", ""], declined: ["مرفوضة", ""], move: ["نقل بين حساباتك", ""],
+    inc: ["دخل", ""], old: ["مكرّرة", ""]
+  };
+  var SMS_KIND_N = {
+    pos: "شراء من نقطة بيع", online: "شراء إنترنت", transfer_out: "حوالة صادرة",
+    transfer_in: "حوالة واردة", transfer: "حوالة (ما تقول لمن)", self_out: "نقل بين حساباتك",
+    topup: "تعبئة بطاقة أو محفظة", saving: "ادخار آلي", cashback: "استرداد نقدي",
+    declined: "عملية مرفوضة", otp: "رمز تحقّق", notice: "إشعار", unknown: "ما عرفتها"
+  };
+  var SMS_SRC_N = { link: "من الاختصار", paste: "لصق", box: "من الصندوق", log: "من المراقب" };
+  function smsLogOn(){ return !state.smsLogOff; }
+  function smsLogFind(raw){
+    var L = state.smsLog || [];
+    for(var i = L.length - 1; i >= 0; i--) if(L[i].raw === raw) return L[i];
+    return null;
+  }
+  function smsLogPut(r, src, o, ck){
+    if(!smsLogOn() || !r || !r.raw) return null;
+    if(!state.smsLog) state.smsLog = [];
+    var e = smsLogFind(r.raw);
+    if(!e){
+      e = { id: uid(), at: new Date().toISOString(), src: src || "paste", raw: r.raw };
+      state.smsLog.push(e);
+    }
+    /* ما حُسم (سُجّل أو تُرك) لا تُرجعه قراءةٌ ثانية إلى «مكرّرة» */
+    if(o && !((e.o === "rec" || e.o === "skip") && (o === "old" || o === "rev" || o === "pend"))) e.o = o;
+    if(ck) e.ck = ck;
+    if(state.smsLog.length > SMS_LOG_MAX) state.smsLog = state.smsLog.slice(-SMS_LOG_MAX);
+    return e;
+  }
+  function smsLogAll(L, src){ (L || []).forEach(function(r){ smsLogPut(r, src, r.o || "lost"); }); }
+  function smsLogNow(e){ var r = SMS.parse(e.raw, state.smsLearn); r.raw = e.raw; return r; }
+  function smsOutKind(k){ return k === "pos" || k === "online" || k === "transfer_out"; }
+  /* يحتاج نظرة: ما فُهم نوعُه، أو صرفٌ ناقصٌ مبلغُه أو تاريخُه أو جهتُه */
+  function smsMonBad(e, r){
+    if(e.fix) return false;
+    if(r.kind === "unknown") return true;
+    if(e.o === "lost" && !(smsOutKind(r.kind) && r.amount > 0)) return true;
+    return smsOutKind(r.kind) && (!(r.amount > 0) || !r.date || !(r.merchant || r.to));
+  }
+  var smsMonF = "all", smsMonN = 40;
+  function smsMonList(){
+    var L = (state.smsLog || []).slice().reverse();
+    return L.map(function(e){ return { e: e, r: smsLogNow(e) }; }).filter(function(x){
+      if(smsMonF === "bad") return smsMonBad(x.e, x.r);
+      if(smsMonF === "rec") return x.e.o === "rec";
+      if(smsMonF === "open") return x.e.o === "rev" || x.e.o === "pend";
+      return true;
+    });
+  }
+  function smsKv(k, v, need){
+    return '<span class="smsk">' + esc(k) + '</span><span class="smsv">'
+      + (v != null && v !== "" ? esc(v) : (need ? '<i class="miss">ما لقيته</i>' : '<i>—</i>')) + '</span>';
+  }
+  function smsWhen(iso){
+    if(!iso) return "";
+    var d = new Date(iso);
+    if(isNaN(d)) return "";
+    var p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return d.getDate() + " " + AR_M[d.getMonth()] + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function smsMonItem(x){
+    var e = x.e, r = x.r, o = SMS_OUT[e.o] || ["—", ""];
+    if(e.o === "lost" && r.kind !== "unknown" && !e.fix) o = ["ما فهمتها وقتها، والحين صارت مفهومة", "warn"];
+    var bad = smsMonBad(e, r), out = smsOutKind(r.kind);
+    var fx = e.fix || {};
+    var ck = e.ck || (out ? smsCat(r) : "");
+    var amt = r.direction === "out" && r.spent != null ? r.spent : r.amount;
+    return '<div class="smsl' + (bad ? " bad" : "") + '">'
+      + '<div class="smslh"><span class="smst ' + o[1] + '">' + esc(o[0]) + '</span>'
+      + (bad ? '<span class="smst bad">تحتاج نظرة</span>' : "")
+      + (e.fix ? '<span class="smst ok">صحّحتَها</span>' : "")
+      + '<span class="smsmeta">' + esc(SMS.bankName(r.bank) + (r.bankGuess ? "؟" : "")) + ' · '
+      + esc(SMS_SRC_N[e.src] || e.src || "") + ' · ' + esc(smsWhen(e.at)) + '</span></div>'
+      + '<div class="smskv">'
+      + smsKv("النوع", (SMS_KIND_N[fx.k || r.kind] || r.kind) + (r.learned ? " (من عبارةٍ علّمتَها)" : ""), true)
+      + smsKv("المبلغ", fx.a != null ? fmt(num(fx.a)) : (amt > 0 ? fmt(amt) + (r.estimated ? " تقريباً" : "")
+          + (r.fee ? " (منها رسوم " + r.fee + ")" : "") : ""), out || r.kind === "unknown")
+      + smsKv("البطاقة / الحساب", [r.card, r.account || r.fromAccount].filter(Boolean).join(" · "), false)
+      + smsKv("المتجر / الجهة", fx.m || r.merchant || r.to || r.from || "", out)
+      + smsKv("تاريخ العملية", fx.d || (r.date ? r.date.replace("T", " ") : ""), out)
+      + smsKv(e.ck ? "البند" : "البند المقترح", ck && catOf(ck) ? catOf(ck).n : "", false)
+      + '</div>'
+      + '<pre class="smsraw" dir="auto">' + esc(e.raw) + '</pre>'
+      + '<div class="smsacts">'
+      + '<button class="mini' + (bad ? " on" : "") + '" data-smsfix="' + esc(e.id) + '">صحّحها</button>'
+      + (out && e.o !== "rec" && amt > 0 ? '<button class="mini" data-smsredo="' + esc(e.id) + '">راجعها وسجّلها</button>' : "")
+      + '<button class="mini" data-smscopy="' + esc(e.id) + '">انسخ النصّ</button>'
+      + '<button class="mini" data-smsdel="' + esc(e.id) + '">احذفها من السجلّ</button>'
+      + '</div></div>';
+  }
+  function smsMonHTML(){
+    var all = (state.smsLog || []).map(function(e){ return { e: e, r: smsLogNow(e) }; });
+    var nBad = all.filter(function(x){ return smsMonBad(x.e, x.r); }).length;
+    var nRec = all.filter(function(x){ return x.e.o === "rec"; }).length;
+    var nOpen = all.filter(function(x){ return x.e.o === "rev" || x.e.o === "pend"; }).length;
+    var F = [["all", "الكلّ", all.length], ["bad", "تحتاج نظرة", nBad], ["open", "ما حُسمت", nOpen], ["rec", "سُجّلت", nRec]];
+    var L = smsMonList(), learn = state.smsLearn || [];
+    var h = '<div class="smsmonbar"><span class="cmodes">' + F.map(function(f){
+        return '<button class="chip sm' + (smsMonF === f[0] ? " on" : "") + '" data-smsmonf="' + f[0] + '">'
+          + esc(f[1]) + ' ' + f[2] + '</button>'; }).join("") + '</span>'
+      + '<span class="cmodes">'
+      + (L.length ? '<button class="mini" data-smsexp="1">صدّر العيّنات</button>' : "")
+      + '<button class="mini" data-smslogoff="1">' + (smsLogOn() ? "الحفظ: شغّال" : "الحفظ: موقوف") + '</button>'
+      + (all.length ? '<button class="mini bad" data-smslogclr="1">امسح السجلّ</button>' : "")
+      + '</span></div>';
+    if(!smsLogOn()) h += '<div class="flag bad">الحفظ موقوف: الرسائل الجديدة تُقرأ وتُسجَّل كالعادة، لكن ما تنحفظ هنا.</div>';
+    if(learn.length){
+      h += '<div class="smslearn"><b>عبارات علّمتَها</b>' + learn.map(function(x, i){
+        return '<span class="lchip">«' + esc(x.p) + '» = ' + esc(SMS_KIND_N[x.k] || x.k)
+          + '<button data-smslearnrm="' + i + '" title="انسَها">×</button></span>'; }).join("") + '</div>';
+    }
+    if(!L.length){
+      h += '<p class="empty"><b>' + (all.length ? "ما فيه رسائل بهالتصفية" : "ما وصلت رسائل بعد") + '</b>'
+        + (all.length ? "" : "أوّل رسالة بنك تفتح مصروف (أو تلصقها) تنحفظ هنا مع طريقة قراءتها.") + '</p>';
+      return h;
+    }
+    h += L.slice(0, smsMonN).map(smsMonItem).join("");
+    if(L.length > smsMonN) h += '<button class="mini smsmore" data-smsmore="1">أظهر ' + Math.min(40, L.length - smsMonN) + ' أخرى</button>';
+    return h;
+  }
+  function smsMonDlg(){
+    ask({ title: "مراقب الرسائل", cls: "smsmon",
+      msg: "كلّ رسالة بنك وصلت لمصروف، ونصّها كما هو، وكيف قرأها. الرسالة اللي ما انفهمت صحّحها، "
+        + "أو علّمه عبارتها فيفهم مثيلاتها بعدين. تنحفظ على جهازك ومع بياناتك فقط.",
+      fields: [], html: function(){ return smsMonHTML(); }, ok: "تمام", cancel: false });
+  }
+  function smsLogById(id){
+    var L = state.smsLog || [];
+    for(var i = 0; i < L.length; i++) if(L[i].id === id) return L[i];
+    return null;
+  }
+  function smsFixDlg(id){
+    var e = smsLogById(id);
+    if(!e) return;
+    var r = smsLogNow(e), fx = e.fix || {};
+    var k0 = fx.k || (r.kind === "unknown" ? "pos" : r.kind);
+    var first = String(e.raw).split("\n")[0].replace(/[\d٠-٩.,:*]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 40);
+    var amt = fx.a != null ? fx.a : (r.direction === "out" && r.spent != null ? r.spent : r.amount);
+    var ck0 = e.ck || (smsOutKind(r.kind) || r.kind === "unknown" ? smsCat(r) : "");
+    var kinds = ["pos", "online", "transfer_out", "transfer_in", "self_out", "topup", "cashback", "notice"];
+    ask({ title: "صحّح الرسالة",
+      msg: "اكتب الصحيح. لو اخترت بنداً ينسجل مصروفاً الحين. والعبارة (اختياري) يتعلّمها مصروف: "
+        + "كلّ رسالة فيها نفس العبارة وما عرف نوعها، يعتبرها من هالنوع.",
+      html: '<pre class="smsraw" dir="auto">' + esc(e.raw) + '</pre>', htmlAfter: false,
+      fields: [
+        { label: "نوع الرسالة", type: "select", key: "k", value: k0,
+          options: kinds.map(function(k){ return { v: k, n: SMS_KIND_N[k] }; }) },
+        { label: "العبارة اللي تميّزها", key: "p", value: r.kind === "unknown" && !fx.k ? first : "",
+          ph: "مثل: خصم شراء" },
+        { label: "المبلغ", type: "number", key: "a", value: amt > 0 ? amt : "" },
+        { label: "المتجر أو الجهة", key: "m", value: fx.m || r.merchant || r.to || r.from || "" },
+        { label: "التاريخ", type: "date", key: "d", value: fx.d || (r.date ? r.date.slice(0, 10) : defaultDate()) },
+        { label: "سجّلها في بند", type: "select", key: "c", value: e.o === "rec" ? "" : ck0,
+          options: [{ v: "", n: e.o === "rec" ? "مسجّلة من قبل — لا تكرّر" : "لا تسجّل" }]
+            .concat(qaCats().map(function(c){ return { v: c.k, n: c.n }; })) }
+      ],
+      ok: "احفظ",
+      onCancel: smsMonDlg,
+      onOk: function(v, by){
+        var k = by.k, p = String(by.p || "").trim(), a = calcAmt(by.a);
+        a = money(a == null ? by.a : a);
+        if(p.length >= 3){
+          if(!state.smsLearn) state.smsLearn = [];
+          var dup = state.smsLearn.some(function(x){ return x.p === p; });
+          if(!dup) state.smsLearn.push({ p: p, k: k });
+          if(state.smsLearn.length > 60) state.smsLearn = state.smsLearn.slice(-60);
+        }
+        e.fix = { k: k, a: a > 0 ? a : null, m: String(by.m || "").trim(), d: String(by.d || "").slice(0, 10) };
+        var msg = "انحفظ التصحيح";
+        if(by.c && catOf(by.c) && a > 0 && smsOutKind(k)){
+          var rr = smsLogNow(e);
+          rr.merchant = e.fix.m || rr.merchant; if(k === "transfer_out") rr.to = e.fix.m || rr.to;
+          var d = /^\d{4}-\d{2}-\d{2}$/.test(e.fix.d) ? e.fix.d : defaultDate();
+          smsRecord({ r: rr, a: a, d: d }, by.c);
+          smsSeenAdd(smsSig(rr));
+          e.o = "rec"; e.ck = by.c;
+          msg = "سُجّل " + fmt(a) + " في «" + catOf(by.c).n + "»";
+        } else if(k === "notice" || k === "transfer_in" || k === "self_out" || k === "topup" || k === "cashback"){
+          if(e.o === "lost" || e.o === "rev" || e.o === "pend") e.o = k === "notice" ? "notice" : k === "transfer_in" || k === "cashback" ? "inc" : "move";
+        }
+        save();
+        toast(msg + (p.length >= 3 ? " · وتعلّم «" + p + "»" : ""));
+        smsMonDlg();
+      } });
+  }
+  function smsMask(e, r){
+    var t = String(e.raw);
+    [r.card, r.account, r.fromAccount, r.toAccount, r.fromCard].forEach(function(n){
+      if(n) t = t.split(n).join(String(n).replace(/\d/g, "1"));
+    });
+    return t;
+  }
+  function smsExport(){
+    var L = smsMonList();
+    var out = ["# عيّنات رسائل من مصروف · " + APP_VERSION + " · " + new Date().toISOString().slice(0, 10),
+               "# أرقام البطاقات والحسابات مُبدَّلة بـ1. انسخ ما تبيه إلى guards/sms_samples.txt",
+               "# السطر >>> هو المنتظر: من تصحيحك إن صحّحتها، وإلا كما قرأها المحلّل الحين.", ""];
+    L.forEach(function(x){
+      var e = x.e, r = x.r, fx = e.fix || {};
+      var exp = { bank: r.bank, kind: fx.k || r.kind };
+      var amt = fx.a != null ? fx.a : r.amount;
+      if(amt != null) exp.amount = amt;
+      var who = fx.m || r.merchant || r.to || r.from;
+      if(who) exp[(fx.k || r.kind) === "transfer_out" ? "to" : (fx.k || r.kind) === "transfer_in" ? "from" : "merchant"] = who;
+      var dd = fx.d || (r.date || "").slice(0, 10);
+      if(dd) exp.day = dd;
+      out.push("---");
+      out.push("# " + ((SMS_OUT[e.o] || [""])[0]) + (smsMonBad(e, r) ? " · تحتاج إصلاحاً" : "") + (e.fix ? " · صحّحها المستخدم" : "")
+        + (r.learned ? " · فهمها من عبارةٍ علّمتَها: تحتاج عبارتها في KINDS" : ""));
+      out.push(smsMask(e, r));
+      out.push(">>> " + JSON.stringify(exp));
+    });
+    if(downloadFile("masrouf-sms-" + new Date().toISOString().slice(0, 10) + ".txt", out.join("\n") + "\n"))
+      toast("نزّلت " + L.length + " رسالة");
+  }
+  function smsCopy(txt){
+    var done = function(){ toast("نُسخ النصّ"); };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){ toast("ما قدرت أنسخ — حدّده بيدك"); });
+        return;
+      }
+    }catch(e){}
+    toast("ما قدرت أنسخ — حدّده بيدك");
+  }
+  function smsMonClick(t0){
+    var b;
+    if((b = t0.closest("[data-smsmon]"))){ smsMonF = "all"; smsMonN = 40; smsMonDlg(); return true; }
+    if((b = t0.closest("[data-smsmonf]"))){ smsMonF = b.getAttribute("data-smsmonf"); smsMonN = 40; render(); return true; }
+    if(t0.closest("[data-smsmore]")){ smsMonN += 40; render(); return true; }
+    if(t0.closest("[data-smsexp]")){ smsExport(); return true; }
+    if(t0.closest("[data-smslogoff]")){ state.smsLogOff = smsLogOn() ? true : undefined; if(!state.smsLogOff) delete state.smsLogOff; save(); render(); return true; }
+    if(t0.closest("[data-smslogclr]")){
+      confirmDlg("امسح سجلّ الرسائل؟", "تنمسح الرسائل المحفوظة هنا فقط. المصاريف اللي سجّلتها تبقى، وما يتكرّر تسجيلها.",
+        "امسح", function(){ state.smsLog = []; save(); toast("انمسح السجلّ"); smsMonDlg(); }, true);
+      return true;
+    }
+    if((b = t0.closest("[data-smslearnrm]"))){
+      var i = +b.getAttribute("data-smslearnrm");
+      if(state.smsLearn && state.smsLearn[i]){ state.smsLearn.splice(i, 1); save(); }
+      render(); return true;
+    }
+    if((b = t0.closest("[data-smsfix]"))){ smsFixDlg(b.getAttribute("data-smsfix")); return true; }
+    if((b = t0.closest("[data-smsredo]"))){
+      var e = smsLogById(b.getAttribute("data-smsredo"));
+      if(e) smsReview(e.raw, false, "log");
+      return true;
+    }
+    if((b = t0.closest("[data-smscopy]"))){
+      var e2 = smsLogById(b.getAttribute("data-smscopy"));
+      if(e2) smsCopy(e2.raw);
+      return true;
+    }
+    if((b = t0.closest("[data-smsdel]"))){
+      var id = b.getAttribute("data-smsdel");
+      state.smsLog = (state.smsLog || []).filter(function(x){ return x.id !== id; });
+      save(); render(); return true;
+    }
+    return false;
   }
   function upgCard(){
     var f = null; try{ f = localStorage.getItem("kh_upgnote"); }catch(e){}
@@ -14530,6 +14869,16 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + '<div class="mrow"><span class="mn">صندوق الرسائل'
       + '<span class="ms">اربط رابط صندوق الرسائل، ومصروف يسحب منه كلّ ما تفتحه.</span></span>'
       + '<button class="mini" data-smsbox="1">' + (smsBox() ? "مربوط" : "اربط") + '</button></div>'
+      + (function(){
+          var LG = state.smsLog || [], nb = 0;
+          LG.forEach(function(e){ if(smsMonBad(e, smsLogNow(e))) nb++; });
+          return '<div class="mrow"><span class="mn">مراقب الرسائل'
+            + '<span class="ms">كلّ رسالة وصلت ونصّها وكيف انقرت: البنك والنوع والمبلغ والبطاقة والمتجر. '
+            + 'صحّح اللي ما انفهمت، وصدّر عيّنات لإضافة بنك جديد.'
+            + (LG.length ? ' <b>' + LG.length + ' رسالة' + (nb ? '، ' + nb + ' تحتاج نظرة' : '') + '</b>' : '')
+            + '</span></span>'
+            + '<button class="mini' + (nb ? ' on' : '') + '" data-smsmon="1">افتحه</button></div>';
+        })()
       + '</div>';
 
     h += '<div class="sec"><h2>المصاريف الثابتة</h2>'
@@ -19723,7 +20072,9 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var pre = "";
       try{ pre = decodeURIComponent(hm[1]); }catch(e){ pre = hm[1]; }
       try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
-      smsDlg(pre);
+      /* يُحفظ في المراقب لحظةَ وصوله، ولو أُغلق الحوار بلا قراءة */
+      try{ var L0 = smsParseAll(smsSplit(pre)); smsRows(L0); smsLogAll(L0, "link"); save(); }catch(e){}
+      smsDlg(pre, "link");
     }, 400);
     document.addEventListener("change", function(e){
       if(!dlg || !dlg.qa || !e.target || !e.target.id) return;
@@ -19742,10 +20093,13 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(b){ e.preventDefault(); kbHelp(); return; }
       if(t0.closest("[data-qadd]")){ e.preventDefault(); quickAddDlg(); return; }
       if(t0.closest("[data-smsin]")){ e.preventDefault(); smsDlg(""); return; }
+      if(t0.closest("[data-smsmon],[data-smsmonf],[data-smsmore],[data-smsexp],[data-smslogoff],[data-smslogclr],[data-smslearnrm],[data-smsfix],[data-smsredo],[data-smscopy],[data-smsdel]")){
+        e.preventDefault(); smsMonClick(t0); return;
+      }
       if(t0.closest("[data-smsbox]")){ e.preventDefault(); smsBoxDlg(); return; }
       if(t0.closest("[data-smsios]")){ e.preventDefault(); smsIosDlg(); return; }
       if(t0.closest("[data-smsboxoff]")){ e.preventDefault(); state.smsBox = ""; save(); closeDlg(); toast("فُصل الصندوق"); return; }
-      if(t0.closest("[data-smspend]")){ e.preventDefault(); smsReview((state.smsPend || []).join("\n\n"), true); return; }
+      if(t0.closest("[data-smspend]")){ e.preventDefault(); smsReview((state.smsPend || []).join("\n\n"), true, "box"); return; }
       if(t0.closest("[data-smspaste]")){
         e.preventDefault();
         navigator.clipboard.readText().then(function(x){
