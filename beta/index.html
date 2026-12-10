@@ -2955,7 +2955,7 @@ select.nx-in{flex:none;font-size:14px}
 @media (max-width:860px){ .nx-t2m,.nx-t3m{grid-template-columns:minmax(0,1fr)} }
 .nxsc .nx-ch{flex-wrap:wrap}
 .nxsc .nx-ch .hint{font-size:13px;color:var(--ink-3)}
-.nxsc>.row,.nxsc .row{padding-inline:0}
+.card.nxsc .row{padding-inline:16px}
 .nxsh{margin:4px 0 8px}
 
 /* ui2: التقارير */
@@ -2996,6 +2996,70 @@ select.nx-in{flex:none;font-size:14px}
 .kpi.nxk .kv{font:700 26px/1.1 "Readex Pro",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .kpi.nxk .kd{font-size:12.5px;color:var(--ink-3)}
 .kpis{gap:14px}
+
+/* ui2: كروت الأمنيات */
+.nxwall .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px}
+.nxwall .wcard{margin:0;border:0;box-shadow:0 0 0 1px var(--line);border-radius:12px;padding:0;background:var(--card)}
+.nxwall .wcard.open{grid-column:1/-1}
+.wtile.nxwt{display:flex;gap:10px;align-items:flex-start;padding:12px;text-align:start;cursor:pointer;position:relative;min-height:0}
+.wtile.nxwt:hover{background:var(--card-2);border-radius:12px}
+.nxwt-b{flex:1;min-width:0;display:grid;gap:5px}
+.nxwt-t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nxwt-t b:first-child{font-weight:600}
+.nxwt-s{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nxwt-img{width:30px;height:30px;border-radius:9px;overflow:hidden;flex:none}
+.nxwt-img img{width:100%;height:100%;object-fit:cover}
+.nxwt .wlink{position:absolute;top:6px;left:6px}
+.nxwall .wchip,.nxwall .wtag{border:0 !important;border-radius:99px;padding:1px 9px;font-size:12px;background:var(--card-2);color:var(--ink-2)}
+.nxwall .wchip.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.nxwall .wchip.warn,.nxwall .wtag.warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.nxwall .wrng{font-size:12px;color:var(--ink-3);text-decoration:none}
+.nxwall .wadd2{border:1px dashed var(--line);background:none;border-radius:12px;min-height:64px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-3);font:inherit;cursor:pointer}
+.nxwall .wadd2 .wplus{font-size:18px;color:var(--accent)}
+.nxwall .wadd2 s{display:none}
+.card.nxwall{display:block}
+.nxwall .wgrid{width:100%}
+.wtile.nxwt{flex-direction:row;text-align:start;align-items:flex-start}
+.nxant td{white-space:normal}
+.nxant .qq-n s{max-width:420px}
+.nxant tr.zero td{opacity:.55}
+.card.nxsc>.nx-scroll{padding:0 8px 8px}
+.nxpt>.nx-ch h2{font-size:16px}
+.nxpt .nxmv{border:0;background:var(--card-2);border-radius:8px;min-height:30px;padding:0 10px;cursor:pointer;color:var(--ink)}
+
+/* ui2: الحسابات */
+.nxmn .acct{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:none}
+.nxmn .acct:hover{background:var(--card-2)}
+.nxmn .acct .f1{display:grid;gap:1px;min-width:0}
+.nxmn .acct .an{font-weight:600}
+.nxav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none;background:var(--card-2)}
+.nxmn .bankhead{display:flex;align-items:center;gap:6px;padding:12px 16px 4px;background:none !important;border:0;font-size:13.5px;font-weight:600;cursor:pointer}
+.nxmn .bankhead .bn{flex:1}
+.nxmn .bankhead .bc{color:var(--ink-3);font-weight:400}
+.nxmn .bankhead .bv{font-family:"Readex Pro",sans-serif}
+.nxmn .bankhead .chev{font-size:11px;color:var(--ink-3);border:0;background:none;width:auto;height:auto}
+.nxaddin{padding:6px 16px 8px}
+.nxaddin .lnkb{text-decoration:none;font-size:13px}
+.nxmn .atools{padding:0 16px 8px;display:flex;gap:8px;background:none}
+.nxmn .asearch{flex:1;border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:38px;padding:0 14px;font:inherit}
+.nxmn .addbtn{border:1px dashed var(--line);background:none;border-radius:10px;min-height:40px;width:100%;color:var(--ink-3);font:inherit;cursor:pointer}
+
+/* ui2: توزيع الراتب */
+.distcard .srcline{background:none !important;border:0;padding:0 16px 8px;font-size:13px;color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.distcard .srcline b{color:var(--ink)}
+.distcard .dl{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);background:none !important}
+.distcard .dl .dn{flex:1;display:grid;gap:1px;font-weight:600}
+.distcard .dl .dn s{text-decoration:none;font-weight:400;font-size:12.5px;color:var(--ink-3)}
+.distcard .dl .da{font-family:"Readex Pro",sans-serif;font-weight:600;color:var(--ink) !important}
+.distcard .dl .mark{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none;background:none;color:var(--ink-3)}
+.distcard .dl.ok .mark{background:var(--ok);border-color:var(--ok);color:#fff}
+.distcard .dl.warn .mark{border-color:var(--warn);color:var(--warn)}
+.distcard .dl:last-of-type .mark{border:0}
+.distcard .addbtn{border:0;background:var(--accent);color:#fff;font-weight:600;border-radius:10px;min-height:40px;width:100%;font:inherit;cursor:pointer}
+.distcard .addbtn[disabled]{opacity:.5}
+.nxinc .nx-ins{flex-wrap:wrap}
+.nxinc .nx-ins .nx-tools{flex-basis:100%;justify-content:flex-start}
+@media (max-width:620px){ .nxant .qq-n s,.nxant th:nth-child(2),.nxant td:nth-child(2){display:none} .nxant td{white-space:nowrap} }
 </style>
 
 <div id="root"></div>
@@ -10861,21 +10925,17 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     h += '<div class="sec"><h2>بنودك</h2>'
       + '<span class="hint">القياسُ على ' + arMonths(past.length)
       + ' من تاريخك — لا على غيرك</span></div><div class="card">';
-    h += ROWS.map(function(r){
+    h += '<div class="nx-scroll"><table class="nx-tbl nxant"><thead><tr><th>البند</th><th>الحكم</th><th class="e">معدّلك</th><th class="e">هذا الشهر</th><th class="e">خطّته</th></tr></thead><tbody>'
+      + ROWS.map(function(r){
       var V = VERD[r.v.k], st = r.st, mt = muted(st.c.k);
-      return '<div class="row anrow' + (mt ? " zero" : "") + '">'
-        + '<span class="ic" style="background:var(--' + V.c + '-soft);color:var(--'
-        + V.c + ')">' + V.i + '</span>'
-        + '<span><b class="nm">' + esc(st.c.e + " " + st.c.n)
-        + '<span class="vtag ' + V.c + '">' + V.n + '</span>'
-        + (mt ? '<span class="vtag">مُسكَت</span>' : "")
-        + '</b><s class="sub">' + esc(r.v.why) + '</s></span>'
-        + '<span class="lgmv"><span class="lgn"><s>معدّلك</s><b>'
-        + fmt(st.avg) + '</b></span><i>←</i>'
-        + '<span class="lgn to"><s>هذا الشهر</s><b>' + fmt(st.now) + '</b></span></span>'
-        + '<span class="rt"><b class="a">' + fmt(st.plan) + '</b>'
-        + '<s class="b">خطّته</s></span></div>';
-    }).join("");
+      var col = V.c === "ok" ? "var(--ok)" : V.c === "warn" ? "var(--warn)" : V.c === "bad" ? "var(--bad)" : V.c === "gold" ? "var(--gold)" : "var(--ink-3)";
+      return '<tr class="' + (mt ? "zero" : "") + '"><td><span class="nx-cell"><span class="nx-ic" style="--k:' + st.c.c + '">' + esc(st.c.e) + '</span>'
+        + '<span class="qq-n"><b>' + esc(st.c.n) + '</b><s>' + esc(r.v.why) + '</s></span></span></td>'
+        + '<td><span class="nx-tag" style="--k:' + col + '">' + V.n + '</span>' + (mt ? ' <span class="nx-tag" style="--k:var(--ink-3)">مُسكَت</span>' : "") + '</td>'
+        + '<td class="e num mu">' + fmt(st.avg) + '</td>'
+        + '<td class="e num"><b>' + fmt(st.now) + '</b></td>'
+        + '<td class="e num mu">' + fmt(st.plan) + '</td></tr>';
+    }).join("") + '</tbody></table></div>';
     h += '</div>'
       + '<div class="hintnote" data-note="nan1c2d3">لا يقارنك هذا القسمُ '
       + '<b>بأحد</b> — بياناتُك في جهازك ولا تُرفع. يقيسك على <b>أشهرك '
@@ -11331,11 +11391,12 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '<b class="b">' + (rng && !x.bought ? (fmt(rng.lo) + '–' + fmt(rng.hi))
                              : (x.bought ? "مدفوع" : (pct + '٪'))) + '</b></span>'
         + bar + '</div>';
-    return '<div class="wtile' + (x.img ? " cov" : "") + '" data-wsel="' + x.id + '">'
-      + link + icon
-      + '<b class="wnm3">' + esc(x.n) + '</b>'
-      + '<s class="wpr">' + price + '</s>' + rngTx
-      + chips + bar + '</div>';
+    var ltr = x.img ? '<span class="nxwt-img"><img src="' + esc(x.img) + '" alt=""></span>'
+      : '<span class="nx-ic" style="--k:' + (x.bought ? "var(--ok)" : "var(--accent)") + '">' + (icoLetter() ? esc(String(x.n || "").charAt(0)) : esc(x.e || "🎁")) + '</span>';
+    return '<div class="wtile nxwt" data-wsel="' + x.id + '">' + link + ltr
+      + '<span class="nxwt-b"><span class="nxwt-t"><b>' + esc(x.n) + '</b><b class="num">' + price + '</b></span>'
+      + (bar ? nxBar(pct, pct >= 100 ? "var(--ok)" : "var(--accent)") : "")
+      + '<span class="nxwt-s">' + chips + rngTx + '</span></span></div>';
   }
 
   function wishHTML(k, noTop){
@@ -12911,10 +12972,10 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     var L = acctPurpose(a), openA = !!ui.openAcct[a.id];
         var r = '<div class="acct' + (isDebt(a) ? " debt" : "")
       + (a.pin ? " pinned" : "") + (a.arch ? " arch" : "") + '" data-acct="' + a.id + '">'
-          + '<span><span class="an">' + esc(a.n) + '</span>'
-          + '<span class="tagline"><span class="tag ' + L.cls + '">' + esc(L.t) + '</span>'
-          + '<span class="kindtag">' + kindName(kindOf(a)) + '</span></span></span>'
-          + '<span class="av">' + (isDebt(a) ? "‎−" : "") + fmt(Math.abs(num(a.bal))) + '</span></div>';
+          + '<span class="nxav">' + esc(String(a.n || "").charAt(0)) + '</span>'
+          + '<span class="f1"><b class="an">' + esc(a.n) + '</b>'
+          + '<span class="mu sm">' + esc(L.t) + ' · ' + kindName(kindOf(a)) + '</span></span>'
+          + '<b class="num' + (isDebt(a) ? " neg" : "") + '">' + (isDebt(a) ? "‎−" : "") + fmt(Math.abs(num(a.bal))) + '</b></div>';
         if(openA){
           var sp6 = trackSrc() ? spentFrom(a.id, ui.month) : 0;
           r += '<div class="apanel">'
@@ -13240,7 +13301,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
 
     cutA("debt");
     h += '<div class="sec"><h2>أين أموالك</h2><span class="hint">حسب وجهة كل حساب</span></div><div class="card">';
-    h += '<div class="row"><span class="ic" style="background:var(--card-2);color:var(--ink-2)">💳</span>'
+    h += '<div class="row"><span class="ic" style="background:var(--card-2);color:var(--ink-2)">ت</span>'
       + '<span><span class="nm">تشغيلي</span><span class="sub">' + arN(linkedTo("ops").length, "حساب") + ' · منه تصرف</span></span>'
       + '<span class="rt"><span class="a">' + fmt(ops) + '</span></span></div>';
     h += state.goals.map(function(g){
@@ -13306,7 +13367,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         s2 += list.map(acctRow).join("");
       }
       if(open)
-        s2 += '<div style="padding:9px 15px 12px"><button class="addbtn sm" data-addin="'
+        s2 += '<div class="nxaddin"><button class="lnkb" data-addin="'
           + esc(b) + '">+ حساب آخر في ' + esc(b) + '</button></div>';
       return s2;
     }).join("");
