@@ -309,6 +309,11 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
   border-inline-start:2px solid var(--line-2);padding-inline-start:12px}
 .hintnote b{color:var(--ink-2);font-weight:600}
 .flag b{font-weight:700}
+.iosc{border:1.5px solid var(--line-2);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.iosh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.iost{font-size:11px;border-radius:99px;padding:1px 9px;background:var(--line-2);color:var(--ink-2)}
+.iosc p{font-size:13px;color:var(--ink-3);line-height:1.7;margin:0 0 10px}
+.iosc a.mini{display:inline-block;padding:8px 14px;font-size:13px;text-decoration:none}
 footer .vtag{opacity:.55;font-size:11px;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
       letter-spacing:.2px;white-space:nowrap}
 .savebar{margin:12px 0}
@@ -9234,7 +9239,8 @@ select.nx-in{flex:none;font-size:14px}
                  ph: "شراء PoS\nبـSAR 30\nلـ…" }],
       foot: ((navigator.clipboard && navigator.clipboard.readText)
         ? '<button class="mini" data-smspaste="1">الصق من الحافظة</button>' : "")
-        + '<button class="mini" data-smsbox="1">' + (smsBox() ? "التسجيل التلقائي: مربوط" : "التسجيل التلقائي") + '</button>',
+        + '<button class="mini" data-smsbox="1">' + (smsBox() ? "التسجيل التلقائي: مربوط" : "التسجيل التلقائي") + '</button>'
+        + '<button class="mini" data-smsios="1">اختصار الآيفون</button>',
       ok: "اقرأ",
       guard: function(v, by){ return String(by.t || "").trim() ? "" : "الصق رسالةً أوّلاً"; },
       onOk: function(v, by){ smsReview(by.t); } });
@@ -9344,7 +9350,8 @@ select.nx-in{flex:none;font-size:14px}
     ask({ title: "التسجيل التلقائي",
       msg: "الصق رابطَ صندوق الرسائل كما هو، ومعه <b>?k=</b> والمفتاح. يسحب مصروف منه رسائلَ البنك كلّما فتحته، ويسجّل ما يعرف بندَه.",
       fields: [{ label: "رابط الصندوق", key: "u", value: smsBox(), ph: "https://…/in?k=…" }],
-      foot: smsBox() ? '<button class="mini bad" data-smsboxoff="1">افصل الصندوق</button>' : "",
+      foot: '<button class="mini" data-smsios="1">اختصار الآيفون</button>'
+        + (smsBox() ? '<button class="mini bad" data-smsboxoff="1">افصل الصندوق</button>' : ""),
       ok: "احفظ",
       guard: function(v, by){
         var u = String(by.u || "").trim();
@@ -9355,6 +9362,31 @@ select.nx-in{flex:none;font-size:14px}
         save();
         if(state.smsBox) smsPull(true);
       } });
+  }
+  /* اختصارات الآيفون: ملفّان موقَّعان بجانب الصفحة (shortcuts/).
+     اسم الملفّ هو اسم الاختصار بعد إضافته، فلا يُغيَّر. */
+  var SMS_IOS = [
+    { f: "مصروف-رسالة.shortcut", n: "مصروف-رسالة", tag: "يفتح مصروف",
+      d: "كلّ ما وصلتك رسالة من البنك يفتح مصروف والعملية جاهزة تراجعها. ما يحتاج شي ثاني." },
+    { f: "مصروف-صندوق.shortcut", n: "مصروف-صندوق", tag: "بالخلفية",
+      d: "يرسل الرسالة لصندوقك بصمت بدون ما يفتح شي، ومصروف يسجّلها أول ما تفتحه. يحتاج رابط الصندوق من «التسجيل التلقائي»، ويسألك عنه وقت الإضافة." }
+  ];
+  function smsIosDlg(){
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent || "")
+      || (/Macintosh/.test(navigator.userAgent || "") && navigator.maxTouchPoints > 1);
+    var h = (ios ? "" : '<p class="hintnote">افتح هذي الصفحة من الآيفون عشان ينفتح الاختصار في تطبيق Shortcuts.</p>')
+      + SMS_IOS.map(function(x){
+          return '<div class="iosc"><div class="iosh"><b>' + esc(x.n) + '</b><span class="iost">' + esc(x.tag) + '</span></div>'
+            + '<p>' + esc(x.d) + '</p>'
+            + '<a class="mini" href="shortcuts/' + encodeURIComponent(x.f) + '">نزّل الاختصار</a></div>';
+        }).join("")
+      + '<p class="hintnote"><b>بعد التحميل:</b> افتح الملف ← <b>Add Shortcut</b>.</p>'
+      + '<p class="hintnote"><b>وعشان يشتغل لحاله</b> (iOS 27): في Shortcuts افتح <b>Library</b> ← <b>Automation</b> ← <b>+</b> ← <b>Message</b>، '
+      + 'اختر البنك في <b>Sender</b>، وطفّ <b>Confirm Before Run</b> من السهم جنبه. بعدها أضف <b>Run Shortcut</b> واختر الاختصار، '
+      + 'وخلّ مدخله <b>Shortcut Input</b>. كرّرها لكل بنك.</p>';
+    ask({ title: "اختصار الآيفون",
+      msg: "ثبّته مرّة، وتوصل رسائل البنك لمصروف من نفسها بدون نسخ ولا لصق.",
+      fields: [], html: h, ok: "تمام", cancel: false });
   }
   var _smsBusy = false;
   function smsPull(loud){
@@ -17817,7 +17849,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+70";
+  var APP_VERSION = "0.2-beta+71";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
@@ -19719,6 +19751,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(t0.closest("[data-qadd]")){ e.preventDefault(); quickAddDlg(); return; }
       if(t0.closest("[data-smsin]")){ e.preventDefault(); smsDlg(""); return; }
       if(t0.closest("[data-smsbox]")){ e.preventDefault(); smsBoxDlg(); return; }
+      if(t0.closest("[data-smsios]")){ e.preventDefault(); smsIosDlg(); return; }
       if(t0.closest("[data-smsboxoff]")){ e.preventDefault(); state.smsBox = ""; save(); closeDlg(); toast("فُصل الصندوق"); return; }
       if(t0.closest("[data-smspend]")){ e.preventDefault(); smsReview((state.smsPend || []).join("\n\n"), true); return; }
       if(t0.closest("[data-smspaste]")){
