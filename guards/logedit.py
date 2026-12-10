@@ -69,7 +69,7 @@ fr.onload=function(){ if(once) return; once=true;
              sum:(m.items||[]).reduce(function(a,x){ return a+(x.a||0); },0),
              log:(m.log||[]).length };
   }
-  var t=d.querySelector('[data-tab="spend"]'); if(t) t.click();
+  var t=d.querySelector('[data-tab="spend"]'); if(t) t.click(); var t2=d.querySelector('[data-tab="slog"]'); if(t2) t2.click();
   setTimeout(function(){
     O.before = snap();
     /* اسمُ الفرع المحذوف في القيد */

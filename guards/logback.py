@@ -72,7 +72,7 @@ fr.onload=function(){ if(once) return; once=true;
       return a + (x.c===ck ? (x.a||0) : 0); }, 0);
   }
   function nlog(){ return (M().log||[]).length; }
-  var t=d.querySelector('[data-tab="spend"]'); if(t) t.click();
+  var t=d.querySelector('[data-tab="spend"]'); if(t) t.click(); var t2=d.querySelector('[data-tab="slog"]'); if(t2) t2.click();
   setTimeout(function(){
     O.start = { inst: tot("install"), gro: tot("grocery"), log: nlog() };
     var ed = d.querySelector('[data-logedit="1"]');

@@ -66,7 +66,7 @@ fr.onload=function(){
   var d=fr.contentDocument, i=0, L=[];
   var S=[
     function(){ var t=d.querySelector('[data-tab="spend"]'); if(t) t.click(); },
-    function(){ var b=d.querySelector('[data-smode="quick"]'); if(b) b.click(); },
+    function(){ var b=d.querySelector('[data-tab="quick"]'); if(b) b.click(); },
     function(){
       [].slice.call(d.querySelectorAll(".qtab")).forEach(function(r){
         if(r.classList.contains("head")) return;

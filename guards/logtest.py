@@ -65,7 +65,7 @@ fr.onload=function(){
   }
   var S=[
     function(){ var t=d.querySelector('[data-tab="spend"]'); if(t) t.click(); },
-    function(){ var b=d.querySelector('[data-smode="quick"]'); if(b) b.click(); },
+    function(){ var b=d.querySelector('[data-tab="quick"]'); if(b) b.click(); },
     function(){
       L.push("الشارة: "+((d.querySelector(".syncchip")||{innerText:"-"}).innerText
              .replace(/\\s+/g," ").trim()));
