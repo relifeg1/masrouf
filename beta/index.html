@@ -2786,6 +2786,18 @@ select.nx-in{flex:none;font-size:14px}
 .flag.ok{background:color-mix(in srgb,var(--ok) 10%,var(--card))}
 .flag.bad{background:color-mix(in srgb,var(--warn) 10%,var(--card))}
 .subtabs [role="tab"][aria-selected="true"],.subtabs button.on{color:var(--ink)}
+.nx-mb button:not(.on) i{background:repeating-linear-gradient(135deg,var(--ink-3) 0 1.5px,transparent 1.5px 5px);opacity:.75}
+.nx-mb button:not(.on):hover i{opacity:1}
+@media (max-width:819px){
+  .topbar{position:relative}
+  .topbar .htxt{padding-inline-end:90px}
+  .topbar .tact .gear,.topbar .tact .syncdot,.topbar .tact .qmark{position:absolute;top:14px}
+  .topbar .tact .gear{left:0}
+  .topbar .tact .syncdot{left:44px}
+  .topbar .tact .qmark{display:none}
+  .topbar .tact{gap:8px}
+}
+@media (max-width:420px){ .nx-avail{grid-template-columns:auto minmax(0,1fr) !important;gap:12px} }
 </style>
 
 <div id="root"></div>
@@ -8125,18 +8137,23 @@ select.nx-in{flex:none;font-size:14px}
       sub = arN(accts().length, "حساب") + " · صافي ثروتك " + fmt(assetTotal() - liabTotal(k));
     } else if(t === "inv"){
       sub = "ساهمتَ بـ " + fmt(investIn()) + " · قيمتها " + fmt(investVal());
+    } else if(t === "dash" && k === todayKey()){
+      var hr = new Date().getHours(), td = new Date(todayDate() + "T12:00:00");
+      sub = (hr < 12 ? "صباح الخير" : "مساء الخير") + " · "
+          + ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][td.getDay()]
+          + " " + td.getDate() + " " + AR_M[td.getMonth()];
+    } else if(t === "plan"){
+      var al = allocated();
+      sub = "الدخل " + fmt(inc) + " · مخصّص " + fmt(al)
+          + (inc - al >= 0 ? " · بلا وجهة " + fmt(inc - al) : " · تجاوزت بـ " + fmt(al - inc));
     } else {
       sub = "صُرف " + fmt(sp) + " من " + fmt(inc)
           + (left >= 0 ? " · بقي " + fmt(left) : " · تجاوزت بـ " + fmt(-left));
     }
-    var act = "";
-    if(t === "dash" || t === "plan" || t === "env")
-      act = '<button class="btnpri" data-qadd="1">+ مصروف</button>';
-    else if(t === "spend")
-      act = '<button class="btnpri" data-tab="plan">راجع الخطة</button>';
-    else if(t === "accts" || t === "inv")
-      act = '<button class="btnpri" data-qadd="1">+ مصروف</button>';
-    return { t: N[t] || "اليوم", s: sub, a: act };
+    var act = '<button class="btnpri" data-qadd="1">+ مصروف</button>';
+    var T = N[t] || "اليوم";
+    if(t === "plan") T = "خطة " + AR_M[+k.slice(5) - 1];
+    return { t: T, s: sub, a: act };
   }
   function topbar(){
     var H = headInfo();
@@ -8199,12 +8216,13 @@ select.nx-in{flex:none;font-size:14px}
   }
   var BETA_TABS = { inv: 1 };
   function tabBeta(k){ return !!BETA_TABS[k]; }
+  var NAV_SVG = function(p){ return "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">" + p + "</svg>"; };
   var NAV_G = [
-    { k: "dash",  n: "اليوم",    g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z\"/></svg>", kids: ["dash"] },
-    { k: "spend", n: "المصروف",  g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3\"/></svg>", kids: ["spend", "env"] },
-    { k: "plan",  n: "الخطة",    g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>", kids: ["plan"] },
-    { k: "money", n: "مالي",     g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7.5A1.5 1.5 0 0 1 5.5 6H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 18.5zM4 8l12-4 1 2M15.5 13h.01\"/></svg>", kids: ["accts", "wish", "inv"] },
-    { k: "rep",   n: "التقارير", g: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h16M7 16v-5M12 16V7M17 16v-8\"/></svg>", kids: ["rep", "year"] }
+    { k: "dash",  n: "اليوم",    g: NAV_SVG("<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>"), kids: ["dash"] },
+    { k: "plan",  n: "الخطة",    g: NAV_SVG("<path d=\"M4 5h16M4 12h16M4 19h10\"/>"), kids: ["plan"] },
+    { k: "spend", n: "المصروف",  g: NAV_SVG("<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6\"/>"), kids: ["spend", "env"] },
+    { k: "money", n: "مالي",     g: NAV_SVG("<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M16 15h2\"/>"), kids: ["accts", "wish", "inv"] },
+    { k: "rep",   n: "التقارير", g: NAV_SVG("<path d=\"M5 20V10M12 20V4M19 20v-7\"/>"), kids: ["rep", "year"] }
   ];
   var SUB_N = { spend: "الدفتر", env: "أرصدة البنود", plan: "البنود والأهداف", wish: "الأمنيات",
                 accts: "نظرة عامة", inv: "الاستثمار والزكاة", rep: "الشهر والتحليل", year: "السنة" };
@@ -9587,7 +9605,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     var L = alertList(k).map(function(x, i){ x._i = i; return x; }).sort(function(a, b){
       return ((a.r === undefined ? 4 : a.r) - (b.r === undefined ? 4 : b.r)) || (a._i - b._i); });
     var TONE = { warn: "warn", gold: "gold", accent: "accent", ok: "ok" };
-    var col3 = '<div class="nx-stack c3"><div class="card"><div class="nx-ch"><h2>خطوتك الجاية</h2><span class="hint">من أرقامك</span></div>'
+    var col3 = '<div class="nx-stack c3"><div class="card"><div class="nx-ch"><h2>ملاحظات</h2><span class="hint">من أرقامك</span></div>'
       + (L.length ? L.slice(0, 6).map(function(x){
           return '<div class="nx-ins"><span class="nx-dot" style="background:var(--' + (TONE[x.t] || "ink-3") + ')"></span>'
             + '<span class="f1"><b>' + x.h + '</b><s>' + x.b + '</s></span>'
