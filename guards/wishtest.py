@@ -21,9 +21,10 @@ import re
 import json
 import time
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r'E:\Claude\masrouf'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8825'
 SRC = os.environ.get('WT_SRC', 'beta/index.html')
 KEY = 'khettati_v3_beta' if 'beta' in SRC else 'khettati_v3'
@@ -169,7 +170,7 @@ has(r'حوارُ الإضافة:true رموز:true', 'الزرُّ العائم 
 has(r'سُجّلت:\["سمّاعة\|300', 'الأمنية لا تُسجَّل من الحوار')
 has(r'طرق\(سمّاعة\).*اشترِها اليوم', 'لا يُقال إنّ الباقي يسعها')
 has(r'طرق\(رحلة\).*ادّخرها على 4 أشهر', 'لا تُقسَّم على أشهرها')
-has(r'طرق\(رحلة\).*7,?500 ريال شهرياً', 'لا يُقال كم شهرياً')
+has(r'طرق\(رحلة\).*7,?500 شهرياً', 'لا يُقال كم شهرياً')
 has(r'طرق\(رحلة\).*قلّص ما لا تصرفه', 'لا يُقترح المتروك من البنود')
 has(r'الأهداف: \["رحلة\|7500\|30000"\]', 'زرّ الهدف لا يُنشئ هدفاً بقسطها')
 has(r'أعمدة: 3', 'الشبكةُ ليست ثلاثةَ أعمدةٍ على العريض')

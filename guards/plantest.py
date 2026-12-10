@@ -18,9 +18,10 @@ import re
 import json
 import time
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r'E:\Claude\masrouf'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8825'
 SRC = os.environ.get('PT_SRC', 'beta/index.html')
 KEY = 'khettati_v3_beta' if 'beta' in SRC else 'khettati_v3'
@@ -155,7 +156,7 @@ has(r'الشريط: .*صارت في متناولك ⌚ ساعة · 500', 'لا �
 if re.search(r'الشريط:.*حاسوب', j):
     bad.append('ما لا يسعه الباقي يُعدّ في المتناول')
 has(r'النقطة: 1', 'لا نقطة على تبويبها')
-has(r'الخطة: خطةُ الشراء 1,500 من 7,000 ريال 1,000 شهرياً · بقي 5,500 · تكتمل في '
+has(r'الخطة: خطةُ الشراء 1,500 من 7,000 1,000 شهرياً · بقي 5,500 · تكتمل في '
     + re.escape(nm(sh(CURM, 5))), 'الخطة لا تُعرض كما هي')
 has(r'الشريط٪: 21%', 'شريطُ التقدّم لا يوافق نسبتها')
 has(r'تقسيط:.*1,375.*' + re.escape(nm(M1)) + r' يتّسع لـ1,000 لا غير',

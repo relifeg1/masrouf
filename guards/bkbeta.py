@@ -9,12 +9,13 @@
 """
 import os
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 p = os.path.join(HERE, 'bkroundtrip.py')
 if not os.path.exists(p):
-    p = os.path.join(r'E:\Claude\budget', 'bkroundtrip.py')
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bkroundtrip.py')
 env = dict(os.environ, PYTHONIOENCODING='utf-8',
            BK_SRC=os.environ.get('BB_SRC', 'beta/index.html'))
 r = subprocess.run([sys.executable, p], cwd=HERE, env=env,

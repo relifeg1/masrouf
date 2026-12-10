@@ -16,9 +16,10 @@ import re
 import json
 import time
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r'E:\Claude\masrouf'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8825'
 SRC = os.environ.get('YF_SRC', 'beta/index.html')
 KEY = 'khettati_v3_beta' if 'beta' in SRC else 'khettati_v3'
@@ -63,6 +64,9 @@ st['months'] = {CURM: {'items': items, 'dist': {'i:v1': 300, 'i:v2': 200,
                        'distAt': NOW, 'setup': True, 'log': []}}
 
 PAGE = """<!doctype html><meta charset="utf-8"><body><script>
+/* رمزُ الريال داخل المبالغ «⁦⃁ 1,400⁩» يُردّ إلى رقمه قبل القراءة — في الحارس لا في التطبيق */
+function SAR(t){ return String(t==null?"":t).replace(/⁦[⃁﷼][  ]?(−?)([^⁦⁩]*)⁩/g,"$1$2"); }
+
 try{ localStorage.setItem(%KEY%, %SEED%); }catch(e){}
 var fr=document.createElement("iframe");
 fr.style.cssText="width:1500px;height:3000px;border:0"; fr.src="./%SRC%";
@@ -79,7 +83,7 @@ fr.onload=function(){ if(once) return; once=true;
       if(!out && cn && !tr.classList.contains("ygrp")
          && cn.textContent.indexOf(name)>=0){
         out=[].slice.call(tr.querySelectorAll("td")).slice(1,13).map(function(td){
-          var i=td.querySelector("input"), t=i?i.value:td.textContent.trim();
+          var i=td.querySelector("input"), t=i?i.value:SAR(td.textContent).trim();
           t=(t||"").replace(/[,\\u00b7\\s]/g,"");
           return t===""?0:(parseFloat(t)||0);
         });

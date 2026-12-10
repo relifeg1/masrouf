@@ -15,9 +15,10 @@ import re
 import json
 import time
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r'E:\Claude\masrouf'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8825'
 PAT = re.compile(r'<script id="app-state" type="application/json">(.*?)</script>', re.S)
 

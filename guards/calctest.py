@@ -16,9 +16,10 @@ import json
 import time
 import shutil
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r'E:\Claude\masrouf'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8825'
 SRC = os.environ.get('CT_SRC', 'beta/index.html')
 
@@ -132,7 +133,10 @@ TESTS = r'''
   ok("موعدُ الهدف بقسط بنده", goalEta(state.goals[0]).months, 11);
 
   /* ١١ · العرض */
-  ok("السالبُ علامتُه في أوّله", fmt(-299).charAt(0) === "\u200E" && fmt(-299).charAt(1) === "\u2212", true);
+  /* صار المبلغُ معزولاً باتّجاهٍ يساريّ ومعه رمزُ الريال: «⁦⃁ −299⁩» — فالعلامةُ
+     لصيقةُ الرقم من أوّله داخل العزل، كما كانت بعلامة LRM قبله. */
+  ok("السالبُ علامتُه في أوّله", (fmt(-299).charAt(0) === "\u200E" && fmt(-299).charAt(1) === "\u2212")
+     || /^\u2066[^\u2069]*\u2212299\u2069$/.test(fmt(-299)), true);
   ok("٣ بنود", arN(3, "بند"), "3 بنود");
   ok("١١ بنداً", arN(11, "بند"), "11 بنداً");
   ok("حسابان", arN(2, "حساب"), "حسابان");

@@ -1,0 +1,5 @@
+حالة مملوءة:
+  {"screens":9,"clicked":298,"per":{"dash":45,"rep":29,"year":19,"plan":34,"env":23,"spend":62,"accts":24,"inv":24,"set":38},"errCount":0,"errors":[]}
+
+حالة فارغة:
+  {"screens":9,"clicked":298,"per":{"dash":45,"rep":29,"year":19,"plan":34,"env":23,"spend":62,"accts":24,"inv":24,"set":38},"errCount":0,"errors":[]}

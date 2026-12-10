@@ -14,7 +14,7 @@ shaky = []
 for g in G:
     p = os.path.join(HERE, g + ".py")
     if not os.path.exists(p):
-        p = os.path.join(r"E:\Claude\budget", g + ".py")
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), g + ".py")
     if not os.path.exists(p):
         print("  ?  %-14s غائب" % g); continue
     def run_once():

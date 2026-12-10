@@ -20,9 +20,10 @@ import re
 import json
 import time
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r'E:\Claude\masrouf'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8825'
 SRC = os.environ.get('EM_SRC', 'beta/index.html')
 KEY = 'khettati_v3_beta' if 'beta' in SRC else 'khettati_v3'
@@ -50,6 +51,9 @@ TOT0 = 2000 + 900 + 400 + 700 - 100     # مجموعُ الأرصدة قبل ا�
 NEED = 1500
 
 PAGE = """<!doctype html><meta charset="utf-8"><body><script>
+/* رمزُ الريال داخل المبالغ «⁦⃁ 1,400⁩» يُردّ إلى رقمه قبل القراءة — في الحارس لا في التطبيق */
+function SAR(t){ return String(t==null?"":t).replace(/⁦[⃁﷼][  ]?(−?)([^⁦⁩]*)⁩/g,"$1$2"); }
+
 try{ localStorage.setItem(%KEY%, %SEED%); }catch(e){}
 var fr=document.createElement("iframe");
 fr.style.cssText="width:1280px;height:2600px;border:0"; fr.src="./%SRC%";
@@ -64,7 +68,7 @@ fr.onload=function(){ if(once) return; once=true;
     var out = null;
     [].slice.call(d.querySelectorAll(".ecard")).forEach(function(e){
       if(out === null && /مجموع الأرصدة/.test(e.textContent)){
-        var m = e.innerText.replace(/\\s+/g," ").match(/([\\d,]+) الرصيد/);
+        var m = SAR(e.innerText).replace(/\\s+/g," ").match(/([\\d,]+) الرصيد/);
         if(m) out = parseInt(m[1].replace(/,/g,""),10);
       }
     });

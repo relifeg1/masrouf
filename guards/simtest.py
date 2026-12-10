@@ -19,9 +19,10 @@ import re
 import json
 import time
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r'E:\Claude\masrouf'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8825'
 SRC = os.environ.get('MT_SRC', 'beta/index.html')
 KEY = 'khettati_v3_beta' if 'beta' in SRC else 'khettati_v3'
@@ -58,6 +59,9 @@ st['months'] = {CURM: {'items': [{'id': 'x1', 'c': c0['k'], 'a': 500, 't': 'صر
                        'dist': {}, 'distAt': NOW, 'setup': True}}
 
 PAGE = """<!doctype html><meta charset="utf-8"><body><script>
+/* رمزُ الريال داخل المبالغ «⁦⃁ 1,400⁩» يُردّ إلى رقمه قبل القراءة — في الحارس لا في التطبيق */
+function SAR(t){ return String(t==null?"":t).replace(/⁦[⃁﷼][  ]?(−?)([^⁦⁩]*)⁩/g,"$1$2"); }
+
 try{ localStorage.setItem(%KEY%, %SEED%); }catch(e){}
 var once=false, fr=document.createElement("iframe");
 fr.style.cssText="width:1200px;height:1500px;border:0"; fr.src="./%SRC%";
@@ -72,7 +76,7 @@ fr.onload=function(){
     var chip=(c.querySelector(".simchip")||{textContent:"-"}).textContent.trim();
     var rows=[].slice.call(c.querySelectorAll(".simr")).map(function(r){
       return (r.querySelector("b")||{textContent:""}).textContent.trim()+" "
-           + (r.querySelector("s")||{textContent:""}).textContent.trim().slice(0,60); });
+           + SAR((r.querySelector("s")||{textContent:""}).textContent).trim().slice(0,60); });
     var head=(c.querySelector(".simnum")||{textContent:""}).textContent
              .replace(/\\s+/g," ").trim();
     L.push(tag+" ["+chip+"] "+head+" ‖ "+rows.join(" ‖ "));

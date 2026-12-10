@@ -14,9 +14,10 @@ import re
 import json
 import time
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r'E:\Claude\masrouf'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8825'
 SRC = os.environ.get('EL_SRC', 'beta/index.html')
 KEY = 'khettati_v3_beta' if 'beta' in SRC else 'khettati_v3'
@@ -71,6 +72,9 @@ st['months'] = {CURM: {'items': items, 'env': env, 'dist': {}, 'distAt': NOW,
                        'setup': True, 'log': []}}
 
 PAGE = """<!doctype html><meta charset="utf-8"><body><script>
+/* رمزُ الريال داخل المبالغ «⁦⃁ 1,400⁩» يُردّ إلى رقمه قبل القراءة — في الحارس لا في التطبيق */
+function SAR(t){ return String(t==null?"":t).replace(/⁦[⃁﷼][  ]?(−?)([^⁦⁩]*)⁩/g,"$1$2"); }
+
 try{ localStorage.setItem(%KEY%, %SEED%); }catch(e){}
 var fr=document.createElement("iframe");
 fr.style.cssText="width:1280px;height:3400px;border:0"; fr.src="./%SRC%";
@@ -87,15 +91,15 @@ fr.onload=function(){ if(once) return; once=true;
     [].slice.call(d.querySelectorAll(".lgr.itr")).forEach(function(r){
       var id = r.getAttribute("data-edit");
       var nn = [].slice.call(r.querySelectorAll(".lgmv .lgn b")).map(function(b){
-        return parseFloat((b.textContent||"").replace(/[,\\s]/g,"")) || 0; });
+        return parseFloat(SAR(b.textContent||"").replace(/[,\\s]/g,"")) || 0; });
       if(id) O.steps[id] = nn;
     });
     /* والدفترُ الجديد جدولٌ: «الرصيد بعده» لكلِّ عمليّة — يُقاس به السُّلّمُ أيضاً */
     O.after = {};
     [].slice.call(d.querySelectorAll(".nx-tbl tr[data-edit]")).forEach(function(r){
       var tds = r.querySelectorAll("td");
-      var v = parseFloat(((tds[5] && tds[5].textContent) || "").replace(/[,\s‎−−]/g,""));
-      var neg = /[−−-]/.test((tds[5] && tds[5].textContent) || "");
+      var v = parseFloat(SAR((tds[5] && tds[5].textContent) || "").replace(/[,\s‎−−]/g,""));
+      var neg = /[−−-]/.test(SAR((tds[5] && tds[5].textContent) || ""));
       if(!isNaN(v)) O.after[r.getAttribute("data-edit")] = neg ? -v : v;
     });
     O.why = (function(){

@@ -15,14 +15,17 @@ import re
 import sys
 import os
 
-SRC = 'masrouf.html'
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# جذر المستودع: المجلّد فوق src — يعمل على أيّ جهاز بلا مسارٍ مكتوب
+ROOT = os.environ.get('MASROUF_ROOT', os.path.dirname(_HERE))
+SRC = os.path.join(_HERE, 'masrouf.html')
 # ── القناة ──
 # القناة التجريبية تُبنى في مجلَّدٍ ثانٍ على النطاق نفسه. والتخزين في
 # المتصفّح يتبع النطاق لا المسار — فلولا لاحقةٌ على كلّ مفتاح لكتبت
 # التجريبيةُ فوق بيانات النسخة الحيّة. والعزل يُبنى هنا لا يُترك للحذر.
 CHANNEL = os.environ.get('DIST_CHANNEL', '').strip()
-_defout = (r'E:\Claude\masrouf\index.html' if not CHANNEL
-           else os.path.join(r'E:\Claude\masrouf', CHANNEL, 'index.html'))
+_defout = (os.path.join(ROOT, 'index.html') if not CHANNEL
+           else os.path.join(ROOT, CHANNEL, 'index.html'))
 OUT = os.environ.get('DIST_OUT', _defout)
 
 PAT = re.compile(r'(<script id="app-state" type="application/json">)(.*?)(</script>)', re.S)
@@ -81,7 +84,7 @@ for word in set(FORBIDDEN):
         leaks.append('name: ' + word)
 
 if leaks:
-    io.open('_dist_leak.txt', 'w', encoding='utf-8').write('\n'.join(leaks))
+    io.open(os.path.join(_HERE,'_dist_leak.txt'), 'w', encoding='utf-8').write('\n'.join(leaks))
     sys.stderr.write('LEAK\n')
     sys.exit(1)
 
@@ -139,8 +142,7 @@ TAIL = '\n</body>\n</html>\n'
 import subprocess, hashlib
 # جذرُ المستودع لا مجلَّدُ القناة: الأخير قد لا يكون أُنشئ بعد،
 # فيرجع git بلا شيء ويصير الإصدار صفراً.
-_R = (os.path.join('E:' + os.sep, 'Claude', 'masrouf') if CHANNEL
-      else os.path.dirname(OUT))
+_R = ROOT
 
 
 def _git(*a):
@@ -165,12 +167,16 @@ try:
         BUILD = _tag
 except Exception:
     BUILD = '0'
+# رقمٌ صريح يغلب الوسم: وسومُ كلّ جهازٍ قد تختلف (مثال: 0.2-beta+76)
+if os.environ.get('DIST_BUILD'):
+    BUILD = os.environ['DIST_BUILD'].strip()
 # البصمة تبقى للتشخيص لا للعرض
 DIGEST = hashlib.sha1(out.encode('utf-8')).hexdigest()[:6]
 # مفاتيح Supabase: ملفٌّ خارج المستودع. غيابها لا يمنع البناء —
 # تُبنى نسخةٌ بلا حساب، تعمل على الجهاز وحده.
 SUPA = {}
-_cfgp = os.path.join(os.sep.join(["E:", "Claude", "budget"]), "supabase.json")
+_cfgp = os.environ.get('MASROUF_CONFIG') or os.path.join(
+    os.path.expanduser('~'), '.masrouf', 'supabase.json')
 if os.path.exists(_cfgp):
     SUPA = json.loads(io.open(_cfgp, encoding='utf-8').read())
 out = out.replace('"__SUPA_URL__"', json.dumps(SUPA.get('url', '')), 1)
@@ -232,7 +238,7 @@ swp = os.path.join(os.path.dirname(OUT) or '.', 'sw.js')
 if CHANNEL and not os.path.isfile(swp):
     # القناة تأخذ نسخةً من ملفّات الجذر: عاملُ خدمةٍ ومanifest وأيقونات
     import shutil
-    _root = r'E:\Claude\masrouf'
+    _root = ROOT
     _dir = os.path.dirname(OUT)
     if not os.path.isdir(_dir):
         os.makedirs(_dir)
@@ -328,5 +334,5 @@ lines = [
 lines.append('تنبيه — أسماء في نصوص التطبيق (أمثلة لا بيانات): ' + ' · '.join(prose)
              if prose else 'لا تطابق في النصوص.')
 lines.append('كُتب في: ' + OUT)
-io.open('_dist.txt', 'w', encoding='utf-8').write('\n'.join(lines))
+io.open(os.path.join(_HERE,'_dist.txt'), 'w', encoding='utf-8').write('\n'.join(lines))
 print('dist ok')

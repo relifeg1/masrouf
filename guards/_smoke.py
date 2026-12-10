@@ -14,9 +14,10 @@ import re
 import json
 import time
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-SRC = 'masrouf.html'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'masrouf.html')
 PAT = re.compile(r'(<script id="app-state" type="application/json">)(.*?)(</script>)', re.S)
 
 DANGER = ['wipe', 'restore', 'clearmonth', 'delcat', 'delinv', 'delacct', 'delgoal',
@@ -114,7 +115,7 @@ def run(tag, state_json):
 
 src = io.open(SRC, encoding='utf-8').read()
 full = PAT.search(src).group(2)
-dist = io.open(r'E:\Claude\masrouf\index.html', encoding='utf-8').read()
+dist = io.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'index.html'), encoding='utf-8').read()
 blank = dist.split('<script id="app-state" type="application/json">')[1].split('</script>')[0]
 
 out = ['حالة مملوءة:\n  ' + run('full', full),

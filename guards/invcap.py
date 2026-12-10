@@ -18,9 +18,10 @@ import re
 import json
 import time
 import subprocess
+import _sar  # رمز الريال داخل المبالغ يُنزع من خرج المتصفّح قبل القراءة
 
-CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r'E:\Claude\masrouf'
+CH = os.environ.get("MASROUF_CHROME", '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'http://127.0.0.1:8825'
 SRC = os.environ.get('CAP_SRC', 'beta/index.html')
 KEY = 'khettati_v3_beta' if 'beta' in SRC else 'khettati_v3'
@@ -56,6 +57,9 @@ USED = 900          # مجموعُ إيداع المحافظ
 CAP0 = 1200         # السقفُ الأوّل
 
 PAGE = """<!doctype html><meta charset="utf-8"><body><script>
+/* رمزُ الريال داخل المبالغ «⁦⃁ 1,400⁩» يُردّ إلى رقمه قبل القراءة — في الحارس لا في التطبيق */
+function SAR(t){ return String(t==null?"":t).replace(/⁦[⃁﷼][  ]?(−?)([^⁦⁩]*)⁩/g,"$1$2"); }
+
 try{ localStorage.setItem(%KEY%, %SEED%); }catch(e){}
 var fr=document.createElement("iframe");
 fr.style.cssText="width:1280px;height:2200px;border:0"; fr.src="./%SRC%";
@@ -67,7 +71,7 @@ fr.onload=function(){ if(once) return; once=true;
   function S(){ var o={}; try{ o=JSON.parse(localStorage.getItem(%KEY%)||"{}"); }catch(e){} return o; }
   /* ما تحجزه الخطةُ من الراتب — يُقرأ من صدر شاشة الخطة */
   function held(){
-    var t = d.body.innerText.replace(/\\s+/g, " ");
+    var t = SAR(d.body.innerText).replace(/\\s+/g, " ");
     var m = t.match(/مصروف ([\\d,]+)/);
     return m ? parseInt(m[1].replace(/,/g, ""), 10) : null;
   }
