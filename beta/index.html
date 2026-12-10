@@ -22,6 +22,10 @@
 </head>
 <body>
 <style id="app-style">
+/* رمز الريال السعودي U+20C1 — خط SaudiRiyal (OFL-1.1, emran-alhaddad/saudi-riyal-font) */
+@font-face{font-family:"SarSym";src:url(data:font/woff2;base64,d09GMgABAAAAAAT0AA0AAAAAC2QAAASeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP0ZGVE0cGhgGYACCZhEICocEhXcLGgABNgIkAzAEIAWHLgeBBRvVCSCOwnEvSojJ5ORhKiWep9/bPPc32mdnUaW+wXeJKlVIJCg8CIfcQWViVHSETJeZqNqErgZPp/28VaAy13pTkXvNQZv4IHCbHD9In+dyevP5Cfy7K+slmC3ybGwuLx2T18L1PKA2pnPbFCvQCdbLLSJq0N0AB31thACv29f9APD1k6ZUJ0tAD4aoQDO8bhmyFC1UI+oCuAO15AO2Q8G5MwSqDefwClCi9Be6wX9nQPsMEKAeA1AQUIMaLCGACzQCljAqQE+OwoCjcu0D6kv8/x/sl6sfkIpP/3/9/WpgdgoEQAeYoIR0QACkAlSghuJ31w3LAXyr/P+vAvSAOTCAzAK5B6CBQzRNhcGgGoYLL+dYrlnFKgu9iOcEj646uXaI2W3sJ9lTI4EetCRQAgulmH6SYMZBziQb1xBipCaQaS6l0vWRWr1q1aFDnTA52r1fr8fUTpXKWvLQ4KnSwb0+PppFHxtVC1at2uXrO9JOSIUWTzV+QWdXLT0K2uhG0jpJEiZs6WjSR9KuG9Zv1u+P2q1UujpcsT1L3dNzqhQszNevVtPHSYnHKlXoGEWtDpi6yX/duUgVJGGvzwIypcpt/Ni4Jly1atcq32n6zc+V4+ld7k6gz53h7vgOHLKN10L3KkUS7kouYUcPhGVony1zOi//ctkTdm/3kAqubk+P0MptoSFlXH1d5ZyIwuAyWX7+z+picypWzAjs1xCbVaGJLgqt5qqbqg/Y6ntEjm76aneF9Yjvano5HXrdrjSkllfHmVOk+o/IY8O89mBNc9Lbwcoe28z7DRmFzSmN4wbrT5X+B/E2SdMQn2S1PFaUu1OkJfIXKxVt+w1pFa2xjdll47yrvsvczl7/4ETotcmj56Zkzxs3b+7w0ZMNx9wX7srQ8rIsghhH+yj839cG7rwS/FVUQnWXgYUdjUP+HL5C8fybvBJ6ZQRWMKOhfsi7ZqHZEz4e3TZxMtEqXR8kGN0n/5/a9jk9IKKiFlmPtlWvYKy8rF34efCtxR9snP0uNWnu7Jj8kj9HHV1INdJDNT2jhozoFXwqYPLE+VjfWDBpsq7FUrJmU3brXPVwppI6gm8PCAjcX9RU3FdX8KtcJcczkIBc+4K9C8ZdxNPL/LtD9KcF19fLgOpBtODVPMNO+5d0/C2p2BEBPefddskgYA8Aa9mMABgKQwChUg9RkbGjprcJDW9v0SJ+QccrQRhDkk6Os7mYoEtPTCIZQk6xo9ALyCFMI3lIDtjnGFLlm9EzZJUcNNIoAAUACL10ULSMoCUYAkaUk2BRfgAnwm+QoZJMytlMKIQkH0pUBpAqdhjUMjIGGlTuklr2MTzoI92UJ23+wONVGmQ40WC8UgM5iCwsRBYopXLQcHEwXzrQIVosogW4IRrFwqmv4ZzGEQ2Em8tRFmff4c5x4kDgmpXdKAOJhsMnRWOAIg8/SVZ+YGXZ5ee18vMkZYbYopod2PHxMh22lbggxy4aiTp8UzunkRxGMUliNsQgyayTKk8k+l05RzpGmT7YjNb5FSWKKTxHRVTCPj0ISoRIUaJDEZowhCWctufXnHPwkJG/e0pZDQA=) format("woff2");font-weight:100 500;unicode-range:U+20C1,U+E900}
+@font-face{font-family:"SarSym";src:url(data:font/woff2;base64,d09GMk9UVE8AAAWoAAoAAAAADGQAAAVcAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYxyBmAAdAE2AiQDKD9sdGFnEgQGBYctByAbrAtRlCxOieyLA54Mb+RgxYeVCNNn6ibiVNV+Iu7SXN7DMXieH4d/7tNARoBxEVJoS0JXyFsoW1Moa0KaP3h17UL8Z0G+wBqkolCFS0d0cb3/9H9m67tCDa7gd/JWZq0/QJPsJM2HiFWr1tLePW+ILU35CMfCxNgIk9+uDhIpVNFAwkU4QgfkEqEjfCxJFyFEQJA608kHaOYTPEYwgogEzt+7MCg9+j+fFrH2vqj2xzh+xKofcfpHvFlZiXX+sfa3jQP2dSsOW6ke7uaC470xi5nB3UyAMN/6tK8HXiIqOC4pOSU1LTe7+EyoLja6TllRtXBaqpb1etfB2QghKyIRUSIlSng7vBVCM4PF4QnqUy9mzx63qH8GMALA+KHXAAKchaCqZ3+R9X/T3/FDL8bx5L4+sqOeQ/5kKShTh/Ce48012bmYEdGdKW1ZTQRI178DKPS07zm3iwTINywBSLqB/R2BAbxZi7VAsLxAPtouAHzuGJ8w3+AASnjUzhkAeTo6eFgHZ1Mq65uiO5LbR1TD+NN8bJvU620Yk8zmMK/2G0qac1hVc3NNZxEBkE+Jxnt0kTnLrLZ12DwLn9/vhJ/xPeum18lbDgD48nGcyRQmqo+3/eOHXpPN7in/xE6XHH+4VAK4GjJdBK1a/B+EZwCoF717sIcAWAKUKijRP9EyrX0Pr+X2ZhH/XGiehgi/3QS2JhDMPmtjok7o3cbtlrVcJfoX5PgLmFA1CDp+ItViuqSNoImt2dPrzJJOwC3sI5gXX3ib1xLwbVpiHJ+pkEnzRwD8UA5KrhwOyLRRrsfS0x3NFI8BSQ3ll0cgR+ghQDEhrhdXg9MdEpaIHNLxisDya2dFiWy0UNHEvPpWBUegl4TBX6omfTKiAIWSAoH6UKuXeIqi3ARnuJJHuk+albhwLVM/fKhbiF2gKx3ha3kgF77uJK2dXR24Ipz4coGvkPAVoLjYhNSoaKq4Ed0rXiHhmeQZnhGwBgBZiOZ5XkXkVolsdFFsUEJAUgglBieHxYIAphOx+ExNxn+9UbR9llsFeRWGlUc2UFxQfGB8CMWER4fHRFBseGxEQialIjlaeCw+Fh5RxMOAl6f7FrvF/58AtIQDxPb5sX272CC+hBoOF+1N20ZAO3JAhUgS8wIpNyjdI96bCiwEW+EsBcUHxPvEkV+sX6QvCODKAEiiJ9ELNyWFjIkjAJkOAAKEeEEkz58X/q6+Q3wi0/yQPV8bSQDkSgCBa40AwDUBAmSTAJDYjqKINgIUkwSAwMURAOTDAWK60UzXk6nW05/qx3ebflFGQ1JrfPMq+xvuQe4gDa0WJBoLalm1AavaQeSS7BSDNgkEb0YLNyCJ/Jz/vybInkQbBKE96MnSAeG+GEYqwgViut+pmkKl3VHi8RW+Us/8/0+3+P+R4LrUXeCSGeGFAPgqgb1jdlJlX6Q9Abi7s2atyJ5Pbq1GZeBMWH6zvhT299ZbDArMSYbMX5lgsUvtsEBqcAqhZsgb/9yNWU1Nom1LhHCIwpNw0aQ7EEOieLEoNjNdABEPFHkxPcWLeBVLvbtLfRBf8nQs9WOpP0sDJ9ESlDaLNYEllkTw4UIUhlvRhJQlhkCPYhG2xBHAhXgg5Mf0zPCKtn33wRuzQUBVdA4NAQRwEjWgRyPGa5XAIoAAAggggAACACGAAEAIIAAQAsjh83K3Si91KNF/uUlhXUsVkQf1dlBvDnQHmEtGtTejszIqISuPyBhOftilcytw+ut9M94gSbF6NydKLHAzJRInatEz1EUvX3dC/Xz86cw1U5dXVV7BcH91d3ErkDkY6MP2Lppo3ZLES+GNI8oAAAA=) format("woff2");font-weight:600 900;unicode-range:U+20C1,U+E900}
+
 :root{
   --fs-2xs:10px; --fs-xs:11px; --fs-sm:13px; --fs-md:15px;
   --fs-lg:17px; --fs-xl:21px; --fs-kpi:24px; --fs-display:34px;
@@ -75,22 +79,22 @@ button:active,.chip:active,.row.tap:active,.env:active,.ecard:active,.acct:activ
 html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
 body{
   background:var(--bg);color:var(--ink);
-  font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  font-family:"SarSym","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
   font-size:16px;line-height:1.7;direction:rtl;text-align:right;
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:620px;margin:0 auto;padding:0 16px 108px;width:100%}
-h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.3;text-wrap:balance}
-.mono{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.3;text-wrap:balance}
+.mono{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
 
 .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 12px}
-.brand{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.01em}
+.brand{font-family:"SarSym","Readex Pro",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.01em}
 .mnav{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);
   border-radius:99px;padding:2px;box-shadow:var(--shadow)}
 .mnav button{border:0;background:transparent;color:var(--ink-2);font-size:17px;line-height:1;
   width:32px;height:32px;border-radius:50%;cursor:pointer;font-family:inherit}
 .mnav button:hover{background:var(--card-2);color:var(--ink)}
-.mnav .lbl{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:500;padding:0 4px;min-width:72px;text-align:center}
+.mnav .lbl{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:500;padding:0 4px;min-width:72px;text-align:center}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:14px}
 .card.p{padding:16px}
@@ -102,10 +106,10 @@ h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .hero{padding:24px 24px 16px}
 .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px}
 .lab{font-size:13px;color:var(--ink-3);margin-bottom:2px}
-.big{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:34px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.big{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:34px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
 .big .r{font-size:15px;font-weight:400;color:var(--ink-3);margin-inline-start:5px}
 .side{text-align:left}
-.side .v{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;font-weight:600}
+.side .v{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;font-weight:600}
 .bar{height:10px;border-radius:99px;background:var(--track);overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
 .foot{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-top:8px;gap:12px;flex-wrap:wrap}
@@ -113,7 +117,7 @@ h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow)}
 .stat .lab{margin-bottom:4px}
-.stat .v{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;font-weight:600;line-height:1.15}
+.stat .v{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;font-weight:600;line-height:1.15}
 .stat .s{font-size:11px;color:var(--ink-3);margin-top:2px}
 
 .ledbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;
@@ -125,7 +129,7 @@ h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .ygrid.ledger td{padding:3px 4px}
 .ygrid.ledger td.now{background:var(--accent-soft)}
 .lcell{width:52px;background:transparent;border:1.5px solid transparent;border-radius:8px;
-  padding:5px 4px;color:var(--ink-2);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;
+  padding:5px 4px;color:var(--ink-2);font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;
   font-variant-numeric:tabular-nums;text-align:center;direction:ltr;outline:none;
   -moz-appearance:textfield}
 .lcell::-webkit-outer-spin-button,.lcell::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -143,7 +147,7 @@ h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .daterow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
 .daterow label{font-size:11px;color:var(--ink-3);flex:none}
 .dinp{background:var(--card-2);border:1.5px solid var(--line);border-radius:10px;
-  padding:8px 12px;color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;
+  padding:8px 12px;color:var(--ink);font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;
   outline:none;direction:ltr}
 .dinp:focus{border-color:var(--accent);background:var(--card)}
 .dhint{font-size:11px;color:var(--ink-3)}
@@ -154,11 +158,11 @@ h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;lin
   cursor:pointer;width:26px;height:26px;border-radius:10px;font-size:13px;line-height:1;
   flex:none;font-family:inherit;padding:0}
 .mstrip2 .msy:hover{border-color:var(--accent);color:var(--accent)}
-.mstrip2 .msl{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3);
+.mstrip2 .msl{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3);
   flex:none;min-width:34px;text-align:center}
 .msrow{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;
   -webkit-overflow-scrolling:touch;scrollbar-width:none}
-.msrow .ms i{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.msrow .ms i{font-style:normal;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:10px;opacity:.55;margin-inline-end:4px}
 .msrow .ms.on i{opacity:.85}
 .msrow .ms u{display:none;text-decoration:none}
@@ -207,8 +211,8 @@ h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;lin
 .track{display:block;height:6px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:6px}
 .track i{display:block;height:100%;border-radius:99px}
 .rt{display:block;text-align:left;flex:none}
-.rt .a{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;line-height:1.25}
-.rt .b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3);line-height:1.3;margin-top:1px}
+.rt .a{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;line-height:1.25}
+.rt .b{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3);line-height:1.3;margin-top:1px}
 .row.zero{opacity:.45}
 .row.tap{cursor:pointer}
 .row.tap:hover{background:var(--card-2)}
@@ -227,12 +231,12 @@ border-color:var(--accent);color:var(--accent)}
 .subrow:last-child{border-bottom:0}
 .subrow .tick{width:14px;height:14px;border-radius:4px;flex:none;opacity:.55}
 .subrow .sn{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.subrow .sv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-3)}
+.subrow .sv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-3)}
 .subadd{padding:12px 16px 12px}
 
 input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-width:100%}
 .ni{width:84px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:4px 8px;
-  color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;
+  color:var(--ink);font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;
   text-align:center;direction:ltr;outline:none}
 .ni:focus{border-color:var(--accent)}
 .ni.w{width:112px}
@@ -240,7 +244,7 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
 
 .amt-row{display:flex;gap:8px;margin-bottom:11px}
 .amt{flex:1 1 0;min-width:0;background:var(--card-2);border:1.5px solid var(--line);border-radius:16px;
-  padding:12px 16px;color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;
+  padding:12px 16px;color:var(--ink);font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;
   font-weight:600;text-align:center;direction:ltr;outline:none}
 .amt::placeholder{color:var(--ink-3);font-weight:400}
 .amt:focus{border-color:var(--accent);background:var(--card)}
@@ -298,7 +302,7 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
 .item .t{flex:1;min-width:0}
 .item .t b{font-weight:500;font-size:15px}
 .item .t s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3)}
-.item .a{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;flex:none}
+.item .a{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;flex:none}
 
 .empty{text-align:center;color:var(--ink-3);font-size:13px;padding:24px 16px;line-height:1.8}
 .empty b{display:block;color:var(--ink-2);font-weight:600;font-size:15px;margin-bottom:4px}
@@ -319,7 +323,7 @@ input,select,button,textarea{font-family:inherit;font-size:16px;min-width:0;max-
 .iosg ol{margin:0;padding-inline-start:22px;font-size:13px;color:var(--ink-2);line-height:1.8}
 .iosg li{margin-bottom:4px}
 .iosg b{color:var(--ink);font-weight:600}
-footer .vtag{opacity:.55;font-size:11px;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+footer .vtag{opacity:.55;font-size:11px;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
       letter-spacing:.2px;white-space:nowrap}
 .savebar{margin:12px 0}
 .wadd .emoface.ro{display:inline-flex;align-items:center;justify-content:center}
@@ -354,14 +358,14 @@ background:transparent;cursor:pointer;padding:0;transition:.12s}
 .schr>b{min-width:0;font-size:14px;font-weight:500;overflow:hidden;
 text-overflow:ellipsis;white-space:nowrap}
 .schr>s{text-decoration:none;font-size:11px;color:var(--ink-3);white-space:nowrap}
-.schr>i{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:12.5px;
+.schr>i{font-style:normal;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:12.5px;
 color:var(--ok);font-weight:600}
 .schr.no>i{color:var(--ink-3);font-weight:400}
 .schr>i.bad{color:var(--warn)}
 .pxr.one{grid-template-columns:minmax(0,1fr) auto}
 .pxr.one>s{min-width:0;white-space:normal}
 .wpxr{display:flex;flex-direction:column}
-.pxr>b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
+.pxr>b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .pxr>s{min-width:0;text-decoration:none;font-size:11px;color:var(--ink-3);line-height:1.7}
 .pxr.lo>b{color:var(--ok)}
 .wpx .wact{margin-top:8px}
@@ -415,7 +419,7 @@ padding:20px 14px 14px;cursor:pointer;text-align:center}
 .wbig{font-size:34px;line-height:1.1;filter:saturate(1.05)}
 .wnm3{font-size:15px;font-weight:600;max-width:100%;overflow:hidden;
 text-overflow:ellipsis;white-space:nowrap}
-.wpr{text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;
+.wpr{text-decoration:none;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;
 color:var(--ink-2);font-weight:600}
 .wchips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:2px}
 .wchip{font-size:10.5px;padding:2px 10px;border-radius:99px;background:var(--card-2);
@@ -434,14 +438,14 @@ display:flex;align-items:center;justify-content:center;font-size:17px;overflow:h
 .wtile.open .wtx{min-width:0;display:flex;flex-direction:column;gap:3px}
 .wtile.open .wnm3{font-size:15px;font-weight:600}
 .wtile.open .wchips{justify-content:flex-start;margin:0}
-.wtile.open .rt .a{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:14px}
+.wtile.open .rt .a{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:14px}
 .wtile.open .wtrack{position:absolute;inset-inline:0;bottom:0;margin:0;border-radius:0}
 .wcard.open .wbody{margin-top:0}
 .wcard.open .wcol>*{padding-top:8px}
 .wcard.open .wfoot{padding:9px 16px}
 .wfil{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .wfil .chip i{font-style:normal;margin-inline-start:6px;opacity:.6;
-font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px}
+font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px}
 .lnk{color:var(--accent);cursor:pointer}
 .wfab{position:fixed;inset-inline-end:18px;bottom:calc(88px + env(safe-area-inset-bottom));
 width:52px;height:52px;border-radius:99px;border:0;z-index:45;cursor:pointer;
@@ -488,7 +492,7 @@ border:1px solid var(--line);color:var(--ink-3)}
 .simnum b{font-weight:600}
 .simnum s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);margin-top:1px}
 .simrows{display:flex;flex-direction:column;gap:2px}
-.simr>b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
+.simr>b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .simr>s{min-width:0;text-decoration:none;font-size:11px;color:var(--ink-3);line-height:1.7}
 .simr.warn>b,.simr.cost>b{color:var(--warn)}
 .wout{}
@@ -626,7 +630,7 @@ footer{text-align:center;color:var(--ink-3);font-size:13px;padding:24px 0 0}
   .f2grid > .f2.half{grid-column:auto}
 }
 .f2 input:focus{border-color:var(--accent);background:var(--card)}
-.f2 input[type=number]{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:21px;
+.f2 input[type=number]{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:21px;
   text-align:center;direction:ltr}
 .dacts{display:flex;gap:8px;margin-top:16px}
 .dacts .act{flex:1;padding:12px;font-size:15px;text-align:center;border-radius:16px}
@@ -641,7 +645,7 @@ color:var(--ink-3);transition:.14s}
 .dmore.on>i{transform:rotate(-180deg)}
 .dmore.on{color:var(--accent);border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){ .dmore>i{transition:none} }
-.wrng{display:block;text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.wrng{display:block;text-decoration:none;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
 font-size:10.5px;color:var(--ink-3);margin-top:2px}
 .dlgfoot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
 display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
@@ -661,7 +665,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .dlist li{display:flex;justify-content:space-between;gap:12px;font-size:13px;
   padding:8px 0;border-bottom:1px dashed var(--line)}
 .dlist li:last-child{border-bottom:0}
-.dlist .dv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
+.dlist .dv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
 
 .wiz{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:16px;
   margin-bottom:14px;box-shadow:var(--shadow)}
@@ -689,7 +693,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   line-height:1;padding:0 2px;opacity:.7}
 .lchip button:hover{opacity:1}
 
-.tpill{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 8px;border-radius:99px;
+.tpill{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 8px;border-radius:99px;
   margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
 .tp-var{background:var(--card-2);color:var(--ink-3)}
 .tp-fix{background:var(--ok-soft);color:var(--ok)}
@@ -703,13 +707,13 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   border-bottom:1px solid var(--line);background:var(--card-2);font-size:13px;color:var(--ink-2)}
 .capline .fill{height:6px;border-radius:99px;background:var(--track);flex:1;min-width:70px;overflow:hidden}
 .capline .fill i{display:block;height:100%;border-radius:99px}
-.capline b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
+.capline b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
 .capwarn{color:var(--warn);font-weight:600}
 .instbox{padding:12px 16px;border-bottom:1px solid var(--line)}
 .instbox:last-child{border-bottom:0}
 .instrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline}
 .instrow .inm{font-size:15px}
-.instrow .iv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
+.instrow .iv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .instrow .ix{font-size:11px;color:var(--ink-3);display:block;margin-top:2px}
 .instbar{display:flex;gap:2px;margin-top:7px}
 .instbar i{flex:1;height:6px;border-radius:4px;background:var(--line-2);display:block}
@@ -744,12 +748,12 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   align-items:stretch;justify-content:flex-end;gap:2px}
 .spark i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--line-2)}
 .spark i.last{background:var(--accent)}
-.spark em{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:10px;
+.spark em{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:10px;
   color:var(--ink-3);text-align:center;direction:ltr}
 
 .cmp .cn{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cmp .cv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-3)}
-.cmp .cd{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left;min-width:74px}
+.cmp .cv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-3)}
+.cmp .cd{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left;min-width:74px}
 .cmp .up{color:var(--warn)}
 .cmp .dn{color:var(--ok)}
 .clsbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--track);margin:10px 0 8px}
@@ -773,7 +777,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .mini.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .f2 textarea{width:100%;background:var(--card-2);border:1.5px solid var(--line);border-radius:16px;
   padding:12px 12px;color:var(--ink);font-size:13px;outline:none;min-height:160px;
-  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;direction:ltr;text-align:left;resize:vertical}
+  font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;direction:ltr;text-align:left;resize:vertical}
 .f2 textarea:focus{border-color:var(--accent)}
 
 @media (min-width:820px){
@@ -846,10 +850,10 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .kl{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:8px}
 .ki{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;
   justify-content:center;font-size:13px;flex:none}
-.kv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:24px;font-weight:600;
+.kv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:24px;font-weight:600;
   line-height:1.15;margin-top:8px;letter-spacing:-.02em;direction:ltr}
 .kd{font-size:11px;color:var(--ink-3);margin-top:4px;line-height:1.6}
-.kd b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;direction:ltr;display:inline-block}
+.kd b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;direction:ltr;display:inline-block}
 .kd b.kup{color:var(--warn)}
 .kd b.kdn{color:var(--ok)}
 
@@ -868,7 +872,7 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .alrt .at b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
 .alrt .at s{text-decoration:none;font-size:11px;color:var(--ink-3);line-height:1.7;display:block}
-.alrt .at s b{display:inline;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-size:11px}
+.alrt .at s b{display:inline;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-size:11px}
 
 .sec:has(+ .card){background:var(--card);border:1px solid var(--line);
   border-radius:16px 16px 0 0;padding:13px 16px;margin:20px 0 0;
@@ -890,14 +894,14 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .sortbar .sbt .chip{color:var(--ink-3)}
 .sortbar .sbt .chip.on{color:var(--accent)}
 .ptab.pv{grid-template-columns:minmax(0,1fr) 58px 62px 58px 62px}
-.ptab .pp{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-3);
+.ptab .pp{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-3);
   text-align:center;line-height:1.3}
 .ptab .pp s{display:block;text-decoration:none;font-size:10px;margin-top:1px}
 .ptab .pp s.up{color:var(--warn)}
 .ptab .pp s.dn{color:var(--ok)}
 
 .wsum{font-size:13px;line-height:1.75;border-radius:10px;padding:9px 12px;margin-bottom:11px}
-.wsum b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
+.wsum b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
 .wsum.ok{background:var(--ok-soft);color:var(--ok)}
 .wsum.bad{background:var(--warn-soft);color:var(--warn)}
 
@@ -916,19 +920,19 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .ires .rq{background:var(--card);padding:11px 15px;display:block}
 .ires .rq s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);
   margin-bottom:3px}
-.ires .rq b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;
+.ires .rq b{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;
   font-weight:600;line-height:1.15;letter-spacing:-.02em;direction:ltr;text-align:right}
 .ires .rq b.dim{color:var(--ink-3);font-weight:400}
 .ires .rq b.up{color:var(--ok)}
 .ires .rq b.dn{color:var(--warn)}
-.ires .rq em{display:block;font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.ires .rq em{display:block;font-style:normal;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:11px;color:var(--ink-3);margin-top:2px;direction:ltr;text-align:right}
 .ispark{display:flex;align-items:flex-end;gap:3px;padding:12px 15px 8px;width:100%}
 .ispark .sb{flex:1 1 0;min-width:0;display:flex;flex-direction:column;
   align-items:stretch;justify-content:flex-end;gap:3px}
 .ispark i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--line-2)}
 .ispark i.last{background:var(--ok-2)}
-.ispark em{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:10px;
+.ispark em{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:10px;
   color:var(--ink-3);text-align:center;direction:ltr}
 .invclose{margin-top:0;padding-top:0;border-top:0}
 .invclose .arow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -962,15 +966,15 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
 .qinc .f{display:flex;flex-direction:column;gap:3px;flex:none}
 .qinc .f label{font-size:10px;color:var(--ink-3)}
 .qinc .qi2{width:104px;background:var(--card-2);border:1.5px solid var(--line);
-  border-radius:10px;padding:6px 10px;color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+  border-radius:10px;padding:6px 10px;color:var(--ink);font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:15px;font-weight:600;text-align:center;direction:ltr;outline:none}
 .qinc .qi2:focus{border-color:var(--accent);background:var(--card)}
 .qinc .qsum{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;
   margin-inline-start:auto}
 .qinc .qs{display:flex;flex-direction:column;gap:1px;text-align:left;
-  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:normal}
+  font-family:"SarSym","IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:normal}
 .qinc .qs s{text-decoration:none;font-size:10px;color:var(--ink-3)}
-.qinc .qs b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600}
+.qinc .qs b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600}
 .qinc .qs b.ok{color:var(--ok)}
 .qinc .qs b.bad{color:var(--warn)}
 .qinc .qs.big b{font-size:21px;letter-spacing:-.02em}
@@ -989,13 +993,13 @@ display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
   background:var(--card);border:1px solid var(--line);border-radius:16px;
   box-shadow:var(--shadow);margin-bottom:10px}
 .qbar .qp{font-size:11px;color:var(--ink-2);flex:none}
-.qbar .qp b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;color:var(--ink)}
+.qbar .qp b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;color:var(--ink)}
 .qbar .qtrack{flex:1 1 90px;min-width:70px;height:6px;border-radius:99px;
   background:var(--track);overflow:hidden}
 .qbar .qtrack i{display:block;height:100%;border-radius:99px;background:var(--ok);
   transition:width .25s}
 .qbar .qh{font-size:11px;color:var(--ink-3);flex:1 1 100%;line-height:1.6}
-.qbar .qh b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
+.qbar .qh b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 @media (min-width:820px){
   .qbar .qh{flex:0 1 auto;margin-inline-start:auto}
 }
@@ -1021,7 +1025,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .frow .fd{width:10px;height:10px;border-radius:3px}
 .frow .fn b{display:block;font-size:15px;font-weight:500}
 .frow .fn s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3)}
-.frow .fv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
+.frow .fv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
 .frow .fv s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);font-weight:400}
 
 .rbar{display:block;height:5px;border-radius:99px;background:var(--track);
@@ -1035,7 +1039,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .trow .tn b{font-size:15px;font-weight:500}
 .trow .tc{font-size:10px;padding:1px 7px;border-radius:99px;margin-inline-start:6px;
   vertical-align:middle}
-.trow .tv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
+.trow .tv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
 .trow .tv s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);font-weight:400}
 
 .clsnag{padding:12px 15px;background:var(--gold-soft);color:var(--gold);
@@ -1052,11 +1056,11 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .arow .an b{display:block;font-size:15px;font-weight:500}
 .arow .an s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3)}
 .arow .av{text-align:left}
-.arow .av b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600}
+.arow .av b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600}
 .arow .av b.up{color:var(--warn)}
 .arow .av b.dn{color:var(--ok)}
 .arow .av s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);
-  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+  font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif}
 
 .srow{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;
   padding:9px 15px;border-bottom:1px solid var(--line)}
@@ -1064,7 +1068,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .srow.tot{background:var(--card-2);font-weight:600}
 .srow .sm{font-size:11px;color:var(--ink-2);white-space:nowrap}
 .srow .sn2{font-size:11px;color:var(--ink-3)}
-.srow .sv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;text-align:left}
+.srow .sv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;text-align:left}
 .srow .sv.neg{color:var(--warn)}
 .srow .sv s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);font-weight:400}
 
@@ -1080,7 +1084,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
   justify-content:center;font-size:13px}
 .crow .cn{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crow .cn s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);
-  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+  font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif}
 .crow .cb{display:flex;gap:3px;flex:none}
 .crow .cb .chip{padding:2px 9px;font-size:11px;border-width:1px}
 
@@ -1090,11 +1094,11 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .rrow.bad{background:var(--warn-soft)}
 .rrow .rn b{display:block;font-size:15px;font-weight:600}
 .rrow .rn s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);margin-top:1px}
-.rrow .rv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
+.rrow .rv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .rrow.bad .rv{color:var(--warn)}
 .rlist{margin:8px 0 0;padding-inline-start:16px;font-size:13px;line-height:1.8}
-.rlist b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
-.rpill{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 7px;border-radius:99px;
+.rlist b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.rpill{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 7px;border-radius:99px;
   margin-inline-start:6px;white-space:nowrap;vertical-align:middle;
   background:var(--card-2);color:var(--ink-3)}
 .rpill.bad{background:var(--warn-soft);color:var(--warn);font-weight:600}
@@ -1107,14 +1111,14 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .brow .bi{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;
   justify-content:center;font-size:13px}
 .brow .bn{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.brow .bv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
+.brow .bv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600}
 .brow .bv.dim{color:var(--ink-3);font-weight:400}
 .brow .ba{color:var(--ink-3);font-size:11px;text-align:center}
-.brow .bd{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;text-align:left;color:var(--ink-3)}
+.brow .bd{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;text-align:left;color:var(--ink-3)}
 .brow .bd.up{color:var(--warn)}
 .brow .bd.dn{color:var(--ok)}
 .bsum{font-size:13px;line-height:1.7;border-radius:10px;padding:9px 12px}
-.bsum b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
+.bsum b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
 .bsum.ok{background:var(--ok-soft);color:var(--ok)}
 .bsum.warn{background:var(--gold-soft);color:var(--gold)}
 .bsum.bad{background:var(--warn-soft);color:var(--warn)}
@@ -1138,13 +1142,13 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .psteps .pstep:hover{background:var(--card-2)}
 .psteps .pstep .sn{display:block;text-decoration:none;font-size:11px;color:var(--ink-3);
   margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.psteps .pstep b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;
+.psteps .pstep b{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:21px;
   font-weight:600;line-height:1.15;letter-spacing:-.02em;direction:ltr;text-align:right}
 .psteps .pstep em{display:block;font-style:normal;font-size:11px;color:var(--ink-2);
   margin-top:3px}
 .psteps .pstep .ss{display:block;font-style:normal;font-size:10px;color:var(--ink-3);
   margin-top:1px}
-.psteps .pstep .sn i{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.psteps .pstep .sn i{font-style:normal;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   color:var(--ink-3);margin-inline-end:5px;font-size:10px}
 .psteps .pstep.l-inc b{color:var(--ink)}
 .psteps .pstep.l-duty b{color:var(--ink-2)}
@@ -1183,7 +1187,7 @@ color:var(--gold);font-variant-numeric:tabular-nums;cursor:help}
 .setnav .snv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   width:100%;text-align:right;border:0;background:transparent;color:var(--ink-2);
   font-family:inherit;font-size:13px;padding:9px 12px;border-radius:10px;cursor:pointer}
-.setnav .snv s{text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.setnav .snv s{text-decoration:none;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:11px;color:var(--ink-3);flex:none}
 .setnav .snv:hover{background:var(--card-2);color:var(--ink)}
 .setnav .snv.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
@@ -1226,7 +1230,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
   .navbrand .nbm{width:28px;height:28px;border-radius:9px;background:var(--accent);
     color:#fff;display:flex;align-items:center;justify-content:center;
     font-size:15px;flex:none}
-  .navbrand b{font-family:"Readex Pro",sans-serif;font-size:15px;font-weight:700;
+  .navbrand b{font-family:"SarSym","Readex Pro",sans-serif;font-size:15px;font-weight:700;
     letter-spacing:-.01em;color:var(--ink);display:block}
   .navbrand .nbt{display:flex;flex-direction:column;gap:1px;min-width:0}
   .navbrand .beta{display:inline-flex;align-items:center;gap:4px;
@@ -1315,12 +1319,12 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
   border-bottom:1px solid var(--line);background:var(--card-2)}
 .bankhead .bn{flex:1;min-width:0;font-size:15px;font-weight:600;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
-.bankhead .bv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600}
+.bankhead .bv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600}
 .bankhead .bc{font-size:11px;color:var(--ink-3)}
 .acct{padding-inline-start:24px;cursor:pointer}
 .acct:hover{background:var(--card-2)}
 .acct .an{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acct .av{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
+.acct .av{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
 .tagline{display:flex;align-items:center;gap:4px;margin-top:3px;flex-wrap:wrap}
 .tag{font-size:10px;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .tag.ops{background:var(--card-2);color:var(--ink-3)}
@@ -1332,7 +1336,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .dbar{display:block;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
 .dbar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
 .dtx{display:block;font-size:11px;color:var(--ink-3);margin-top:5px}
-.dtx b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
+.dtx b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .dtx b.rem{color:var(--warn)}
 .apanel{background:var(--card-2);border-bottom:1px solid var(--line);padding:8px 16px 12px}
 .apanel .lab{margin-bottom:6px}
@@ -1344,23 +1348,23 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .ahint{font-size:10px;color:var(--ink-3);padding:0 0 4px;line-height:1.6}
 .salpill{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--ok-soft);
   color:var(--ok);font-weight:600;white-space:nowrap}
-.spentpill{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--warn)}
+.spentpill{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--warn)}
 .abtns{display:flex;gap:4px;flex-wrap:wrap;margin-top:9px}
 .srcpick{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
 .srcpick .lab{margin-bottom:6px}
-.itemacct{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 4px;
+.itemacct{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 4px;
   border-radius:99px;background:var(--card-2);color:var(--ink-3);margin-inline-start:6px}
 
 .yrow{display:grid;grid-template-columns:64px minmax(0,1fr) 78px;gap:12px;align-items:center;
   padding:8px 16px;border-bottom:1px solid var(--line)}
 .yrow:last-child{border-bottom:0}
 .yrow.now{background:var(--accent-soft)}
-.yrow .ym{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-2)}
+.yrow .ym{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;color:var(--ink-2)}
 .yrow.now .ym{color:var(--accent);font-weight:600}
 .ybars{display:flex;flex-direction:column;gap:2px}
 .ybar{height:7px;border-radius:99px;background:var(--track);overflow:hidden;display:block}
 .ybar i{display:block;height:100%;border-radius:99px}
-.yrow .ys{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;text-align:left}
+.yrow .ys{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;text-align:left}
 .yrow .ys s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);font-weight:400}
 .yrow.empty{opacity:.4}
 .ylegend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;font-size:11px;
@@ -1379,7 +1383,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
   font-size:13px}
 .ygrid thead .cn{background:var(--card-2);z-index:3}
 .ygrid tbody tr:hover .cn{background:var(--card-2)}
-.ygrid .v{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+.ygrid .v{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
 .ygrid .z{color:var(--ink-3);opacity:.4}
 .ygrid .tot{font-weight:600;background:var(--card-2)}
 .ygrid tfoot td{font-weight:600;background:var(--card-2);border-bottom:0}
@@ -1388,10 +1392,10 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
   border-bottom:1px solid var(--line)}
 .tl{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .tl:last-child{border-bottom:0}
-.tl .tm{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3);
+.tl .tm{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3);
   flex:none;min-width:62px}
 .tl .tn{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tl .tv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--warn)}
+.tl .tv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--warn)}
 
 .ptab{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px 60px;gap:4px;
   align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
@@ -1410,7 +1414,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .ptab .ptrack{display:block;height:3px;border-radius:99px;background:var(--track);
   overflow:hidden;margin-top:4px}
 .ptab .ptrack i{display:block;height:100%;border-radius:99px}
-.ptab .pv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;text-align:center;
+.ptab .pv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;text-align:center;
   font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .ptab .pv.plan{font-weight:600;color:var(--ink)}
 .ptab .pv.neg{color:var(--warn);font-weight:600}
@@ -1422,7 +1426,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .ptab.zero .pnm b{color:var(--ink-3);font-weight:400}
 .carrybtn{border:0;background:var(--ok-soft);color:var(--ok);border-radius:99px;
   font-size:10px;padding:2px 8px;cursor:pointer;margin-inline-start:5px;
-  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
+  font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
 .carrybtn.neg{background:var(--warn-soft);color:var(--warn)}
 .carrybtn:hover{filter:brightness(1.15)}
 .sortbar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px 12px;
@@ -1450,7 +1454,7 @@ color:var(--ink-3);cursor:pointer;font-size:11px;flex:none}
 .fitbar.down .ft b{color:var(--warn)}
 .fitbar.up .ft b{color:var(--ok)}
 .fitbar .ft s{text-decoration:none;font-size:13px;color:var(--ink-2);display:block;margin-top:3px}
-.fitbar .ft s b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;display:inline;font-size:13px;color:var(--ink)}
+.fitbar .ft s b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;display:inline;font-size:13px;color:var(--ink)}
 .fitbar .fh{font-size:11px;color:var(--ink-3);margin-top:10px;line-height:1.75}
 .fitbar .fh b{color:var(--ink-2);font-weight:600}
 .hintnote.gcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
@@ -1478,7 +1482,7 @@ padding:3px 6px;transition:background .14s}
 .qtab .qt.has:hover .qsx{border-color:var(--accent);color:var(--accent);
 background:var(--accent-soft)}
 .qtab .qsx{gap:5px;padding:3px 7px 3px 5px}
-.qtab .qsx>em{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.qtab .qsx>em{font-style:normal;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
 font-size:10px;opacity:.75}
 .qtab .qsx.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 .qtab .qsx.on>i{transform:rotate(-180deg)}
@@ -1497,18 +1501,18 @@ animation:qsubIn .18s ease-out both}
 
 .lgr{grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px}
 .lgr .sub{white-space:normal;line-height:1.7}
-.lgr .sub em{font-style:normal;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.lgr .sub em{font-style:normal;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
 color:var(--ink-2);font-size:11px}
 .lgmv{display:flex;align-items:center;gap:7px}
 .lgn{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:56px;
 padding:4px 9px;border-radius:9px;background:var(--card-2)}
 .lgn>s{text-decoration:none;font-size:9.5px;color:var(--ink-3)}
-.lgn>b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:14px;font-weight:600;
+.lgn>b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:14px;font-weight:600;
 color:var(--ink-3);font-variant-numeric:tabular-nums;direction:ltr}
 .lgn.to{background:var(--accent-soft)}
 .lgn.to>b{color:var(--ink)}
 .lgmv>i{font-style:normal;color:var(--ink-3);font-size:12px}
-.subh .ds{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10.5px;color:var(--ink-3)}
+.subh .ds{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10.5px;color:var(--ink-3)}
 .lfil{margin-bottom:10px}
 .lgn.out{background:var(--warn-soft)}
 .lgn.out>b{color:var(--warn)}
@@ -1557,12 +1561,12 @@ color:var(--gold);white-space:nowrap}
 .qtab .qt b{font-size:13px;font-weight:500;display:block;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
 .qtab .qt s{text-decoration:none;font-size:10px;color:var(--ink-3);display:block}
-.qtab .qv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;text-align:center;
+.qtab .qv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;text-align:center;
   color:var(--ink-2);font-variant-numeric:tabular-nums}
 .qtab .qv.neg{color:var(--warn);font-weight:600}
 .qtab .qv.dim{opacity:.35}
 .qtab input.qin{width:100%;background:var(--card-2);border:1.5px solid var(--line);
-  border-radius:10px;padding:8px 4px;color:var(--ink);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+  border-radius:10px;padding:8px 4px;color:var(--ink);font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:15px;font-weight:600;text-align:center;direction:ltr;outline:none}
 .qtab input.qin:focus{border-color:var(--accent);background:var(--card)}
 .qtab input.qin.has{border-color:var(--ok);color:var(--ok)}
@@ -1575,24 +1579,24 @@ color:var(--gold);white-space:nowrap}
 .own .od{width:9px;height:9px;border-radius:4px;flex:none}
 .own .on{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .own .os{font-size:11px;color:var(--ink-3);display:block}
-.own .ov{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
+.own .ov{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left}
 .own .ov.neg{color:var(--warn)}
 .mstrip{display:grid;grid-template-columns:56px minmax(0,1fr) 66px;gap:12px;align-items:center;
   padding:8px 16px;border-bottom:1px solid var(--line)}
 .mstrip:last-of-type{border-bottom:1px solid var(--line)}
 .mstrip.now{background:var(--accent-soft)}
-.mstrip .mm{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3)}
+.mstrip .mm{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;color:var(--ink-3)}
 .mstrip.now .mm{color:var(--accent);font-weight:600}
 .mstrip .mb{display:flex;flex-direction:column;gap:2px}
 .mstrip .mbar{display:block;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
 .mstrip .mbar i{display:block;height:100%;border-radius:99px}
-.mstrip .mv2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;text-align:left}
+.mstrip .mv2{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;text-align:left}
 .mstrip .mv2 s{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);font-weight:400}
 .invpath{padding:16px 16px}
 .invpath .ip{display:flex;justify-content:space-between;gap:12px;font-size:13px;
   padding:8px 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
 .invpath .ip:last-of-type{border-bottom:0}
-.invpath .ip b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
+.invpath .ip b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
 .invpath .ip b.up{color:var(--ok)}
 .invpath .ip b.dn{color:var(--warn)}
 
@@ -1602,7 +1606,7 @@ color:var(--gold);white-space:nowrap}
 .proof .pk{font-size:10px;font-weight:700;color:var(--ok);flex:none}
 .proof.bad .pk{color:var(--warn)}
 .proof .pt{font-size:11px;color:var(--ink-2);line-height:1.7}
-.proof .pt b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
+.proof .pt b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
 .proof .pt b.g{color:var(--warn)}
 
 .lgw{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
@@ -1613,8 +1617,8 @@ color:var(--gold);white-space:nowrap}
 .lg .lk.ok{background:var(--ok-soft);color:var(--ok)}
 .lg .lk.warn{background:var(--warn-soft);color:var(--warn)}
 .lg .lt{font-size:11px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lg .ld{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;color:var(--ink-3);direction:ltr}
-.lg .la{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;direction:ltr}
+.lg .ld{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;color:var(--ink-3);direction:ltr}
+.lg .la{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;direction:ltr}
 .lg .la.ok{color:var(--ok)}
 .lg .la.warn{color:var(--warn)}
 
@@ -1633,21 +1637,21 @@ border:1px solid var(--line);border-radius:16px;gap:8px;justify-content:center}
 .vb{flex:1 1 0;max-width:64px;min-width:0;display:flex;flex-direction:column;
 justify-content:flex-end;align-items:stretch;gap:0}
 .vb i{display:block;width:100%}
-.vb .vn{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10.5px;
+.vb .vn{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10.5px;
 font-weight:600;text-align:center;margin-bottom:4px;color:var(--ok)}
 .vb.neg .vn{color:var(--warn)}
 .vb i.gap.up{background:var(--ok);border-radius:4px 4px 0 0}
 .vb i.gap.dn{background:var(--warn);border-radius:4px 4px 0 0;opacity:.85}
-.vb em{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:10px;
+.vb em{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-style:normal;font-size:10px;
 color:var(--ink-3);text-align:center;margin-top:5px;direction:ltr}
 .vslg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11px;
 color:var(--ink-3)}
-.vslg b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
+.vslg b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .zrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;
 align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
 .zrow:last-of-type{border-bottom:0}
 .zrow .zl{font-size:13px;color:var(--ink-2)}
-.zrow .zv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:600;
+.zrow .zv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:600;
 text-align:left}
 .zrow.big .zv{font-size:25px}
 .zrow .zv.ok{color:var(--ok)}
@@ -1663,8 +1667,8 @@ background:var(--card-2);margin-top:6px}
 color:var(--ink-2)}
 .alleg i{display:inline-block;width:10px;height:10px;border-radius:3px;
 margin-inline-end:5px;vertical-align:middle}
-.alleg b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
-.alleg s{text-decoration:none;color:var(--ink-3);font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.alleg b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
+.alleg s{text-decoration:none;color:var(--ink-3);font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif}
 .ygrid .tsub{display:block;text-decoration:none;font-size:10px;color:var(--ink-3);
 margin-top:2px}
 .itogs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -1702,7 +1706,7 @@ opacity:.45}
   text-overflow:ellipsis;white-space:nowrap}
 .ihead .it s{text-decoration:none;font-size:11px;color:var(--ink-3);display:block;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ihead .iv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600}
+.ihead .iv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600}
 .ibody{padding:12px 16px 16px}
 .ibody .lab{margin-bottom:6px}
 .iedit{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
@@ -1711,14 +1715,14 @@ opacity:.45}
   padding-top:12px;border-top:1px solid var(--line)}
 .perf .pf{display:block;min-width:0}
 .perf .pf s{display:block;text-decoration:none;font-size:11px;color:var(--ink-3)}
-.perf .pf b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;
+.perf .pf b{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;
   font-weight:600;line-height:1.25;direction:ltr}
 .perf .pf b.up{color:var(--ok)}
 .perf .pf b.dn{color:var(--warn)}
 .perf .pf em{font-style:normal;font-size:10px;color:var(--ink-3)}
 .invclose{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .invclose .calc{font-size:11px;color:var(--ink-3);margin-top:8px;line-height:1.7}
-.invclose .calc b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
+.invclose .calc b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .invclose .calc b.up{color:var(--ok)}
 .invclose .calc b.dn{color:var(--warn)}
 .invclose .calc .sep{opacity:.4}
@@ -1729,7 +1733,7 @@ opacity:.45}
 .env:hover{background:var(--card-2)}
 .env .en{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .env .es{font-size:11px;color:var(--ink-3);display:block}
-.env .ev{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left;
+.env .ev{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;text-align:left;
   min-width:56px}
 .env .track{margin-top:5px}
 .env .carry{font-size:10px;padding:2px 4px}
@@ -1738,7 +1742,7 @@ opacity:.45}
   display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .envhead b{font-size:13px;color:var(--ink-2);font-weight:600}
 .envhead s{text-decoration:none;font-size:10px;color:var(--ink-3)}
-.envhead .t{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--ink)}
+.envhead .t{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--ink)}
 
 .freefree{color:var(--ok)}
 .anhead{padding:18px 20px 16px;border-inline-start:3px solid var(--warn)}
@@ -1818,12 +1822,12 @@ padding:10px 15px;border-top:1px solid var(--line)}
   text-overflow:ellipsis;white-space:nowrap}
 .ecard .etx s{text-decoration:none;font-size:11px;color:var(--ink-3);display:block;margin-top:1px}
 .ecard .eamt{text-align:left}
-.ecard .eamt b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600}
-.ecard .eamt s{display:block;text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.ecard .eamt b{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600}
+.ecard .eamt s{display:block;text-decoration:none;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:10px;color:var(--ink-3)}
 .ecard .eamt b.pos{color:var(--ok)}
 .ecard .eamt b.neg{color:var(--warn)}
-.chg{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 8px;border-radius:99px;
+.chg{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;padding:2px 8px;border-radius:99px;
   margin-inline-start:6px;white-space:nowrap}
 .chg.up{background:var(--warn-soft);color:var(--warn)}
 .chg.dn{background:var(--ok-soft);color:var(--ok)}
@@ -1844,7 +1848,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
 
 .nxv{display:block}
 .nxv .card{border:0;box-shadow:0 0 0 1px var(--line),var(--shadow);border-radius:14px;padding:14px 16px;margin:0}
-.nxv h2,.nxv .card h2{font-size:16px !important;line-height:1.3;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:16px;font-weight:600}
+.nxv h2,.nxv .card h2{font-size:16px !important;line-height:1.3;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:16px;font-weight:600}
 .nxv h3{font-size:14px;display:flex;justify-content:space-between;margin:14px 0 2px;color:var(--ink-3);font-weight:600}
 .nxv .hint{font-size:13px;color:var(--ink-3)}
 .nxv .num{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1854,7 +1858,7 @@ padding:10px 15px;border-top:1px solid var(--line)}
 .nx-k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .nx-kp .l{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--ink-3);font-size:13px}
 .nx-kp .v{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px}
-.nx-big{font:700 26px/1.1 "Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:block}
+.nx-big{font:700 26px/1.1 "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:block}
 .nx-spk{display:flex;gap:3px;align-items:flex-end;height:28px;width:56px}
 .nx-spk i{flex:1;border-radius:2px}
 .nx-t3{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);align-items:start}
@@ -1934,6 +1938,7 @@ select.nx-in{flex:none;font-size:14px}
 
 .nx-seg{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0 8px}
 .nx-seg i{display:block;height:100%}
+.curs{font-size:.62em;font-weight:500;margin-inline-start:.22em;opacity:.7;letter-spacing:0}
 .nx-segbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0 12px}
 .nx-segbar i{display:block;height:100%;min-width:4px}
 .nx-t2m.nxtop{align-items:stretch}
@@ -1967,7 +1972,7 @@ select.nx-in{flex:none;font-size:14px}
 .accwal .acc.big .acc-b{font-size:28px}
 .acccols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:4px 16px 0;align-items:start}
 .acccol{background:var(--card-2);border-radius:12px;padding:10px}
-.acccol h4{margin:0;font:600 13px "Readex Pro",sans-serif;display:flex;align-items:center;gap:6px}
+.acccol h4{margin:0;font:600 13px "SarSym","Readex Pro",sans-serif;display:flex;align-items:center;gap:6px}
 .acccol h4 i{width:8px;height:8px;border-radius:50%;background:#2A2D33}
 .acccol.inv h4 i{background:#1F8A4C}.acccol.emg h4 i{background:#2F6BFF}.acccol.dbt h4 i{background:#D9443D}
 .acctot{font-size:18px;font-weight:600;margin:2px 0 4px}
@@ -2015,11 +2020,11 @@ select.nx-in{flex:none;font-size:14px}
 @media (prefers-reduced-motion:reduce){ .nx-drawer{animation:none} }
 .nx-gh{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px 60px;gap:4px;align-items:center;
   padding:9px 15px;background:var(--card-2);border-bottom:1px solid var(--line);
-  font:600 12.5px "Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2,var(--ink))}
+  font:600 12.5px "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2,var(--ink))}
 .nx-gh span:not(:first-child){text-align:end;font-variant-numeric:tabular-nums}
 .nx-gh .neg{color:var(--warn)}
 @media (min-width:1180px){.nx-gh{grid-template-columns:minmax(0,1fr) 92px 92px 96px}}
-.v-plan .ptab.head{font:600 11.5px "Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.v-plan .ptab.head{font:600 11.5px "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   letter-spacing:0;color:var(--muted);background:var(--card)}
 .v-plan .ptab.tap{transition:background .12s}
 .v-plan .ptab.tap:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
@@ -2045,19 +2050,19 @@ select.nx-in{flex:none;font-size:14px}
   .mstrip2 button,.mstrip2 .mpill{min-height:34px}
 }
 .nx-seg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--card-2);margin-bottom:10px}
-.nx-seg button,.dlg .nx-seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:30px;padding:6px 14px;border-radius:8px;font:600 13px "IBM Plex Sans Arabic",sans-serif;color:var(--muted)}
+.nx-seg button,.dlg .nx-seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:30px;padding:6px 14px;border-radius:8px;font:600 13px "SarSym","IBM Plex Sans Arabic",sans-serif;color:var(--muted)}
 .nx-seg button.on,.dlg .nx-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .qac .qan{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
-.qac .qan small{font:500 11px "Readex Pro",sans-serif;color:var(--muted)}
+.qac .qan small{font:500 11px "SarSym","Readex Pro",sans-serif;color:var(--muted)}
 .qac .qan small.neg{color:var(--warn)}
 .qac.on .qan small{color:inherit;opacity:.85}
 .qasubs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 .qasubs .sl{font-size:12px;color:var(--muted);margin-inline-end:4px}
 .qasubs .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .wiz.rit .rith{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.wiz.rit .rith h3{margin:0;font:700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.wiz.rit .rith h3{margin:0;font:700 16px "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif}
 .wiz.rit .rits{font-size:12.5px;color:var(--muted)}
-.wiz.rit .rith .nx-dn b{font:600 12px "Readex Pro",sans-serif}
+.wiz.rit .rith .nx-dn b{font:600 12px "SarSym","Readex Pro",sans-serif}
 .wiz.rit .ritgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
 @media (max-width:859px){.wiz.rit .ritgrid{grid-template-columns:minmax(0,1fr)}}
 .wiz.rit .ritsteps{display:flex;flex-direction:column;gap:2px;margin:0;flex-wrap:nowrap}
@@ -2091,24 +2096,24 @@ select.nx-in{flex:none;font-size:14px}
   color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .ptab .nxmv:hover{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .kpi{border:0;border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:14px 16px}
-.kpi .kl{font:500 12.5px "IBM Plex Sans Arabic",sans-serif;color:var(--muted)}
+.kpi .kl{font:500 12.5px "SarSym","IBM Plex Sans Arabic",sans-serif;color:var(--muted)}
 .kpi .ki{border-radius:8px}
-.kpi .kv{font:700 24px/1.15 "Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em;margin-top:6px}
+.kpi .kv{font:700 24px/1.15 "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em;margin-top:6px}
 .kpi .kd{font-size:12px;color:var(--muted)}
 .v-wish .card,.v-inv .card,.v-year .card,.v-accts .card,.v-env .card{border-radius:14px}
-.v-wish .sec h2,.v-inv .sec h2,.v-year .sec h2,.v-env .sec h2{font:700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif}
-.v-year table th,.v-inv .ptab.head span,.v-year .yrow.head{font:600 11.5px "Readex Pro",sans-serif;color:var(--muted)}
+.v-wish .sec h2,.v-inv .sec h2,.v-year .sec h2,.v-env .sec h2{font:700 16px "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.v-year table th,.v-inv .ptab.head span,.v-year .yrow.head{font:600 11.5px "SarSym","Readex Pro",sans-serif;color:var(--muted)}
 .v-year td,.v-year .num,.v-inv .pv,.v-wish .num{font-variant-numeric:tabular-nums}
 .wfab{background:var(--accent);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 45%,transparent)}
 .subtabs [role="tab"][aria-selected="true"],.subtabs button.on{color:var(--accent)}
 .wsched{padding:14px 16px;margin-bottom:14px}
-.wsched h2,.zk2 h2,.ytab h2{font:700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0}
+.wsched h2,.zk2 h2,.ytab h2{font:700 16px "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0}
 .wsched .wsr{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .wsched .wsr:first-of-type{border-top:0}
 .wsched .wsr .f1{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .wsched .wsr1{display:flex;justify-content:space-between;gap:8px}
 .wsched .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;
-  background:var(--card-2);font:600 12px "Readex Pro",sans-serif;color:var(--muted)}
+  background:var(--card-2);font:600 12px "SarSym","Readex Pro",sans-serif;color:var(--muted)}
 .wsched .hint{font-size:12px}
 .zk2{display:grid;gap:14px;margin-bottom:14px}
 @media (min-width:860px){.zk2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
@@ -2117,7 +2122,7 @@ select.nx-in{flex:none;font-size:14px}
 .zk2 .zpr input{width:20px;height:20px;accent-color:var(--accent)}
 .zk2 .zpr .f1{flex:1}
 .zk2 .zbig .zgrid{grid-template-columns:1fr}
-.zk2 .zbig .zrow.big .zv{font:700 34px "Readex Pro",sans-serif;color:var(--accent)}
+.zk2 .zbig .zrow.big .zv{font:700 34px "SarSym","Readex Pro",sans-serif;color:var(--accent)}
 .nx-k4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
 @media (min-width:860px){.nx-k4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ytab{padding:12px 14px;margin-bottom:14px}
@@ -2161,7 +2166,7 @@ select.nx-in{flex:none;font-size:14px}
   border-bottom:1px solid var(--line)}
 .eled th:first-child{text-align:right}
 .eled td{padding:8px 4px;text-align:center;border-bottom:1px dashed var(--line);
-  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+  font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
 .eled td:first-child{text-align:right;color:var(--ink-3);font-size:11px}
 .eled tr:last-child td{border-bottom:0}
 .eled td.bal{font-weight:600;color:var(--ink)}
@@ -2170,7 +2175,7 @@ select.nx-in{flex:none;font-size:14px}
 .eacct{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;
   border-top:1px dashed var(--line);font-size:13px;color:var(--ink-3)}
 .eacct b{color:var(--ink-2);font-weight:600}
-.eacct .bal2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ok);font-weight:600}
+.eacct .bal2{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ok);font-weight:600}
 .esum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;padding-top:12px;
   border-top:1px solid var(--line)}
 .esum div{text-align:center}
@@ -2181,7 +2186,7 @@ select.nx-in{flex:none;font-size:14px}
 .gmode.full{background:var(--ok);color:#fff;font-weight:600}
 .gcalc{font-size:11px;color:var(--ink-3);margin-top:7px;padding-top:8px;
   border-top:1px dashed var(--line);line-height:1.7}
-.gcalc b{color:var(--ink-2);font-weight:600;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.gcalc b{color:var(--ink-2);font-weight:600;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif}
 .grow{cursor:pointer}
 .grow:hover{background:var(--card-2)}
 .grow.done{background:var(--ok-soft)}
@@ -2191,12 +2196,12 @@ select.nx-in{flex:none;font-size:14px}
   text-overflow:ellipsis;white-space:nowrap}
 .grow .gtx s{text-decoration:none;font-size:11px;color:var(--ink-3);display:block;margin-top:1px}
 .grow .gamt{text-align:left}
-.grow .gamt b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600}
+.grow .gamt b{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600}
 .grow .gamt b.neg{color:var(--warn)}
-.grow .gamt s{display:block;text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.grow .gamt s{display:block;text-decoration:none;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:10px;color:var(--ink-3)}
 .gpanel{background:var(--card-2);border-bottom:1px solid var(--line);padding:12px 16px 16px}
-.esum .sv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600;display:block;margin-top:2px}
+.esum .sv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600;display:block;margin-top:2px}
 .env .ev.neg{color:var(--warn)}
 .env .ev.pos{color:var(--ok)}
 .trail{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
@@ -2204,8 +2209,8 @@ select.nx-in{flex:none;font-size:14px}
   border-bottom:1px dashed var(--line);align-items:center}
 .trail li:last-child{border-bottom:0}
 .trail li.hd{color:var(--ink-3);font-size:10px;border-bottom:1px solid var(--line)}
-.trail .m{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-3);font-size:11px}
-.trail .n{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;text-align:center;
+.trail .m{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-3);font-size:11px}
+.trail .n{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;text-align:center;
   font-variant-numeric:tabular-nums}
 .trail .n.up{color:var(--ok)}
 .trail .n.dn{color:var(--warn)}
@@ -2219,7 +2224,7 @@ select.nx-in{flex:none;font-size:14px}
   padding-top:12px;border-top:1px solid var(--line)}
 .netrow div{text-align:center}
 .netrow .nl{font-size:11px;color:var(--ink-3);display:block}
-.netrow .nv{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600;display:block;margin-top:2px}
+.netrow .nv{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:600;display:block;margin-top:2px}
 .kindtag{font-size:10px;padding:2px 8px;border-radius:99px;background:var(--card-2);
   color:var(--ink-3);border:1px solid var(--line);white-space:nowrap}
 .acct.debt .av{color:var(--warn)}
@@ -2228,7 +2233,7 @@ select.nx-in{flex:none;font-size:14px}
 .distcard .dl:last-of-type{border-bottom:1px solid var(--line)}
 .distcard .dl .dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .distcard .dl .dn s{text-decoration:none;display:block;font-size:11px;color:var(--ink-3)}
-.distcard .dl .da{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
+.distcard .dl .da{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
 .distcard .dl .mark{font-size:15px;text-align:center}
 .distcard .dl.ok{background:var(--ok-soft)}
 .distcard .dl.ok .mark{color:var(--ok)}
@@ -2245,7 +2250,7 @@ select.nx-in{flex:none;font-size:14px}
 .atools .mini.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .agroup{padding:8px 16px 8px;font-size:11px;color:var(--ink-3);background:var(--card-2);
   border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.agroup b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
+.agroup b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .acct.pinned .an::before{content:"\1F4CC";font-size:10px;margin-inline-end:5px}
 .acct.arch{opacity:.55}
 .nores{padding:24px 16px;text-align:center;color:var(--ink-3);font-size:13px}
@@ -2253,27 +2258,27 @@ select.nx-in{flex:none;font-size:14px}
 .wspark .spark i{background:var(--ok)}
 .wspark .spark i.last{background:var(--accent)}
 .wspark .spark i.neg{background:var(--warn)}
-.wspark .foot b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
+.wspark .foot b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink-2);font-weight:600}
 .rec{padding:12px 16px 16px}
 .recrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;
   padding:8px 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
 .recrow:last-of-type{border-bottom:0}
-.recrow b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
+.recrow b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;color:var(--ink)}
 .recrow.sum{border-top:1px solid var(--line);border-bottom:0;margin-top:4px;padding-top:12px}
 .recrow.sum span{font-weight:600;color:var(--ink)}
 .gapbox{border-radius:16px;padding:12px 16px;margin-top:12px;font-size:13px;line-height:1.7}
 .gapbox.ok{background:var(--ok-soft);color:var(--ok)}
 .gapbox.bad{background:var(--warn-soft);color:var(--warn)}
 .gapbox.up{background:var(--gold-soft);color:var(--gold)}
-.gapbox b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:700}
+.gapbox b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:700}
 .snapnote{padding:16px 16px;font-size:13px;color:var(--ink-3);line-height:1.8;text-align:center}
 .logrow{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line)}
 .logrow:last-child{border-bottom:0}
 .logrow .lk{width:6px;height:6px;border-radius:50%;flex:none}
 .logrow .lt{flex:1;min-width:0;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.logrow .la{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
-.logrow .ld{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;color:var(--ink-3)}
-.derived{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;color:var(--ok);
+.logrow .la{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
+.logrow .ld{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:10px;color:var(--ink-3)}
+.derived{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:600;color:var(--ok);
   background:var(--ok-soft);border-radius:10px;padding:4px 12px;text-align:center;display:block}
 
 @media (min-width:1180px){
@@ -2461,11 +2466,11 @@ select.nx-in{flex:none;font-size:14px}
   border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink-3);
   font:inherit;font-size:12px;cursor:pointer}
 .kbhint:hover{color:var(--ink);border-color:var(--ink-3)}
-.kbhint s{text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.kbhint s{text-decoration:none;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:11px}
 .kbl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .kbl li{display:flex;align-items:center;gap:12px;font-size:14px}
-.kbl .kk{min-width:64px;text-align:center;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+.kbl .kk{min-width:64px;text-align:center;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;
   font-size:13px;padding:3px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;
   background:var(--card-2);color:var(--ink)}
 .trail li{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
@@ -2474,13 +2479,13 @@ select.nx-in{flex:none;font-size:14px}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 20px 16px;min-width:0}
 .hero .hlab{font-size:13px;color:var(--ink-2)}
-.hero .hbig{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:44px;font-weight:600;
+.hero .hbig{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:44px;font-weight:600;
   letter-spacing:-.03em;line-height:1.1;margin-top:6px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
-.hero .hbig small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;font-weight:500;color:var(--ink-3);
+.hero .hbig small{font-family:"SarSym","IBM Plex Sans Arabic",sans-serif;font-size:14px;font-weight:500;color:var(--ink-3);
   margin-inline-start:8px;letter-spacing:0}
 .hero .hbig.neg{color:var(--warn)}
 .hero .hsub{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.6}
-.hero .hsub b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-weight:600}
+.hero .hsub b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-weight:600}
 .hero .hbar{position:relative;height:10px;border-radius:99px;background:var(--card-2);margin-top:16px;overflow:visible}
 .hero .hfill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:var(--accent)}
 .hero .hmark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px;
@@ -2508,7 +2513,7 @@ select.nx-in{flex:none;font-size:14px}
   border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .hero .hs{background:var(--card);padding:11px 14px;min-width:0}
 .hero .hs span{display:block;font-size:12px;color:var(--ink-3)}
-.hero .hs b{display:block;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:600;
+.hero .hs b{display:block;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:600;
   margin-top:3px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .hero .hs b.neg{color:var(--warn)}
 .hero .hs s{display:block;text-decoration:none;font-size:12px;color:var(--ink-3);margin-top:2px;
@@ -2531,7 +2536,7 @@ select.nx-in{flex:none;font-size:14px}
   .navmon{display:block;margin:2px 0 4px;padding:12px;border-radius:12px;background:var(--card-2);
     border:1px solid var(--line)}
   .navmon .nmt{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2)}
-  .navmon .nmt b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:16px;color:var(--ink);font-weight:600}
+  .navmon .nmt b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:16px;color:var(--ink);font-weight:600}
   .navmon .nmt b.neg{color:var(--warn)}
   .navmon .nmb{height:5px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
   .navmon .nmb i{display:block;height:100%;background:var(--accent);border-radius:99px}
@@ -2539,7 +2544,7 @@ select.nx-in{flex:none;font-size:14px}
   .nav .navmon .navadd{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;
     width:100%;padding:9px 10px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:13px}
   .nav .navmon .navadd:hover{background:var(--accent);color:#fff;filter:brightness(1.08)}
-  .nav .navmon .navadd s{text-decoration:none;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;
+  .nav .navmon .navadd s{text-decoration:none;font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:11px;
     border:1px solid rgba(255,255,255,.45);border-radius:5px;padding:0 5px;opacity:.9}
   .nav-in{min-height:100%}
 
@@ -2621,11 +2626,11 @@ select.nx-in{flex:none;font-size:14px}
 .qac.more{background:transparent;border-style:dashed;color:var(--ink-3)}
 .qaleft{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;padding:10px 12px;
   border-radius:10px;background:var(--card-2);font-size:13px;color:var(--ink-2)}
-.qaleft b{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;color:var(--ok);font-weight:600}
+.qaleft b{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;color:var(--ok);font-weight:600}
 .qaleft.neg b{color:var(--warn)}
 .qaleft.dim{opacity:.7}
 
-.qadlg #df0{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:30px;font-weight:600;
+.qadlg #df0{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:30px;font-weight:600;
   text-align:center;min-height:60px;direction:ltr}
 .qadlg .f2grid{margin-bottom:6px}
 
@@ -2670,7 +2675,7 @@ select.nx-in{flex:none;font-size:14px}
 .onbprop li.sv .dv{color:var(--ok)}
 .onbprop li.fr{color:var(--ink-3)}
 
-.setfam{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:700;
+.setfam{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:700;
   margin:28px 2px 2px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:64px}
 
 .nav button.ng .g{display:inline-flex;width:22px;height:22px;font-size:0}
@@ -2681,8 +2686,8 @@ select.nx-in{flex:none;font-size:14px}
 @media (max-width:819px){ .toast{bottom:calc(104px + env(safe-area-inset-bottom))} }
 
 .card{border:0;box-shadow:0 0 0 1px var(--line),var(--shadow);border-radius:14px}
-.brand{font:700 26px/1.2 "Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em}
-.sec h2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:16px}
+.brand{font:700 26px/1.2 "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em}
+.sec h2{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:16px}
 .mnav{box-shadow:0 0 0 1px var(--line);border:0}
 @media (min-width:820px){
   .nav{width:232px;background:var(--bg)}
@@ -2704,7 +2709,7 @@ select.nx-in{flex:none;font-size:14px}
 }
 
 .wiz.rit{background:var(--card);border:0;border-radius:14px;box-shadow:0 0 0 2px var(--accent);padding:16px 18px}
-.wiz.rit h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px}
+.wiz.rit h3{font-family:"SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px}
 .wiz.rit .ritsteps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
 .wiz.rit .ritsteps span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 10px;border-radius:99px;background:var(--card-2);font-size:13px;color:var(--ink-3)}
 .wiz.rit .ritsteps span.d{background:var(--ok-soft);color:var(--ok);text-decoration:line-through}
@@ -2716,14 +2721,14 @@ select.nx-in{flex:none;font-size:14px}
   --fg:var(--ink);--line2:var(--line-2)}
 /* الشريط العلويّ: عنوان وسطر، وحبّة الشهر وزرّ المصروف */
 .topbar{border-bottom:0 !important;align-items:center !important;padding:18px 0 4px;margin-bottom:16px}
-.topbar .brand{font:700 26px/1.2 "Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em}
+.topbar .brand{font:700 26px/1.2 "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em}
 .topbar .hsub{font-size:14px;color:var(--ink-3);margin-top:2px}
 .topbar .tact{gap:8px}
 .mnav{border:0;box-shadow:0 0 0 1px var(--line);background:var(--card);border-radius:99px;
   padding:0 6px;min-height:36px;gap:0}
 .mnav button{width:26px;height:30px;border-radius:99px;font-size:15px;color:var(--ink-3)}
 .mnav .lbl,.mnav button.lbl{width:auto;height:auto;min-width:0;padding:0 4px;background:none;border:0;
-  font:400 14px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+  font:400 14px "SarSym","IBM Plex Sans Arabic",sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
 .mnav button.lbl:hover{background:none;color:var(--accent)}
 .btnpri{border:0;border-radius:10px;min-height:40px;padding:0 16px;font-size:15px;font-weight:600;
   display:inline-flex;align-items:center;gap:6px;justify-content:center}
@@ -2737,7 +2742,7 @@ select.nx-in{flex:none;font-size:14px}
   width:min(480px,calc(100% - 32px));max-height:92vh;overflow-y:auto;background:var(--bg);
   border-radius:18px;padding:18px;box-shadow:0 30px 80px #0007}
 .mphead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.mphead h2{margin:0;flex:1;font:700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.mphead h2{margin:0;flex:1;font:700 16px "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif}
 .mpy{display:inline-flex;align-items:center;gap:2px;font-size:14px}
 .mpy b{font-weight:600;padding:0 4px}
 .mpy button,.mpx{border:0;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);
@@ -2757,9 +2762,9 @@ select.nx-in{flex:none;font-size:14px}
   .nav{width:232px;background:var(--bg);border-inline-end:1px solid var(--line);padding:16px 12px}
   .nav-in{padding:0;gap:2px;height:100%;min-height:0}
   .navbrand{display:flex !important;align-items:center;gap:9px;margin:0 6px 14px;padding:0;border:0;
-    font:700 18px "Readex Pro",sans-serif;color:var(--ink)}
+    font:700 18px "SarSym","Readex Pro",sans-serif;color:var(--ink)}
   .navbrand .nbm{width:24px;height:24px;border-radius:8px;background:var(--accent);color:#fff;
-    display:grid;place-items:center;font:700 13px "Readex Pro",sans-serif;flex:none}
+    display:grid;place-items:center;font:700 13px "SarSym","Readex Pro",sans-serif;flex:none}
   .navbrand b{font-size:18px;font-weight:700}
   .nav button.ng,.nav .nfi{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;
     border:0;background:none;color:var(--ink-3);text-align:start;min-height:42px;width:100%;
@@ -2779,7 +2784,7 @@ select.nx-in{flex:none;font-size:14px}
     color:var(--ink);text-align:start;width:100%;min-height:0;font:inherit;font-size:15px;cursor:pointer}
   .nav .navupd.nme:hover{background:none}
   .nme .nmav{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
-    display:grid;place-items:center;font:700 13px "Readex Pro",sans-serif;flex:none}
+    display:grid;place-items:center;font:700 13px "SarSym","Readex Pro",sans-serif;flex:none}
   .nme .nmtx{display:flex;flex-direction:column;line-height:1.4;min-width:0}
   .nme .nmtx s{text-decoration:none;font-size:12.5px;color:var(--ink-3);white-space:nowrap;
     overflow:hidden;text-overflow:ellipsis}
@@ -2871,7 +2876,7 @@ select.nx-in{flex:none;font-size:14px}
 .dlg{background:var(--bg);border:0;border-radius:18px;width:min(480px,100%);max-width:480px;
   padding:18px;box-shadow:0 30px 80px #0007;max-height:92vh}
 .dlgh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-.dlgh h3,.dlg h3#dlgT{margin:0;font:700 16px/1.3 "Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.dlgh h3,.dlg h3#dlgT{margin:0;font:700 16px/1.3 "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif}
 .dlgx{flex:none;border:0;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);
   border-radius:8px;min-height:32px;min-width:32px;padding:0 10px;font:inherit;font-size:13.5px;cursor:pointer}
 .dlgx:hover{background:var(--card-2)}
@@ -2893,7 +2898,7 @@ select.nx-in{flex:none;font-size:14px}
 /* نافذة المصروف */
 .qadlg .dmsg{margin:4px 0 10px}
 .qadlg .qaty{margin:0}
-.qadlg #df0{font:700 38px "Readex Pro","IBM Plex Sans Arabic",sans-serif;text-align:center;min-height:64px;
+.qadlg #df0{font:700 38px "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;text-align:center;min-height:64px;
   border:1.5px solid var(--line);background:var(--card);border-radius:10px}
 .qadlg #df0:focus{border-color:var(--accent)}
 .qalab{font-size:13px;color:var(--ink-3);margin:10px 0 5px}
@@ -2902,7 +2907,7 @@ select.nx-in{flex:none;font-size:14px}
   background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
 .qadlg .qac .qae{display:none}
 .qadlg .qac .qan{display:block;font-weight:700;font-size:14.5px}
-.qadlg .qac .qan small{display:block;font:400 13px "IBM Plex Sans Arabic",sans-serif;color:var(--ink-3);margin-top:1px}
+.qadlg .qac .qan small{display:block;font:400 13px "SarSym","IBM Plex Sans Arabic",sans-serif;color:var(--ink-3);margin-top:1px}
 .qadlg .qac .qan small.neg{color:var(--warn)}
 .qadlg .qac:hover{box-shadow:0 0 0 1px var(--ink-3)}
 .qadlg .qac.on,.qadlg .qac.on:hover{background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--accent)}
@@ -2913,10 +2918,10 @@ select.nx-in{flex:none;font-size:14px}
 /* الدرج */
 .nx-drawer{padding:18px}
 .nx-drawer > .nx-ch .nx-ic{width:30px !important;height:30px !important;font-size:15px !important}
-.nx-drawer > .nx-ch h2{font:700 24px/1.2 "Readex Pro","IBM Plex Sans Arabic",sans-serif !important}
+.nx-drawer > .nx-ch h2{font:700 24px/1.2 "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif !important}
 .nx-x{background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);width:32px;height:32px}
 .drbig{margin-top:8px}
-.drbig b{font:700 26px/1.1 "Readex Pro",sans-serif;letter-spacing:-.02em}
+.drbig b{font:700 26px/1.1 "SarSym","Readex Pro",sans-serif;letter-spacing:-.02em}
 .drbig.sm b{font-size:20px}
 .drbig b.neg{color:var(--warn)}
 .drcard{margin-top:10px !important;margin-bottom:0 !important;padding:14px 16px}
@@ -2951,7 +2956,7 @@ select.nx-in{flex:none;font-size:14px}
 .nxq .nx-ch{align-items:flex-start;flex-wrap:wrap}
 .nx-k3q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
 .nx-k3q>div{background:var(--card-2);border-radius:10px;padding:9px 12px;display:grid}
-.nx-k3q b{font:700 20px/1.2 "Readex Pro",var(--font-ar,sans-serif)}
+.nx-k3q b{font:700 20px/1.2 "SarSym","Readex Pro",var(--font-ar,sans-serif)}
 .nxqt td{vertical-align:middle}
 .nxqt tr.sr td{background:color-mix(in srgb,var(--card-2) 45%,transparent);padding-block:5px;font-size:13.5px}
 .nxqt tr.flash td{background:var(--ok-soft)}
@@ -3037,7 +3042,7 @@ select.nx-in{flex:none;font-size:14px}
 .lgmv>i{font-style:normal;opacity:.6}
 .lgn{flex-direction:row;min-width:0;gap:4px;background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;align-items:baseline}
 .lgn s{text-decoration:none;font-size:12px;color:var(--ink-3)}
-.lgn b{font-size:13px;font-weight:600;color:var(--ink-2);font-family:"Readex Pro",sans-serif}
+.lgn b{font-size:13px;font-weight:600;color:var(--ink-2);font-family:"SarSym","Readex Pro",sans-serif}
 .lgn.to b{color:var(--ink)}
 .lgr .del{border:0;background:none;color:var(--ink-3);width:28px;height:28px;border-radius:8px}
 .lgr .del:hover{background:var(--warn-soft);color:var(--warn)}
@@ -3059,7 +3064,7 @@ select.nx-in{flex:none;font-size:14px}
 /* ui2: بطاقات الأرقام كالنموذج */
 .kpi.nxk{background:var(--card);border:0;border-radius:14px;box-shadow:0 0 0 1px var(--line),var(--shadow);padding:14px 16px;display:grid;gap:4px}
 .kpi.nxk .kl{color:var(--ink-3);font-size:13px;display:block}
-.kpi.nxk .kv{font:700 26px/1.1 "Readex Pro",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi.nxk .kv{font:700 26px/1.1 "SarSym","Readex Pro",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .kpi.nxk .kd{font-size:12.5px;color:var(--ink-3)}
 .kpis{gap:14px}
 
@@ -3102,7 +3107,7 @@ select.nx-in{flex:none;font-size:14px}
 .nxmn .bankhead{display:flex;align-items:center;gap:6px;padding:12px 16px 4px;background:none !important;border:0;font-size:13.5px;font-weight:600;cursor:pointer}
 .nxmn .bankhead .bn{flex:1}
 .nxmn .bankhead .bc{color:var(--ink-3);font-weight:400}
-.nxmn .bankhead .bv{font-family:"Readex Pro",sans-serif}
+.nxmn .bankhead .bv{font-family:"SarSym","Readex Pro",sans-serif}
 .nxmn .bankhead .chev{font-size:11px;color:var(--ink-3);border:0;background:none;width:auto;height:auto}
 .nxaddin{padding:6px 16px 8px}
 .nxaddin .lnkb{text-decoration:none;font-size:13px}
@@ -3116,7 +3121,7 @@ select.nx-in{flex:none;font-size:14px}
 .distcard .dl{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);background:none !important}
 .distcard .dl .dn{flex:1;display:grid;gap:1px;font-weight:600}
 .distcard .dl .dn s{text-decoration:none;font-weight:400;font-size:12.5px;color:var(--ink-3)}
-.distcard .dl .da{font-family:"Readex Pro",sans-serif;font-weight:600;color:var(--ink) !important}
+.distcard .dl .da{font-family:"SarSym","Readex Pro",sans-serif;font-weight:600;color:var(--ink) !important}
 .distcard .dl .mark{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none;background:none;color:var(--ink-3)}
 .distcard .dl.ok .mark{background:var(--ok);border-color:var(--ok);color:#fff}
 .distcard .dl.warn .mark{border-color:var(--warn);color:var(--warn)}
@@ -3334,7 +3339,14 @@ select.nx-in{flex:none;font-size:14px}
     if(n <= 10) return arN(n, "بند") + "";
     return arN(n, "بند") + "";
   }
-  function cur(){ return state.cur === undefined ? "ريال" : String(state.cur); }
+  var SAR_ALIASES = ["", "ريال", "ريال سعودي", "ر.س", "ر س", "رس", "SAR", "SR", "sar", "\uFDFC", "\u20C1"];
+  function isSAR(){ return state.cur === undefined || SAR_ALIASES.indexOf(String(state.cur).trim()) >= 0; }
+  function cur(){ return isSAR() ? "\u20C1" : String(state.cur); }
+  function curTag(){ return '<span class="curs">' + esc(cur()) + '</span>'; }
+  function moneyVal(v){
+    v = String(v == null ? "" : v);
+    return /^[\u200e\u2212\-+]*[\d\u0660-\u0669][\d\u0660-\u0669,.]*$/.test(v) ? v + curTag() : v;
+  }
   var AR_DIGITS = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
   function arNum(str){
     return String(str).replace(/[0-9]/g, function(d){ return AR_DIGITS.charAt(+d); });
@@ -7840,7 +7852,7 @@ select.nx-in{flex:none;font-size:14px}
       title: "رصيد «" + c.n + "»",
       msg: 'هذا البند حساب مستقل. كل شهر: <b>رصيد الشهر الماضي + مبلغ خطته − ما صرفت</b> '
         + '= الرصيد الجديد.<br>رصيده الآن <b>' + (bal >= 0 ? "" : "‎−") + fmt(Math.abs(bal))
-        + '</b> ريال، يُضاف إلى ميزانية ' + esc(mName(mk)) + '.',
+        + '</b> ' + cur() + '، يُضاف إلى ميزانية ' + esc(mName(mk)) + '.',
       html: body,
       ok: "إغلاق",
       cancel: false
@@ -8011,7 +8023,7 @@ select.nx-in{flex:none;font-size:14px}
   function overCapDlg(o){
     ask({
       title: "تجاوزت سقف «" + o.catName + "»",
-      msg: 'السقف الشهري <b>' + fmt(o.cap) + '</b> ريال.<br>'
+      msg: 'السقف الشهري <b>' + fmt(o.cap) + '</b> ' + cur() + '.<br>'
          + 'محجوز لغيره <b>' + fmt(o.others) + '</b> · المتبقي <b>' + fmt(o.room) + '</b>.<br>'
          + 'وأنت كتبت <b>' + fmt(o.want) + '</b> لـ «' + esc(o.lineName) + '».',
       html: '<ul class="dlist">'
@@ -8270,7 +8282,7 @@ select.nx-in{flex:none;font-size:14px}
     }
     var sp = autoSplit(), inc = income(k), src = salaryAcct();
     var planned = distPlanned(), moved = distMoved(k), left = planned - moved;
-    return '<div class="wiz"><h3>✅ اعتمدنا دخل ' + esc(mName(k)) + ' — ' + fmt(inc) + ' ريال</h3>'
+    return '<div class="wiz"><h3>✅ اعتمدنا دخل ' + esc(mName(k)) + ' — ' + fmt(inc) + ' ' + cur() + '</h3>'
       + '<p>' + (src
           ? 'سأحوّل هذه المبالغ من <b>' + esc(src.bank + " · " + src.n) + '</b> إلى حساباتها — تحويلات حقيقية تُخصم وتُضاف.'
           : '<span style="color:var(--warn)">لم تحدّد حساب الراتب بعد.</span> اخترْه أولاً من الزر أدناه.') + '</p>'
@@ -8695,7 +8707,7 @@ select.nx-in{flex:none;font-size:14px}
   }
   function kpi(icon, tone, lab, val, delta, note){
     return '<div class="kpi nxk"><div class="kl">' + esc(lab) + '</div>'
-      + '<div class="kv">' + val + '</div>'
+      + '<div class="kv">' + moneyVal(val) + '</div>'
       + '<div class="kd">' + (delta || "") + (note ? (delta ? " · " : "") + note : "") + '</div></div>';
   }
   function deltaTxt(now, prev, badUp){
@@ -8710,7 +8722,7 @@ select.nx-in{flex:none;font-size:14px}
     var out = [], A = actuals(k), inc = income(k), un = inc - allocated();
     if(un < 0)
       out.push({ i: "!", t: "warn", r: 1, h: "خطتك تتجاوز دخل الشهر",
-        b: "بـ <b>" + fmt(-un) + "</b> ريال. راجع «الخطة» وقلّص بنداً.",
+        b: "بـ <b>" + fmt(-un) + "</b> " + cur() + ". راجع «الخطة» وقلّص بنداً.",
         btn: 'data-tab="plan"', bl: "افتح الخطة" });
     else if(un > 0)
       out.push({ i: "◔", t: "gold", r: 5, h: fmt(un) + " " + cur() + " بلا وجهة",
@@ -8730,7 +8742,7 @@ select.nx-in{flex:none;font-size:14px}
         b: over.slice(0, 3).map(function(x){
              return esc(x.n) + " <b>+" + fmt(x.d) + "</b>"; }).join(" · ")
            + (over.length > 3 ? " …" : "")
-           + " — مجموعها <b>" + fmt(tot) + "</b> ريالاً.", r: 0 });
+           + " — مجموعها <b>" + fmt(tot) + "</b> " + cur() + ".", r: 0 });
     }
     if(k === todayKey()){
       var FR = fundRows(k).rows.filter(function(r){ return r.st !== "ok" && r.gap > 0.5 && r.bal >= 0; });
@@ -8756,7 +8768,7 @@ select.nx-in{flex:none;font-size:14px}
       var d = distMap(k), put = 0;
       for(var key in d){ if(key.charAt(0) === "i") put += num(d[key]); }
       if(!put) out.push({ i: "◺", t: "gold", r: 6, h: "الاستثمار لم يُموَّل هذا الشهر",
-        b: "خطتك <b>" + fmt(pi) + "</b> ريال ولم يخرج منها شيء بعد.", btn: 'data-tab="inv"', bl: "افتح مالي" });
+        b: "خطتك <b>" + fmt(pi) + "</b> " + cur() + " ولم يخرج منها شيء بعد.", btn: 'data-tab="inv"', bl: "افتح مالي" });
     }
     state.invest.forEach(function(v){
       var g = invGainOf(v, k), prev = invValAt(v, shift(k, -1));
@@ -8802,9 +8814,9 @@ select.nx-in{flex:none;font-size:14px}
     if(!d.length) return "";
     return d.map(function(g){
       var freed = num(g.m);
-      return '<div class="flag ok">🎉 <b>' + esc(g.n) + '</b> اكتمل — وصلت إلى ' + fmt(goalTarget(g)) + ' ريال.'
+      return '<div class="flag ok">🎉 <b>' + esc(g.n) + '</b> اكتمل — وصلت إلى ' + fmt(goalTarget(g)) + ' ' + cur() + '.'
         + (freed > 0
-            ? '<br>لم يعد يحتاج الـ <b>' + fmt(freed) + '</b> ريال الشهرية. إنهاؤه يعيدها إلى خطتك '
+            ? '<br>لم يعد يحتاج الـ <b>' + fmt(freed) + '</b> ' + cur() + ' الشهرية. إنهاؤه يعيدها إلى خطتك '
               + 'لتوزّعها على هدف آخر أو على الاستثمار. مدخراتك تبقى كما هي — لا يُحذف منها شيء.'
             : '<br>مدخراته تبقى كما هي — الإنهاء يخرجه من قائمة الأهداف النشطة فقط.')
         + '<div class="acts">'
@@ -9612,7 +9624,7 @@ select.nx-in{flex:none;font-size:14px}
       h += arch.map(function(g){
         return '<div class="row"><span class="ic" style="background:var(--ok-soft);color:var(--ok)">✓</span>'
           + '<span><span class="nm">' + esc(g.n) + '</span>'
-          + '<span class="sub">تحقّق بمبلغ ' + fmt(goalSaved(g)) + ' ريال</span></span>'
+          + '<span class="sub">تحقّق بمبلغ ' + fmt(goalSaved(g)) + ' ' + cur() + '</span></span>'
           + '<span class="rt"><span class="a" style="color:var(--ok)">100٪</span></span></div>';
       }).join("") + '</div>';
     }
@@ -9642,8 +9654,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(RC && Math.abs(RC.gap) >= 1){
       h += '<div class="flag ' + (RC.gap < 0 ? "bad" : "hint") + '">'
         + (RC.gap < 0
-            ? 'رصيدك نقص <b>' + fmt(Math.abs(RC.gap)) + '</b> ريال أكثر مما تفسّره خطتك — مصروف لم تسجّله.'
-            : 'رصيدك زاد <b>' + fmt(RC.gap) + '</b> ريال فوق المتوقَّع — دخل لم تسجّله.')
+            ? 'رصيدك نقص <b>' + fmt(Math.abs(RC.gap)) + '</b> ' + cur() + ' أكثر مما تفسّره خطتك — مصروف لم تسجّله.'
+            : 'رصيدك زاد <b>' + fmt(RC.gap) + '</b> ' + cur() + ' فوق المتوقَّع — دخل لم تسجّله.')
         + '<div class="acts"><button class="act" data-tab="accts">افتح التسوية</button></div></div>';
     }
 
@@ -9903,7 +9915,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
 
   function nxKpi(lab, val, side, cls, bars, col){
     return '<div class="card nx-kp"><div class="l"><span>' + lab + '</span>' + (side || "") + '</div>'
-      + '<div class="v"><span class="nx-big ' + (cls || "") + '">' + val + '</span>'
+      + '<div class="v"><span class="nx-big ' + (cls || "") + '">' + moneyVal(val) + '</span>'
       + (bars ? '<span class="nx-spk">' + bars.map(function(v){
           return '<i style="height:' + Math.max(8, Math.min(100, v)).toFixed(0) + '%;background:' + col + '"></i>'; }).join("") + '</span>' : "")
       + '</div></div>';
@@ -11341,7 +11353,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     h += '<div class="sec"><h2>احتياج · كمالي · التزام</h2>'
       + '<span class="hint">نسبةُ كلّ نوعٍ من مجموع ما صرفتَه</span></div><div class="card">';
     if(unsure > 0){
-      h += '<div class="clsnag"><b>' + fmt(unsure) + ' ريال (' + per(unsure)
+      h += '<div class="clsnag"><b>' + fmt(unsure) + ' ' + cur() + ' (' + per(unsure)
         + '٪) على تصنيف افتراضي لم تؤكّده</b>'
         + '<s>الأرقام أدناه تفترض تصنيفاً استنتجه التطبيق من اسم كل بند ونوعه. '
         + 'أكّدها مرة واحدة فتصير هذه القسمة قولك أنت، وتبقى مضبوطة لكل شهر قادم.</s>'
@@ -11425,7 +11437,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           + (x.g > 0 ? "‎+" : "‎−") + fmt(Math.abs(x.g)) + '</span></div>';
       }).join("");
       h += '<div class="yhint" data-note="n7c3c42b" style="border-bottom:0">مجموع الفروق <b>'
-        + (leakSum >= 0 ? "‎+" : "‎−") + fmt(Math.abs(leakSum)) + '</b> ريال على '
+        + (leakSum >= 0 ? "‎+" : "‎−") + fmt(Math.abs(leakSum)) + '</b> ' + cur() + ' على '
         + arMonths(MS.length) + '. الفرق السالب مصروف لم تسجّله، والموجب دخل لم تسجّله '
         + '— كلاهما يُصلَح من تبويب الحسابات.</div>';
     }
@@ -12264,7 +12276,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
               : "")
           + '</div>'
           + (done
-              ? '<div class="eta">اكتمل. الإنهاء يعيد الـ ' + fmt(g.m) + ' ريال الشهرية إلى خطتك، '
+              ? '<div class="eta">اكتمل. الإنهاء يعيد الـ ' + fmt(g.m) + ' ' + cur() + ' الشهرية إلى خطتك، '
                 + 'والمبلغ المدَّخر يبقى في حسابك كما هو.</div>'
                 + '<div class="acts"><button class="nx-btn sm" data-arch="' + g.id + '">تم — أنهِ الهدف</button>'
                 + '<button class="chip" data-raise="' + g.id + '">بل ارفع المستهدف</button></div>'
@@ -13465,8 +13477,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + (Math.abs(g) < 1
             ? 'مضبوط. كل ريال تحرّك في حسابك مفسَّر بدخلك ومصروفك.'
             : (g < 0
-                ? 'ينقص <b>' + fmt(Math.abs(g)) + '</b> ريال. صرفت أكثر مما سجّلت — مصروف لم تدوّنه، أو رسوم بنكية، أو تحويل خارج التطبيق.'
-                : 'يزيد <b>' + fmt(g) + '</b> ريال. دخل لم تسجّله — أو مصروف دوّنته ولم تدفعه فعلاً.'))
+                ? 'ينقص <b>' + fmt(Math.abs(g)) + '</b> ' + cur() + '. صرفت أكثر مما سجّلت — مصروف لم تدوّنه، أو رسوم بنكية، أو تحويل خارج التطبيق.'
+                : 'يزيد <b>' + fmt(g) + '</b> ' + cur() + '. دخل لم تسجّله — أو مصروف دوّنته ولم تدفعه فعلاً.'))
         + '</div>';
       h += '<div class="acts"><button class="act" data-snapnow="' + ui.month + '">حدّث لقطة هذا الشهر</button></div>';
       h += '</div>';
@@ -13517,10 +13529,10 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '<span class="sub">' + (instFreeMonth(ui.month) ? "تتحرر أموالك في " + mName(instFreeMonth(ui.month)) : "") + '</span></span>'
         + '<span class="rt"><span class="a" style="color:var(--warn)">\u200E−' + fmt(LB) + '</span></span></div></div>';
       h += '<div class="hintnote" data-note="n683513d">هذا <b>كامل ما تبقى عليك</b>، ويُطرح من ثروتك مرة واحدة. '
-        + 'أما خطتك فتقتطع <b>' + fmt(instMonthly(ui.month)) + '</b> ريال شهرياً فقط — '
+        + 'أما خطتك فتقتطع <b>' + fmt(instMonthly(ui.month)) + '</b> ' + cur() + ' شهرياً فقط — '
         + 'الرقمان مختلفان لأن أحدهما دَيْن والآخر قسط شهر.'
         + (debtMonthlyTotal()
-            ? '<br>وأقساط التزاماتك <b>' + fmt(debtMonthlyTotal()) + '</b> ريال شهرياً '
+            ? '<br>وأقساط التزاماتك <b>' + fmt(debtMonthlyTotal()) + '</b> ' + cur() + ' شهرياً '
               + '<b>غير مقتطعة من خطتك</b> — لأن اقتطاعها تلقائياً قد يحسبها مرتين لو كان لها بند '
               + 'في الخطة أصلاً. أضفها بنداً بنفسك إن أردت أن تحجزها.'
             : "")
@@ -14525,7 +14537,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + '<span class="hint">' + esc(cur()) + ' · '
       + (state.arDigits ? "أرقام عربية" : "أرقام إنجليزية") + '</span></div><div class="card">'
       + '<div class="mrow"><span class="mn">وحدة العملة'
-      + '<span class="ms">تظهر بعد كل مبلغ — ولن تطارد نصّاً في الشيفرة</span></span>'
+      + '<span class="ms">' + (isSAR() ? 'رمز الريال السعودي الرسمي \u20C1 يظهر بجانب المبالغ. اكتب عملة أخرى لتغييره' : 'تظهر بجانب المبالغ. امسحها لتعود إلى رمز الريال \u20C1') + '</span></span>'
       + '<input class="ni w" type="text" data-cur="1" value="' + esc(cur()) + '"></div>'
       + '<div class="mrow"><span class="mn">شكل الأرقام'
       + '<span class="ms">الخطّ أحادي المسافة يعرض الشكلين بعرضٍ واحد فلا يهتزّ الجدول</span></span>'
@@ -14702,7 +14714,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
               '<button class="mini' + (trackSrc() ? " on" : "") + '" data-tracksrc="1">'
               + (trackSrc() ? "مفعَّل" : "معطَّل") + '</button>');
     h += accts().map(function(a){
-      return mrow(a.bank + " · " + a.n, acctPurpose(a).t + " · " + fmt(a.bal) + " ر.س",
+      return mrow(a.bank + " · " + a.n, acctPurpose(a).t + " · " + fmt(a.bal) + " " + cur(),
         '<button class="mini" data-editacct="' + a.id + '">تعديل</button>');
     }).join("");
     h += '<div style="padding:12px 15px"><button class="addbtn" data-addacct="1">+ حساب جديد</button></div></div>';
@@ -15812,7 +15824,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       g = byId(state.goals, id);
       if(!g) return;
       ask({ title: "ارفع مستهدف «" + g.n + "»",
-        msg: "الحالي <b>" + fmt(goalTarget(g)) + "</b> ريال · المُدَّخر <b>" + fmt(goalSaved(g)) + "</b>",
+        msg: "الحالي <b>" + fmt(goalTarget(g)) + "</b> " + cur() + " · المُدَّخر <b>" + fmt(goalSaved(g)) + "</b>",
         fields: [{ label: "المستهدف الجديد", type: "number", value: String(goalTarget(g) * 2) }],
         ok: "اعتمد",
         onOk: function(v){
@@ -16927,7 +16939,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         confirmDlg((g >= 0 ? "ربح" : "خسارة") + " غير معتادة — تأكيد",
           "كتابة <b>" + fmt(val) + "</b> تعني "
           + (g >= 0 ? "ربحاً قدره" : "خسارةً قدرها") + " <b>" + fmt(Math.abs(g))
-          + "</b> ريال، أي <b>" + Math.round(Math.abs(g) / base * 100) + "٪</b> من المحفظة."
+          + "</b> " + cur() + "، أي <b>" + Math.round(Math.abs(g) / base * 100) + "٪</b> من المحفظة."
           + "<br>قيمة المحفظة أول الشهر كانت <b>" + fmt(prev) + "</b> وأودعتَ فيها <b>"
           + fmt(put) + "</b>."
           + "<br><br>تأكّد أنك كتبت <b>قيمة المحفظة كاملة</b> لا مبلغ الإيداع.",
@@ -17306,7 +17318,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(isOut && a.link && a.link.charAt(0) === "g")
         warn = "تنبيه: هذا سحب من مدخرات <b>" + esc(linkLabel(a.link).t) + "</b> — سيتأخر هدفك.";
       ask({ title: (isOut ? "سحب من " : "إيداع في ") + a.bank + " · " + a.n,
-        msg: warn || ("الرصيد الحالي <b>" + fmt(a.bal) + "</b> ريال"),
+        msg: warn || ("الرصيد الحالي <b>" + fmt(a.bal) + "</b> " + cur() + ""),
         fields: [{ label: "المبلغ", type: "number", value: "" },
                  { label: "السبب (اختياري)", value: "", ph: isOut ? "مثال: إصلاح السيارة" : "مثال: تحويل شهري" }],
         ok: isOut ? "سجّل السحب" : "سجّل الإيداع", danger: isOut,
@@ -17327,7 +17339,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var opts = acctOptions(a.id);
       if(!opts.length){ toast("تحتاج حساباً آخر لتحوّل إليه"); return; }
       ask({ title: "تحويل من " + a.bank + " · " + a.n,
-        msg: "الرصيد الحالي <b>" + fmt(a.bal) + "</b> ريال — التحويل لا يغيّر مجموع ثروتك."
+        msg: "الرصيد الحالي <b>" + fmt(a.bal) + "</b> " + cur() + " — التحويل لا يغيّر مجموع ثروتك."
           + (accts().some(function(x){ return x.id !== a.id && isDebt(x); })
               ? "<br>واختيار حساب <b>التزام</b> يعني <b>سداداً</b>: يقلّ رصيدك ويقلّ ما عليك بالقدر نفسه."
               : ""),
@@ -17805,7 +17817,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(!a) return;
       if(!a.arch && num(a.bal) !== 0){
         confirmDlg("أرشفة «" + a.n + "»؟",
-          "رصيده <b>" + fmt(a.bal) + "</b> ريال — سيبقى محسوباً في ثروتك، لكنه يختفي من القائمة.",
+          "رصيده <b>" + fmt(a.bal) + "</b> " + cur() + " — سيبقى محسوباً في ثروتك، لكنه يختفي من القائمة.",
           "أرشفه", function(){ a.arch = true; a.pin = false; toast("أُرشف"); save(); render(); });
         return;
       }
@@ -17853,7 +17865,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var id = b.getAttribute("data-delacct"), a = acctOf(id);
       if(!a) return;
       var nlog = (a.log || []).length, L2 = linkLabel(a.link);
-      var det = "الرصيد <b>" + fmt(a.bal) + "</b> ريال · <b>" + nlog + "</b> حركة مسجّلة"
+      var det = "الرصيد <b>" + fmt(a.bal) + "</b> " + cur() + " · <b>" + nlog + "</b> حركة مسجّلة"
               + (a.link && a.link !== "ops"
                   ? " · مرتبط بـ <b>" + esc(L2.t) + "</b> وسينخفض مُدَّخره"
                   : "");
@@ -17889,7 +17901,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+71";
+  var APP_VERSION = "0.2-beta+72";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
