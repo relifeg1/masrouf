@@ -2798,6 +2798,88 @@ select.nx-in{flex:none;font-size:14px}
   .topbar .tact{gap:8px}
 }
 @media (max-width:420px){ .nx-avail{grid-template-columns:auto minmax(0,1fr) !important;gap:12px} }
+/* ═══ beta+67 · الجولة الثانية: النوافذ والدرج والإضافة ═══ */
+.nx-seg:has(button){height:auto;overflow:visible}
+/* النافذة كنافذة النموذج */
+.ovl{background:#0008;backdrop-filter:none;-webkit-backdrop-filter:none;align-items:center;padding:16px}
+.dlg{background:var(--bg);border:0;border-radius:18px;width:min(480px,100%);max-width:480px;
+  padding:18px;box-shadow:0 30px 80px #0007;max-height:92vh}
+.dlgh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.dlgh h3,.dlg h3#dlgT{margin:0;font:700 16px/1.3 "Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.dlgx{flex:none;border:0;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);
+  border-radius:8px;min-height:32px;min-width:32px;padding:0 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.dlgx:hover{background:var(--card-2)}
+.dmsg{font-size:13.5px;color:var(--ink-3)}
+.f2 label{font-size:13px;color:var(--ink-3)}
+.f2 input,.f2 .sel,.f2 select,.dlg .sel,.dlg select{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  min-height:44px;padding:0 12px;font-size:16px;color:var(--ink)}
+.f2 input[type=number]{font-size:16px;font-weight:500}
+.f2 input:focus,.f2 select:focus{border-color:var(--accent);outline:0;background:var(--card)}
+.f2 textarea{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.dacts{gap:8px;margin-top:14px}
+.dacts .act{min-height:44px;border-radius:10px;font-size:15px;padding:0 16px}
+.dacts .act.solid{flex:1 1 100%}
+.dacts .act:not(.solid){flex:0 0 auto}
+@media (max-width:819px){
+  .ovl{align-items:flex-end;padding:0}
+  .dlg{border-radius:18px 18px 0 0;width:100%;max-width:none;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+}
+/* نافذة المصروف */
+.qadlg .dmsg{margin:4px 0 10px}
+.qadlg .qaty{margin:0}
+.qadlg #df0{font:700 38px "Readex Pro","IBM Plex Sans Arabic",sans-serif;text-align:center;min-height:64px;
+  border:1.5px solid var(--line);background:var(--card);border-radius:10px}
+.qadlg #df0:focus{border-color:var(--accent)}
+.qalab{font-size:13px;color:var(--ink-3);margin:10px 0 5px}
+.qadlg .qachips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+.qadlg .qac{display:block;text-align:start;min-height:0;border:0;border-radius:10px;padding:8px 10px;
+  background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+.qadlg .qac .qae{display:none}
+.qadlg .qac .qan{display:block;font-weight:700;font-size:14.5px}
+.qadlg .qac .qan small{display:block;font:400 13px "IBM Plex Sans Arabic",sans-serif;color:var(--ink-3);margin-top:1px}
+.qadlg .qac .qan small.neg{color:var(--warn)}
+.qadlg .qac:hover{box-shadow:0 0 0 1px var(--ink-3)}
+.qadlg .qac.on,.qadlg .qac.on:hover{background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--accent)}
+.qadlg .qac.on .qan small{color:var(--ink-3);opacity:1}
+.qadlg .qac.more{grid-column:1/-1;text-align:center;background:transparent;box-shadow:0 0 0 1px var(--line);color:var(--ink-3)}
+.qadlg .qaleft{background:var(--card-2);border-radius:10px}
+@media (max-width:819px){ .qadlg .qachips{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* الدرج */
+.nx-drawer{padding:18px}
+.nx-drawer > .nx-ch .nx-ic{width:30px !important;height:30px !important;font-size:15px !important}
+.nx-drawer > .nx-ch h2{font:700 24px/1.2 "Readex Pro","IBM Plex Sans Arabic",sans-serif !important}
+.nx-x{background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);width:32px;height:32px}
+.drbig{margin-top:8px}
+.drbig b{font:700 26px/1.1 "Readex Pro",sans-serif;letter-spacing:-.02em}
+.drbig.sm b{font-size:20px}
+.drbig b.neg{color:var(--warn)}
+.drcard{margin-top:10px !important;margin-bottom:0 !important;padding:14px 16px}
+.drcard .nx-h3{margin:0 0 8px;color:var(--ink);font-size:15px;font-weight:700}
+.drcard .fdk{background:var(--card-2)}
+.nx-drfoot{position:sticky;bottom:-18px;background:var(--bg);padding:12px 0 6px;margin-top:10px}
+.nx-drfoot .nx-btn{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
+/* «وصل الراتب» كما في النموذج: حلقة برتقاليّة وخطوات مسطّرة */
+.wiz.rit{box-shadow:0 0 0 2px var(--accent) !important}
+.wiz.rit .ritsteps>span{border-bottom:1px solid var(--line);border-radius:0 !important;padding:9px 0 !important}
+.wiz.rit .ritsteps>span:last-child{border-bottom:0}
+.wiz.rit .ritsteps .ck{width:24px;height:24px;flex:0 0 24px;font-size:12px}
+.wiz.rit .ritsteps .rn b{font-size:15px;font-weight:700}
+.wiz.rit .ritsteps .rn small{font-size:13px}
+.wiz.rit .ritsteps em{font-size:12.5px;font-weight:400;padding:1px 9px}
+.wiz.rit .ritbody input.ni{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;font-size:16px;text-align:end}
+.wiz.rit .acts .act{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
+/* الإعدادات: قائمة بلا عناوين مجموعات */
+.setnav .snvfam{display:none}
+.setnav .snv{font-size:15px}
+/* التنبيه السفليّ */
+.toast{border-radius:12px;padding:10px 16px;font-size:14px}
+.drwk{display:flex;justify-content:space-between;margin-top:10px}
+.drwk span{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--ink-3)}
+.drwk i{width:26px;height:26px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff}
+@media (max-width:819px){
+  .ovl{align-items:center !important;padding:16px !important}
+  .dlg{border-radius:18px !important;width:min(480px,100%) !important;padding:18px !important}
+}
 </style>
 
 <div id="root"></div>
@@ -6146,9 +6228,29 @@ select.nx-in{flex:none;font-size:14px}
       + '<span><h2 style="font-size:19px">' + esc(c.n) + '</h2><span class="hint">' + esc(t === "var" ? "متغيّر" : typeInfo(t).n)
       + ((c.cards || []).length ? ' · بطاقة •' + esc(c.cards.join(" •")) : '') + '</span></span></span>'
       + '<button class="nx-x" data-drclose="1" aria-label="أغلق" id="drclose">✕</button></div>'
-      + '<div class="fdgrid" style="margin-top:12px">' + box("الرصيد", fmt(bal), bal < 0) + box("شهرياً", fmt(pl))
+      + (function(){
+          var W = dayWindow(k), left = W.cur ? Math.max(1, W.days - W.gone + 1) : 0;
+          var per = left && bal > 0 ? Math.floor(bal / left) : 0, rate = avg ? Math.round(avg / 30) : 0;
+          var hh = '<div class="drbig"><b class="num' + (bal < 0 ? ' neg' : '') + '">' + (bal < 0 ? '-' : '') + fmt(Math.abs(bal)) + '</b>'
+            + '<span class="hint"> من ' + fmt(av) + '</span></div>'
+            + '<div class="hint">' + (left ? (per + ' باليوم لين الراتب') : esc(mName(k))) + (rate ? ' · عادتك ' + rate + ' باليوم' : '') + '</div>';
+          if(W.gone > 0){
+            var by = []; for(var d = 0; d < W.days; d++) by.push(0);
+            IT.forEach(function(it){
+              var dd = new Date(String(it.d || "").slice(0, 10) + "T12:00:00");
+              var j = isNaN(dd.getTime()) ? 0 : Math.round((dd - W.a) / 86400000);
+              by[Math.max(0, Math.min(W.days - 1, j))] += num(it.a);
+            });
+            var run = av, pts = [run];
+            for(var i = 0; i < W.gone; i++){ run -= by[i]; pts.push(Math.max(0, run)); }
+            hh += '<div class="card drcard">' + nxLine([{ v: pts, c: c.c, fill: 1, w: 2.4, n: W.days + 1 }], 100)
+              + '<div class="nx-axis"><span>' + esc(nxDay(W, 0)) + '</span><span>' + esc(nxDay(W, W.days - 1)) + '</span></div></div>';
+          }
+          return hh;
+        })()
+      + '<div class="card drcard"><div class="fdgrid">' + box("الرصيد", fmt(bal), bal < 0) + box("شهرياً", fmt(pl))
       + box("متوسطك", avg ? fmt(avg) : "—") + box("صُرف", fmt(sp)) + '</div>'
-      + nxBar(av > 0 ? bal / av * 100 : 0, bal < 0 ? "var(--warn)" : c.c)
+      + nxBar(av > 0 ? bal / av * 100 : 0, bal < 0 ? "var(--warn)" : c.c) + '</div>'
       + (row && row.gap > 0.5 && bal >= 0 ? '<div class="nx-ins"><span class="nx-dot" style="background:var(--gold)"></span><span class="f1">بهالسرعة بيعجز ' + fmt(row.gap) + ' قبل الراتب.</span></div>' : '')
       + (avg && t === "var" && Math.abs(avg - pl) >= Math.max(30, pl * 0.1)
           ? '<div class="nx-ins"><span class="nx-dot" style="background:var(--' + (avg > pl ? "warn" : "ok") + ')"></span><span class="f1">'
@@ -6158,29 +6260,36 @@ select.nx-in{flex:none;font-size:14px}
           : '');
     if(num(c.wk) > 0){
       var lim = num(c.wk), ws = wkSpent(c);
-      h += '<h3 class="nx-h3"><span>حدّ الأسبوع</span><span class="num">' + fmt(ws) + ' من ' + fmt(lim) + '</span></h3>'
+      h += '<div class="card drcard"><h3 class="nx-h3"><span>حدّ الأسبوع</span>' + (ws > lim ? '<span class="chip r">تعدّيته</span>' : ws >= lim * 0.8 ? '<span class="chip w">قريب من الحد</span>' : '') + '</h3>'
+        + '<div class="drbig sm"><b class="num">' + fmt(ws) + '</b><span class="hint"> من ' + fmt(lim) + '</span></div>'
         + nxBar(ws / lim * 100, ws > lim ? "var(--warn)" : (ws >= lim / 2 ? "var(--gold)" : "var(--ok)"))
-        + '<div class="hint" style="margin-top:4px">' + (ws > lim ? 'تعدّيته بـ' + fmt(ws - lim) + ' — خفّف لين السبت' : 'باقي ' + fmt(lim - ws) + ' لين السبت') + '</div>';
+        + '<div class="drwk">' + wkDays(c).map(function(x){
+            var pc = lim > 0 ? Math.min(1, x.a / (lim / 3)) : 0;
+            return '<span><i style="' + (x.a > 0 ? 'background:color-mix(in srgb,var(--accent) ' + Math.round(35 + pc * 65) + '%,var(--card-2))' : '') + '">' + (x.a > 0 ? fmt(x.a) : '') + '</i>' + x.n + '</span>';
+          }).join("") + '</div>'
+        + '<div class="hint" style="margin-top:4px">' + (ws > lim ? 'تعدّيته بـ' + fmt(ws - lim) + ' — خفّف لين السبت' : 'باقي ' + fmt(lim - ws) + ' لين السبت') + '</div>'
+        + '<div class="acts"><button class="mini" data-editcat="' + esc(c.k) + '">عدّل الحدّ</button></div></div>';
     } else if(t === "var"){
-      h += '<h3 class="nx-h3"><span>حدّ الأسبوع</span><button class="chip" data-editcat="' + esc(c.k) + '">حدّد حدّاً</button></h3>';
+      h += '<div class="card drcard"><h3 class="nx-h3"><span>حدّ الأسبوع</span><button class="chip" data-editcat="' + esc(c.k) + '">حدّد حدّاً</button></h3></div>';
     }
     if(row && row.subs.length){
-      h += '<h3 class="nx-h3"><span>الفروع</span><span class="num">' + arN(row.subs.length, "فرع") + '</span></h3>'
+      h += '<div class="card drcard"><h3 class="nx-h3"><span>فروعه</span><span class="hint">خطّته مجموعها</span></h3>'
         + row.subs.map(function(x){
             return '<div class="nx-row sm" style="display:block"><div class="nx-r1"><span>' + esc(x.x.n) + '</span><span class="num' + (x.bal < 0 ? " neg" : "") + '">' + fmt(x.out) + ' من ' + fmt(x.plan) + '</span></div>'
-              + nxBar(x.plan > 0 ? x.out / x.plan * 100 : 0, x.bal < 0 ? "var(--warn)" : c.c) + '</div>'; }).join("");
+              + nxBar(x.plan > 0 ? x.out / x.plan * 100 : 0, x.bal < 0 ? "var(--warn)" : c.c) + '</div>'; }).join("") + '</div>';
     }
-    h += '<h3 class="nx-h3"><span>حركات ' + esc(mName(k).split(" ")[0]) + '</span><span class="num">' + arN(IT.length, "حركة") + '</span></h3>'
+    h += '<div class="card drcard"><h3 class="nx-h3"><span>حركات ' + esc(mName(k).split(" ")[0]) + '</span><span class="num">' + arN(IT.length, "حركة") + '</span></h3>'
       + (IT.length ? IT.slice(0, 12).map(function(it){
           var sx = it.s ? subOf(c, it.s) : null;
           return '<button class="nx-rowb" data-edit="' + esc(it.id) + '"><span class="f1"><b style="font-weight:500">' + esc(it.t && !/^(إدخال سريع|سُجّل تلقائياً)$/.test(it.t) ? it.t : "—") + '</b>'
             + '<span class="hint" style="display:block;font-size:12px">' + esc(String(it.d || "").slice(8, 10).replace(/^0/, "") + " " + (AR_M[+String(it.d || "").slice(5, 7) - 1] || "")) + (sx ? ' · ' + esc(sx.n) : '') + ' · ' + esc(nxSrc(it)) + '</span></span>'
             + '<b class="num">' + fmt(num(it.a)) + '</b></button>'; }).join("")
           + (IT.length > 12 ? '<p class="hint">و' + arN(IT.length - 12, "حركة") + ' أخرى في «المصروف».</p>' : '')
-        : '<p class="hint">ما طلع منه شي هالشهر.</p>')
+        : '<p class="hint">ما طلع منه شي هالشهر.</p>') + '</div>'
       + '<div class="nx-tools nx-drfoot">'
       + (bal < 0 || (row && row.gap > 0.5) ? '<button class="nx-btn sm" data-fcover="' + esc(c.k) + '">غطّه</button>' : '')
-      + '<button class="nx-btn sm g" data-envbulk="1">⇄ انقل</button>'
+      + '<button class="nx-btn sm' + (bal < 0 || (row && row.gap > 0.5) ? ' g' : '') + '" data-envbulk="1">⇄ نقل</button>'
+      + '<button class="nx-btn sm g" data-qadd="1">+ مصروف فيه</button>'
       + '<button class="nx-btn sm g" data-editcat="' + esc(c.k) + '">عدّل الصندوق</button></div>'
       + '</aside>';
     return '<div class="nxv nxdr">' + h + '</div>';
@@ -6196,7 +6305,8 @@ select.nx-in{flex:none;font-size:14px}
       + f.map(function(x, i){ return x.more ? "" : dlgField(x, i); }).join("")
       + '</div>';
     return '<div class="ovl" data-ovl="1"><div class="dlg' + (dlg.cls ? " " + dlg.cls : "") + '" role="dialog" aria-modal="true" aria-labelledby="dlgT">'
-      + '<h3 id="dlgT">' + esc(dlg.title) + '</h3>'
+      + '<div class="dlgh"><h3 id="dlgT">' + esc(dlg.title) + '</h3>'
+      + (dlg.cancel === false ? "" : '<button class="dlgx" data-dcancel="1" aria-label="إغلاق">✕</button>') + '</div>'
       + (dlg.msg ? '<p class="dmsg">' + dlg.msg + '</p>' : "")
       + (dlg.htmlAfter ? _fx + _hx : _hx + _fx)
       + (f.some(function(x){ return x.more; })
@@ -6211,7 +6321,7 @@ select.nx-in{flex:none;font-size:14px}
           : "")
       + '<div class="dacts">'
       + (dlg.cancel === false ? ""
-          : '<button class="act" data-dcancel="1">' + esc(dlg.cancel || "إلغاء") + '</button>')
+          : (dlg.cancel ? '<button class="act" data-dcancel="1">' + esc(dlg.cancel) + '</button>' : ""))
       + '<button class="act solid' + (dlg.danger ? " danger" : "") + '" data-dok="1">'
       + esc(dlg.ok || "حفظ") + '</button></div></div></div>';
   }
@@ -6328,8 +6438,7 @@ select.nx-in{flex:none;font-size:14px}
       if(fn2) fn2();
       render();
     };
-    var cn = document.querySelector("[data-dcancel]");
-    if(cn) cn.onclick = bail;
+    Array.prototype.slice.call(document.querySelectorAll("[data-dcancel]")).forEach(function(cn){ cn.onclick = bail; });
     var ov = document.querySelector("[data-ovl]");
     if(ov) ov.onclick = function(e){ if(e.target === ov) bail(); };
     (dlg.fields || []).forEach(function(x, i){
@@ -8590,10 +8699,7 @@ select.nx-in{flex:none;font-size:14px}
       var sel = catOf(ck); if(sel) show = show.concat([sel]);
     }
     var _mk = ui.month === todayKey() ? todayKey() : ui.month, _A = actuals(_mk);
-    var h = '<div class="nx-seg qaty" role="tablist">'
-      + '<button type="button" class="on" aria-selected="true">مصروف</button>'
-      + '<button type="button" data-qainc="1">دخل</button>'
-      + '<button type="button" data-qasav="1">ادّخار</button></div>'
+    var h = '<div class="qalab">الصندوق · وش يبقى بعدها</div>'
       + '<div class="qachips" role="radiogroup" aria-label="البند">'
       + show.map(function(c){
           var _av = effPlan(c, _mk), _lf = money(_av - (_A.by[c.k] || 0) - (c.k === ck ? amt : 0));
@@ -9075,7 +9181,7 @@ select.nx-in{flex:none;font-size:14px}
   function quickAddDlg(){
     var CS = qaCats(), def = ui.qaLast && catOf(ui.qaLast) ? ui.qaLast : (CS[0] ? CS[0].k : "");
     var fields = [
-      { label: "المبلغ", type: "calc", key: "a", value: "", ph: "0 — وتقدر تكتب 120+45" },
+      { label: "المبلغ · تقدر تكتب 120+45", type: "calc", key: "a", value: "", ph: "0" },
       { type: "hidden", key: "c", value: def },
       { type: "hidden", key: "s", value: "" },
       { label: "التاجر أو السبب", key: "t", value: "", ph: "اختياري — بنده · قهوة · هديّة لأمّي" },
@@ -9088,7 +9194,11 @@ select.nx-in{flex:none;font-size:14px}
           .map(function(a){ return { v: a.id, n: acctName(a.id) }; })) });
     }
     ask({ title: "مصروفٌ جديد", qa: true, live: true, htmlAfter: true, cls: "qadlg", fields: fields,
-      html: qaHTML, ok: "سجّل",
+      msg: '<span class="nx-seg qaty" role="tablist">'
+        + '<button type="button" class="on" aria-selected="true">مصروف</button>'
+        + '<button type="button" data-qainc="1">دخل</button>'
+        + '<button type="button" data-qasav="1">ادّخار</button></span>',
+      html: qaHTML, ok: "احفظ",
       foot: '<button class="mini" data-smsin="1">من رسالة البنك</button>',
       guard: function(v, by){
         if(!(num(calcAmt(String(by.a)) || by.a) > 0)) return "اكتب المبلغ";
@@ -9448,6 +9558,20 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     });
     return money(sum);
   }
+  function wkDays(c){
+    var a = new Date(wkStart() + "T12:00:00"), today = todayDate(), out = [];
+    for(var i = 0; i < 7; i++){
+      var d = new Date(a.getTime() + i * 86400000);
+      var ds = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()), sum = 0;
+      Object.keys(state.months).forEach(function(k){
+        (state.months[k].items || []).forEach(function(it){
+          if(it.c === c.k && String(it.d || "").slice(0, 10) === ds) sum += num(it.a);
+        });
+      });
+      out.push({ d: ds, a: money(sum), fu: ds > today, n: ["أ","إ","ث","أ","خ","ج","س"][d.getDay()] });
+    }
+    return out;
+  }
   function wkCard(){
     var L = visibleCats().filter(function(c){ return num(c.wk) > 0; });
     if(!L.length) return "";
@@ -9534,12 +9658,24 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     PD.by.forEach(function(v, i){ if(i < upto) prev += v; });
     var dPct = prev > 0 ? Math.round((cur / prev - 1) * 100) : null;
     var un = money(inc - allocated());
+    var nrm = function(arr){ var mx = Math.max.apply(null, arr.map(function(x){ return Math.abs(x); }).concat([1]));
+      return arr.map(function(x){ return Math.max(0, x) / mx * 100; }); };
+    var cum = [], cr = 0; for(var ci = 0; ci < upto; ci++){ cr += ND.by[ci] || 0; cum.push(cr); }
+    var S0 = tot + cr, bBox = [], bDay = [], bMon = [], bUn = [];
+    for(var bi = 0; bi < 5; bi++){
+      var at = Math.max(0, Math.round((upto - 1) * bi / 4));
+      bBox.push(S0 - (bi === 0 ? 0 : (cum[at] || 0)));
+      bDay.push(ND.by[Math.max(0, upto - 5 + bi)] || 0);
+      var mk5 = shift(k, bi - 4);
+      bMon.push(actuals(mk5).sum);
+      bUn.push(income(mk5) - actuals(mk5).sum);
+    }
     var h = '<div class="nx-k4">'
-      + nxKpi("في صناديقك", fmt(tot), W.cur ? '<span>' + arN(left, "يوم") + '</span>' : "", tot < 0 ? "neg" : "")
-      + nxKpi(W.cur ? "لك اليوم" : "صرف الصناديق", W.cur ? fmt(perDay) : fmt(cur), W.cur ? '<span>باليوم</span>' : "")
-      + nxKpi("صرف الشهر", fmt(A.sum), dPct === null ? "" : '<span class="' + (dPct > 0 ? "neg" : "pos") + '">'
-          + (dPct > 0 ? "+" : "") + dPct + '٪ عن ' + esc(mName(pk).split(" ")[0]) + '</span>')
-      + nxKpi("بلا وجهة", fmt(un), un > 0.5 ? '<button class="chip" data-tab="plan">وزّع</button>' : "", un < 0 ? "neg" : "")
+      + nxKpi("في صناديقك", fmt(tot), W.cur ? '<span>' + arN(left, "يوم") + '</span>' : "", tot < 0 ? "neg" : "", nrm(bBox), "#3b82f6")
+      + nxKpi(W.cur ? "لك اليوم" : "صرف الصناديق", W.cur ? fmt(perDay) : fmt(cur), W.cur ? '<span>باليوم</span>' : "", "", nrm(bDay), "#ff6a1a")
+      + nxKpi("صرف الشهر", fmt(A.sum), dPct === null ? "" : '<span class="' + (dPct > 0 ? "neg" : "pos") + '" title="عن ' + esc(mName(pk)) + ' في نفس اليوم">'
+          + (dPct > 0 ? "+" : "") + dPct + '٪</span>', "", nrm(bMon), "#8b5cf6")
+      + nxKpi("بلا وجهة", fmt(un), un > 0.5 ? '<button class="chip" data-tab="plan">وزّع</button>' : "", un < 0 ? "neg" : "", nrm(bUn), "#22c55e")
       + '</div>';
 
     var rate = function(r){
@@ -14984,7 +15120,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       }
       syncNow(false);
     });
-    on("[data-tab]", function(b){ ui.tab = b.getAttribute("data-tab");
+    on("[data-tab]", function(b){ ui.tab = b.getAttribute("data-tab"); ui.mpick = false;
       try{ sessionStorage.setItem("kh_tab", ui.tab); }catch(e){} render(); });
     on("[data-ledmode]", function(b){ ui.ledger = b.getAttribute("data-ledmode"); render(); });
     ch("[data-led]", function(el){
@@ -16732,7 +16868,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(a){ a.link = "ops"; save(); render(); }
     });
 
-    on("[data-settab]", function(){ ui.tab = "set";
+    on("[data-settab]", function(){ ui.tab = "set"; ui.mpick = false;
       try{ sessionStorage.setItem("kh_tab", "set"); }catch(e){} render(); });
     on("[data-sort]", function(b){ ui.sort = b.getAttribute("data-sort"); render(); });
     on("[data-zopen]", function(){ ui.zopen = !ui.zopen; render(); });
@@ -19326,6 +19462,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         if(kbClick("[data-dcancel]")){ e.preventDefault(); return; }
         dlg = null; render(); e.preventDefault(); return;
       }
+      if(ui.mpick){ ui.mpick = false; render(); e.preventDefault(); return; }
       if(ui.drawer){ ui.drawer = null; render(); e.preventDefault(); }
       return;
     }
