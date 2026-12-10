@@ -1926,7 +1926,60 @@ select.nx-in{flex:none;font-size:14px}
 .nx-seg i{display:block;height:100%}
 .nx-segbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0 12px}
 .nx-segbar i{display:block;height:100%;min-width:4px}
-.nx-t2m.nxtop{align-items:stretch}.nx-t2m.nxtop>.card{margin:0}.nx-t2m.nxtop .wspark{padding-top:6px;border:0;margin-bottom:0}
+.nx-t2m.nxtop{align-items:stretch}
+/* ui2: account views */
+.accvsw{display:flex;width:max-content;max-width:calc(100% - 32px);overflow-x:auto;margin:0 16px 8px}
+.accvsw button{white-space:nowrap!important;flex:none!important;padding:5px 12px!important;font-size:12.5px!important}
+.acc{--g1:#34373E;--g2:#16171A;color:#fff;border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(135deg,var(--g1),var(--g2));position:relative;overflow:hidden;cursor:pointer;min-width:0}
+.acc::after{content:"";position:absolute;inset:auto -30% -65% auto;width:120%;height:120%;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.acc.inv{--g1:#2FA463;--g2:#17663A}.acc.emg{--g1:#4C82FF;--g2:#1F4FCC}.acc.dbt{--g1:#E0524B;--g2:#A8302A}
+.acc.sel{outline:3px solid var(--accent);outline-offset:2px}
+.acc-t{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;opacity:.88;gap:6px}
+.acc-chip{width:24px;height:17px;border-radius:4px;background:linear-gradient(135deg,#E8C979,#B8913A);flex:none}
+.acc-n{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-b{font-size:20px;font-weight:600;line-height:1.25}
+.acc-f{font-size:10.5px;opacity:.72;min-height:14px}
+.accgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:4px 16px 0}
+.accgrid .acc{aspect-ratio:1.586}
+.acclg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2);padding:12px 16px 0}
+.acclg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px;background:#2A2D33}
+.acclg i.inv,.accbar i.inv,.accseg i.inv,.nxav.inv{background:#1F8A4C}
+.acclg i.emg,.accbar i.emg,.accseg i.emg,.nxav.emg{background:#2F6BFF}
+.acclg i.dbt,.accbar i.dbt,.accseg i.dbt,.nxav.dbt{background:#D9443D}
+.accbar i.ops,.accseg i.ops,.nxav.ops{background:#2A2D33}
+:root[data-theme="dark"] .accbar i.ops,:root[data-theme="dark"] .accseg i.ops,:root[data-theme="dark"] .nxav.ops{background:#8E939C}
+.accwal{display:flex;flex-direction:column;padding:4px 16px 0}
+.accwal .acc.strip{flex-direction:row;align-items:flex-start;height:50px;margin-bottom:-14px;padding-top:9px;font-size:12.5px;box-shadow:0 -3px 10px rgba(0,0,0,.12)}
+.accwal .acc.strip:hover{transform:translateY(-3px)}
+.accwal .acc.strip b{font-size:14px}
+.accwal .acc.big{min-height:170px;box-shadow:0 -3px 12px rgba(0,0,0,.18)}
+.accwal .acc.big .acc-b{font-size:28px}
+.acccols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:4px 16px 0;align-items:start}
+.acccol{background:var(--card-2);border-radius:12px;padding:10px}
+.acccol h4{margin:0;font:600 13px "Readex Pro",sans-serif;display:flex;align-items:center;gap:6px}
+.acccol h4 i{width:8px;height:8px;border-radius:50%;background:#2A2D33}
+.acccol.inv h4 i{background:#1F8A4C}.acccol.emg h4 i{background:#2F6BFF}.acccol.dbt h4 i{background:#D9443D}
+.acctot{font-size:18px;font-weight:600;margin:2px 0 4px}
+.acctile{background:var(--card);border-radius:10px;padding:8px 10px;margin-top:6px;border-inline-start:3px solid #2A2D33;cursor:pointer;display:flex;flex-direction:column}
+.acccol.inv .acctile{border-color:#1F8A4C}.acccol.emg .acctile{border-color:#2F6BFF}.acccol.dbt .acctile{border-color:#D9443D}
+.acctile.sel{box-shadow:0 0 0 2px var(--accent)}
+.acctile b{font-size:13px}.acctile span{font-size:11px;color:var(--ink-3)}.acctile em{font-style:normal;font-weight:600;font-size:14px;margin-top:2px}
+.accseg{margin:4px 16px 6px}
+.accsh{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.accsh.sel{background:var(--card-2)}
+.accsh .nxav{color:#fff}
+.accsh .f1{flex:1;min-width:0;display:flex;flex-direction:column}
+.accsh .f1 b{font-size:14px}
+.accbar{display:block;height:5px;background:var(--card-2);border-radius:3px;margin-top:5px;overflow:hidden}
+.accbar i{display:block;height:100%;border-radius:3px}
+.accv{display:flex;flex-direction:column;align-items:flex-end;text-align:end}
+.accv b{font-size:15px}.accv b.neg{color:var(--bad,#D9443D)}
+.accopen{margin-top:12px;border-top:1px solid var(--line)}
+@media (max-width:600px){
+  .accgrid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .accgrid .acc{scroll-snap-align:start}
+}.nx-t2m.nxtop>.card{margin:0}.nx-t2m.nxtop .wspark{padding-top:6px;border:0;margin-bottom:0}
 .nxmn{margin-bottom:14px}
 
 .nx-t2r{display:grid;gap:14px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
@@ -13181,6 +13234,104 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       .replace(/<div class="sec( [^"]*)?"><h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/div>/g,
       function(m, sc, t, rest){ return '<div class="nx-ch nxsh"><h2>' + t + '</h2>' + rest + '</div>'; });
   }
+  var AVIEWS = [["list","قائمة"],["cards","بطاقات"],["wallet","محفظة"],["cols","الغرض"],["share","النصيب"]];
+  function acctView(){
+    var v = state.acctView || "list";
+    for(var i=0;i<AVIEWS.length;i++) if(AVIEWS[i][0] === v) return v;
+    return "list";
+  }
+  function acctTone(a){
+    if(isDebt(a)) return "dbt";
+    var lk = a.link || "ops";
+    if(lk.charAt(0) === "g") return "emg";
+    if(lk.charAt(0) === "i") return "inv";
+    return "ops";
+  }
+  var ATONE = { ops: "للصرف", emg: "للطوارئ والأهداف", inv: "للاستثمار", dbt: "عليك" };
+  function acctFoot(a){
+    var lk = a.link || "";
+    if(lk.charAt(0) === "g"){
+      for(var i=0;i<state.goals.length;i++){
+        var g = state.goals[i];
+        if(g.id === lk.slice(2)){
+          var tg = goalTarget ? num(goalTarget(g)) : 0;
+          return tg > 0 ? Math.round(100 * linkedSum(lk) / tg) + "٪ من الهدف" : esc(g.n);
+        }
+      }
+    }
+    if(a.card) return '<span class="mono">•••• ' + esc(String(a.card).slice(-4)) + '</span>';
+    return esc(kindName(kindOf(a)));
+  }
+  function acctSub(a, withBank){
+    var P = [], n = String(a.n || "").trim(), L = acctPurpose(a).t;
+    if(withBank && a.bank && a.bank !== n) P.push(a.bank);
+    if(L && L !== n) P.push(L);
+    return P.join(" · ");
+  }
+  function acctVisList(A){
+    return A.filter(function(a){ return acctVisible(a) || (ui.showArchAcct && a.arch); });
+  }
+  function acctCC(a, extra){
+    var L = acctPurpose(a), t = acctTone(a);
+    return '<div class="acc ' + t + (extra || "") + (ui.openAcct[a.id] ? " sel" : "") + '" data-avopen="' + a.id + '">'
+      + '<div class="acc-t"><span>' + esc(a.bank || "") + '</span>'
+      + (kindOf(a) === "bank" || kindOf(a) === "card" ? '<i class="acc-chip"></i>' : '<span>' + esc(kindName(kindOf(a))) + '</span>') + '</div>'
+      + '<div><div class="acc-n">' + esc(a.n) + (acctSub(a) ? ' · ' + esc(acctSub(a)) : "") + '</div>'
+      + '<div class="acc-b mono">' + (isDebt(a) ? "‎−" : "") + fmt(Math.abs(num(a.bal))) + '</div></div>'
+      + '<div class="acc-f">' + acctFoot(a) + '</div></div>';
+  }
+  function acctViewHTML(A, v){
+    var L = acctVisList(A), h = "";
+    if(!L.length) return '<div class="nores">لا حسابات تظهر بالمرشّحات الحالية</div>';
+    if(v === "cards"){
+      h = '<div class="accgrid">' + L.map(function(a){ return acctCC(a); }).join("") + '</div>'
+        + '<div class="acclg"><span><i class="ops"></i>تشغيلي</span><span><i class="emg"></i>طوارئ وأهداف</span>'
+        + '<span><i class="inv"></i>استثمار</span>' + (L.some(isDebt) ? '<span><i class="dbt"></i>عليك</span>' : "") + '</div>';
+    } else if(v === "wallet"){
+      var sel = null;
+      L.forEach(function(a){ if(ui.walSel === a.id) sel = a; });
+      if(!sel){ sel = L[0]; L.forEach(function(a){ if(state.salaryAcct === a.id) sel = a; }); }
+      var rest = L.filter(function(a){ return a !== sel; });
+      h = '<div class="accwal">' + rest.map(function(a){
+          return '<div class="acc ' + acctTone(a) + ' strip" data-walsel="' + a.id + '">'
+            + '<span>' + esc((a.bank && a.bank !== a.n ? a.bank + " · " : "") + a.n) + '</span>'
+            + '<b class="mono">' + (isDebt(a) ? "‎−" : "") + fmt(Math.abs(num(a.bal))) + '</b></div>';
+        }).join("") + acctCC(sel, " big") + '</div>';
+    } else if(v === "cols"){
+      var G = { ops: [], emg: [], inv: [], dbt: [] };
+      L.forEach(function(a){ G[acctTone(a)].push(a); });
+      h = '<div class="acccols">' + ["ops","emg","inv","dbt"].map(function(k){
+        if(!G[k].length) return "";
+        var t = 0; G[k].forEach(function(a){ t += Math.abs(num(a.bal)); });
+        return '<div class="acccol ' + k + '"><h4><i></i>' + ATONE[k] + '</h4>'
+          + '<div class="acctot mono">' + (k === "dbt" ? "‎−" : "") + fmt(t) + '</div>'
+          + G[k].map(function(a){
+              return '<div class="acctile' + (ui.openAcct[a.id] ? " sel" : "") + '" data-avopen="' + a.id + '">'
+                + '<b>' + esc(a.n) + '</b><span>' + esc(a.bank && a.bank !== a.n ? a.bank : kindName(kindOf(a))) + '</span>'
+                + '<em class="mono">' + fmt(Math.abs(num(a.bal))) + '</em></div>';
+            }).join("") + '</div>';
+      }).join("") + '</div>';
+    } else if(v === "share"){
+      var P = L.filter(function(a){ return !isDebt(a) && num(a.bal) > 0; })
+               .sort(function(x, y){ return num(y.bal) - num(x.bal); });
+      var D = L.filter(function(a){ return isDebt(a) || num(a.bal) <= 0; });
+      var T = 0; P.forEach(function(a){ T += num(a.bal); });
+      h = '<div class="nx-segbar accseg">' + P.map(function(a){
+          return '<i class="' + acctTone(a) + '" style="flex:' + num(a.bal) + '"></i>'; }).join("") + '</div>';
+      h += P.concat(D).map(function(a){
+        var pc = T > 0 && !isDebt(a) ? Math.round(100 * Math.max(0, num(a.bal)) / T) : 0;
+        return '<div class="accsh' + (ui.openAcct[a.id] ? " sel" : "") + '" data-avopen="' + a.id + '">'
+          + '<span class="nxav ' + acctTone(a) + '">' + esc(String(a.n || "").charAt(0)) + '</span>'
+          + '<span class="f1"><b>' + esc(a.n) + '</b><span class="mu sm">' + esc(acctSub(a, true)) + '</span>'
+          + '<span class="accbar"><i class="' + acctTone(a) + '" style="width:' + pc + '%"></i></span></span>'
+          + '<span class="accv"><b class="mono' + (isDebt(a) ? " neg" : "") + '">' + (isDebt(a) ? "‎−" : "") + fmt(Math.abs(num(a.bal))) + '</b>'
+          + '<span class="mu sm">' + (isDebt(a) ? "عليك" : pc + "٪") + '</span></span></div>';
+      }).join("");
+    }
+    var OP = L.filter(function(a){ return ui.openAcct[a.id]; });
+    if(OP.length) h += '<div class="accopen">' + OP.map(acctRow).join("") + '</div>';
+    return h;
+  }
   function viewAccts(){
     var A = accts(), h = "";
     var ops = opsAssets();
@@ -13333,8 +13484,12 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     cutA("where");
     var qy = acctQuery(), hid = hiddenCount(), PIN = pinnedAccts(), ARC = archAccts();
     h += '<div class="sec"><h2>حساباتك</h2><span class="hint">'
-      + (qy ? "نتيجة البحث" : "اضغط الحساب لتعديله") + '</span></div><div class="card">';
+      + (qy ? "نتيجة البحث" : "اضغط الحساب لفتحه") + '</span></div><div class="card">';
 
+    var AV = acctView();
+    h += '<div class="nx-seg accvsw">' + AVIEWS.map(function(x){
+        return '<button class="' + (AV === x[0] ? "on" : "") + '" data-aview="' + x[0] + '">' + x[1] + '</button>';
+      }).join("") + '</div>';
     h += '<div class="atools">'
       + '<input class="asearch" data-acctq="1" placeholder="ابحث باسم البنك أو الحساب"'
       + ' value="' + esc(ui.acctQ || "") + '">'
@@ -13344,7 +13499,9 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
                       + 'المؤرشفة ' + ARC.length + '</button>' : "")
       + '</div>';
 
-    if(qy){
+    if(AV !== "list"){
+      h += acctViewHTML(A, AV);
+    } else if(qy){
       var hits = A.filter(acctVisible);
       h += hits.length
         ? hits.map(function(a){
@@ -17035,6 +17192,15 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       ui.openBank[k] = (ui.openBank[k] === false) ? true : false;
       render();
     });
+    on("[data-aview]", function(b){
+      state.acctView = b.getAttribute("data-aview"); save(); render();
+    });
+    on("[data-walsel]", function(b){ ui.walSel = b.getAttribute("data-walsel"); render(); });
+    on("[data-avopen]", function(b){
+      var id = b.getAttribute("data-avopen");
+      ui.openAcct[id] = !ui.openAcct[id];
+      render();
+    });
     on("[data-acct]", function(b, e){
       if(e.target.closest("input") || e.target.closest("button")) return;
       var id = b.getAttribute("data-acct");
@@ -17651,7 +17817,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+69";
+  var APP_VERSION = "0.2-beta+70";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
