@@ -9304,7 +9304,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       foot: ((navigator.clipboard && navigator.clipboard.readText)
         ? '<button class="mini" data-smspaste="1">الصق من الحافظة</button>' : "")
         + '<button class="mini" data-smsbox="1">' + (smsBox() ? "التسجيل التلقائي: مربوط" : "التسجيل التلقائي") + '</button>'
-        + '<button class="mini" data-smsios="1">اختصار الآيفون</button>',
+        + (smsIosOn() ? '<button class="mini" data-smsios="1">اختصار الآيفون</button>' : ""),
       ok: "اقرأ",
       guard: function(v, by){ return String(by.t || "").trim() ? "" : "الصق رسالةً أوّلاً"; },
       onOk: function(v, by){ smsReview(by.t, false, by.t === pre && src ? src : "paste"); } });
@@ -9419,7 +9419,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     ask({ title: "التسجيل التلقائي",
       msg: "الصق رابطَ صندوق الرسائل كما هو، ومعه <b>?k=</b> والمفتاح. يسحب مصروف منه رسائلَ البنك كلّما فتحته، ويسجّل ما يعرف بندَه.",
       fields: [{ label: "رابط الصندوق", key: "u", value: smsBox(), ph: "https://…/in?k=…" }],
-      foot: '<button class="mini" data-smsios="1">اختصار الآيفون</button>'
+      foot: (smsIosOn() ? '<button class="mini" data-smsios="1">اختصار الآيفون</button>' : "")
         + (smsBox() ? '<button class="mini bad" data-smsboxoff="1">افصل الصندوق</button>' : ""),
       ok: "احفظ",
       guard: function(v, by){
@@ -9432,6 +9432,8 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
         if(state.smsBox) smsPull(true);
       } });
   }
+  var SMS_IOS_LIVE = true;   /* shortcuts/ في الجذر: موقَّع برابط الحيّة (0.3) */
+  function smsIosOn(){ return SMS_IOS_LIVE || /-beta|dev/.test(APP_VERSION); }
   var SMS_IOS = [
     { f: "مصروف-رسالة.shortcut", n: "مصروف-رسالة", tag: "يفتح مصروف",
       d: "كلّ ما وصلتك رسالة شراء يفتح مصروف والعملية جاهزة تراجعها. الرابط داخل الاختصار، فما تكتب ولا ترسل أي رابط." }
@@ -9834,7 +9836,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
         + '<button type="button" data-qasav="1">ادّخار</button></span>',
       html: qaHTML, ok: "احفظ",
       foot: '<button class="mini" data-smsin="1">من رسالة البنك</button>'
-        + '<button class="mini" data-smsios="1">اختصار الآيفون</button>',
+        + (smsIosOn() ? '<button class="mini" data-smsios="1">اختصار الآيفون</button>' : ""),
       guard: function(v, by){
         if(!(num(calcAmt(String(by.a)) || by.a) > 0)) return "اكتب المبلغ";
         if(!by.c || !catOf(by.c)) return "اختر البند";
@@ -14821,9 +14823,9 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     h += '<div class="sec"><h2>رسائل البنك</h2>'
       + '<span class="hint">' + (smsBox() ? "صندوق الرسائل مربوط" : "سجّل من الرسالة نفسها") + '</span></div>'
       + '<div class="card">'
-      + '<div class="mrow"><span class="mn">اختصار الآيفون'
+      + (smsIosOn() ? '<div class="mrow"><span class="mn">اختصار الآيفون'
       + '<span class="ms">ثبّته مرّة، وكلّ رسالة شراء من البنك تفتح مصروف والعملية جاهزة. فيه زرّ التحميل والشرح كامل.</span></span>'
-      + '<button class="mini on" data-smsios="1">افتحه</button></div>'
+      + '<button class="mini on" data-smsios="1">افتحه</button></div>' : "")
       + '<div class="mrow"><span class="mn">الصق رسالة'
       + '<span class="ms">انسخ رسالة البنك أو أكثر والصقها، وتراجعها قبل ما تنسجل.</span></span>'
       + '<button class="mini" data-smsin="1">الصق</button></div>'
@@ -18178,7 +18180,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+79";
+  var APP_VERSION = "0.3-beta+80";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");

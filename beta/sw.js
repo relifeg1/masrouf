@@ -10,7 +10,7 @@
  * ولا تُخزَّن بيانات المستخدم هنا إطلاقاً — هي في localStorage، ومسح
  * ذاكرة العامل لا يمسّها.
  */
-var VERSION = 'masrouf-beta-0.2-beta+79';
+var VERSION = 'masrouf-beta-0.3-beta+80';
 var SHELL = [
   './',
   './index.html',
