@@ -9507,7 +9507,8 @@ select.nx-in{flex:none;font-size:14px}
         + '<button type="button" data-qainc="1">دخل</button>'
         + '<button type="button" data-qasav="1">ادّخار</button></span>',
       html: qaHTML, ok: "احفظ",
-      foot: '<button class="mini" data-smsin="1">من رسالة البنك</button>',
+      foot: '<button class="mini" data-smsin="1">من رسالة البنك</button>'
+        + '<button class="mini" data-smsios="1">اختصار الآيفون</button>',
       guard: function(v, by){
         if(!(num(calcAmt(String(by.a)) || by.a) > 0)) return "اكتب المبلغ";
         if(!by.c || !catOf(by.c)) return "اختر البند";
@@ -14347,6 +14348,20 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '</div></div>';
     }
 
+    h += '<div class="sec"><h2>رسائل البنك</h2>'
+      + '<span class="hint">' + (smsBox() ? "التسجيل التلقائي مربوط" : "سجّل من الرسالة نفسها") + '</span></div>'
+      + '<div class="card">'
+      + '<div class="mrow"><span class="mn">اختصار الآيفون'
+      + '<span class="ms">ثبّته مرّة، وكلّ رسالة شراء من البنك تفتح مصروف والعملية جاهزة. فيه زرّ التحميل والشرح كامل.</span></span>'
+      + '<button class="mini on" data-smsios="1">افتحه</button></div>'
+      + '<div class="mrow"><span class="mn">الصق رسالة'
+      + '<span class="ms">انسخ رسالة البنك أو أكثر والصقها، وتراجعها قبل ما تنسجل.</span></span>'
+      + '<button class="mini" data-smsin="1">الصق</button></div>'
+      + '<div class="mrow"><span class="mn">التسجيل التلقائي'
+      + '<span class="ms">اربط رابط صندوق الرسائل، ومصروف يسحب منه كلّ ما تفتحه.</span></span>'
+      + '<button class="mini" data-smsbox="1">' + (smsBox() ? "مربوط" : "اربط") + '</button></div>'
+      + '</div>';
+
     gdWarm();   /* قبل أن يضغط أحد — وإلّا حُجبت النافذة */
 
     h += devHTML();
@@ -17889,7 +17904,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+71";
+  var APP_VERSION = "0.2-beta+72";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
