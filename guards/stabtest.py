@@ -81,6 +81,8 @@ fr.onload=function(){
     function(){ var t=d.querySelector('[data-tab="plan"]'); if(t) t.click(); },
     function(){ L.push("بعد العودة: قائمة البنود في العمود " + sideOf(/بنود|المصروف مقابل/)); },
     function(){ var t=d.querySelector("[data-settab]"); if(t) t.click(); },
+    /* «للمطوّر» مطويّةٌ افتراضياً — تُفتح ليُوصل إلى المراقب */
+    function(){ var g=d.querySelector('[data-setdev][aria-expanded="false"]'); if(g) g.click(); },
     function(){ var a=d.querySelectorAll("[data-setsec]");
       for(var j=0;j<a.length;j++) if(/مراقب/.test(a[j].textContent||"")){ a[j].click(); break; } },
     function(){
