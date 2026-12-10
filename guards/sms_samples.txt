@@ -1,0 +1,249 @@
+# عيّنات رسائل البنوك — ما يُنتظر من المحلّل لكلّ رسالة
+#
+# يشغّلها: python3 guards/smstest.py        (يحتاج node)
+# ولعرض قراءة ملفٍّ صدّرته من «مراقب الرسائل»:  python3 guards/smstest.py --show ملف.txt
+#
+# الشكل: «---» ثم نصّ الرسالة كما وصل، ثم سطرٌ يبدأ بـ «>>>» فيه JSON بما يُنتظر.
+# تُفحص الحقول المكتوبة وحدها. «day» = أوّل عشر خانات من date.
+# الأسطر التي تبدأ بـ # تعليقات. وأرقام البطاقات هنا مبدّلة، والأسماء متخيَّلة.
+#
+# ── إضافة بنك جديد ──
+# ١) من «مراقب الرسائل» في الإعدادات اضغط «صدّر العيّنات» (أرقام البطاقات تُبدَّل تلقائياً).
+#    أو اكتب رسائله هنا بيدك: شراء نقاط بيع، شراء إنترنت، حوالة صادرة، واردة، مرفوضة، رمز تحقق.
+# ٢) الصقها هنا تحت قسمٍ باسمه، وصحّح سطر >>> إلى الصحيح، وشغّل الحارس: سيفشل.
+# ٣) في src/masrouf.html داخل SMS: أضف سطراً في BANKS (id واسم وبصمة sig)،
+#    وعبارات أنواعه الجديدة في KINDS، واستثناءً في parse إن خالف شكلُ حقلٍ المعروف.
+# ٤) شغّل الحارس حتى ينجح كلّه — القديم قبل الجديد — ثم ابنِ البيتا.
+
+
+# ════ الإنماء (افتراضي، بلا بصمة) ════
+---
+شراء عبر نقاط بيع SAR 118
+بطاقة 4545* مدى- ApplePay
+من AlJeri  al*
+في 00:06 26-11-26
+>>> {"bank": "alinma", "bankGuess": true, "kind": "pos", "amount": 118, "spent": 118, "card": "4545", "merchant": "AlJeri al", "day": "2026-11-26"}
+---
+حوالة صادرة داخلية
+مبلغ 100.00 ريال
+لـ MainAccount
+لحساب *3100
+في 26-11-30 21:32
+>>> {"bank": "alinma", "bankGuess": true, "kind": "self_out", "amount": 100, "account": "3100", "to": "MainAccount", "day": "2026-11-30"}
+---
+شراء إنترنت
+مبلغ 70.67 SAR
+بطاقة 4545* مدى-ApplePay
+حساب *3100
+من MYSR Jahez*
+في 22:40 26-12-01
+>>> {"bank": "alinma", "bankGuess": true, "kind": "online", "amount": 70.67, "spent": 70.67, "card": "4545", "account": "3100", "merchant": "MYSR Jahez", "day": "2026-12-01"}
+---
+شراء عبر نقاط بيع SAR 26
+بطاقة 4545* مدى- ApplePay
+من MCDONALDS
+في 11:52 26-12-01
+>>> {"bank": "alinma", "bankGuess": true, "kind": "pos", "amount": 26, "spent": 26, "card": "4545", "merchant": "MCDONALDS", "day": "2026-12-01"}
+---
+Incoming Local Transfer
+Amount 164.51 SAR
+From SALLA PLAT*
+Account *0021
+At 26-12-02 08:32
+>>> {"bank": "alinma", "bankGuess": true, "kind": "transfer_in", "amount": 164.51, "account": "0021", "from": "SALLA PLAT", "day": "2026-12-02"}
+---
+رمز التفعيل: 9360
+المبلغ: 36 SAR
+لـ تحويل داخلي
+>>> {"bank": "alinma", "bankGuess": true, "kind": "otp", "amount": 36}
+---
+حوالة واردة 36 ريال
+من AHMAD SALE*; *7100
+في 23:18 12-07-2026
+>>> {"bank": "alinma", "bankGuess": true, "kind": "transfer_in", "amount": 36, "fromAccount": "7100", "from": "AHMAD SALE", "day": "2026-12-07"}
+---
+حوالة صادرة داخلية
+مبلغ 36.00 ريال
+لـ MainAccount
+لحساب *3100
+في 26-12-07 23:18
+>>> {"bank": "alinma", "bankGuess": true, "kind": "self_out", "amount": 36, "account": "3100", "to": "MainAccount", "day": "2026-12-07"}
+---
+Incoming Local Transfer
+Amount 378.15 SAR
+From SALLA PLAT*
+Account *0021
+At 26-12-09 07:15
+>>> {"bank": "alinma", "bankGuess": true, "kind": "transfer_in", "amount": 378.15, "account": "0021", "from": "SALLA PLAT", "day": "2026-12-09"}
+
+# ════ D360 ════
+---
+عملية مرفوضة: الرصيد غير كافي
+‏مبلغ: EUR 5.22 (SAR 22.10)‏
+‏بطاقة:*0101 - Visa‏
+‏لدى: GOOGLE*WORKSPACE AZA‏
+‏في: 2026-11-05 13:58:17‏
+>>> {"bank": "d360", "kind": "declined", "amount": 22.1, "card": "0101", "merchant": "GOOGLE*WORKSPACE AZA", "day": "2026-11-05"}
+---
+عملية مرفوضة: الرصيد غير كافي
+‏مبلغ: EUR 5.22 (SAR 22.10)‏
+‏بطاقة:*0101 - Visa‏
+‏لدى: Google Workspace_aza‏
+‏في: 2026-11-05 21:28:45‏
+>>> {"bank": "d360", "kind": "declined", "amount": 22.1, "card": "0101", "merchant": "Google Workspace_aza", "day": "2026-11-05"}
+---
+عملية مرفوضة: الرصيد غير كافي
+‏مبلغ: EUR 5.22 (SAR 22.09)‏
+‏بطاقة:*0101 - Visa‏
+‏لدى: Google Workspace_aza‏
+‏في: 2026-11-06 16:54:18‏
+>>> {"bank": "d360", "kind": "declined", "amount": 22.09, "card": "0101", "merchant": "Google Workspace_aza", "day": "2026-11-06"}
+---
+اضافة باستخدام آبل باى
+‏مبلغ:SAR 550‏
+‏بطاقة:*4411 - mada‏
+‏إلى:*9211‏
+‏في:08/11/2026 18:13:06‏
+>>> {"bank": "d360", "kind": "topup", "amount": 550, "account": "9211", "day": "2026-11-08"}
+---
+شراء دولي عبر الانترنت
+‏مبلغ: SAR 13.98‏
+‏بطاقة: *0101 - VISA Ecommerce‏
+‏الرسوم: 0.00‏
+‏لدى: APPLE.COM/BILL‏
+‏رقم الحساب: *9211‏
+‏الدولة: Ireland‏
+‏في: 18:13 2026-11-08‏
+>>> {"bank": "d360", "kind": "online", "amount": 13.98, "spent": 13.98, "card": "0101", "account": "9211", "merchant": "APPLE.COM/BILL", "fee": 0, "day": "2026-11-08"}
+---
+شراء دولي عبر الانترنت
+‏مبلغ: SAR 499.99‏
+‏بطاقة: *0101 - VISA Ecommerce‏
+‏الرسوم: 0.00‏
+‏لدى: APPLE.COM/BILL‏
+‏رقم الحساب: *9211‏
+‏الدولة: Ireland‏
+‏في: 18:13 2026-11-08‏
+>>> {"bank": "d360", "kind": "online", "amount": 499.99, "spent": 499.99, "card": "0101", "account": "9211", "merchant": "APPLE.COM/BILL", "fee": 0, "day": "2026-11-08"}
+---
+شراء دولي عبر الانترنت
+‏مبلغ: EUR 5.22 (SAR 22.02)‏
+‏بطاقة: *0101 - VISA (Ecommerce)‏
+‏الرسوم: SAR 0.00‏
+‏لدى: GOOGLE*WORKSPACE AZALE‏
+‏رقم الحساب: *9211‏
+‏الدولة: Ireland‏
+‏في: 20:23 2026-11-09‏
+>>> {"bank": "d360", "kind": "online", "amount": 22.02, "spent": 22.02, "card": "0101", "account": "9211", "merchant": "GOOGLE*WORKSPACE AZALE", "fee": 0, "day": "2026-11-09"}
+---
+عملية مرفوضة: الرصيد غير كافي
+‏مبلغ: USD 5.00 (SAR 18.77)‏
+‏بطاقة:*0101 - Visa‏
+‏لدى: OBSIDIAN‏
+‏في: 2026-11-10 03:28:50‏
+>>> {"bank": "d360", "kind": "declined", "amount": 18.77, "card": "0101", "merchant": "OBSIDIAN", "day": "2026-11-10"}
+---
+عملية مرفوضة: الرصيد غير كافي
+‏مبلغ: USD 5.00 (SAR 18.77)‏
+‏بطاقة:*0101 - Visa‏
+‏لدى: OBSIDIAN‏
+‏في: 2026-11-10 14:56:50‏
+>>> {"bank": "d360", "kind": "declined", "amount": 18.77, "card": "0101", "merchant": "OBSIDIAN", "day": "2026-11-10"}
+
+# ════ الراجحي ════
+---
+خدمة الادخار الذكي
+مبلغ SAR 7.42
+الى:3412
+من 0019
+في 6/12/26 01:13
+>>> {"bank": "rajhi", "kind": "saving", "amount": 7.42, "fromAccount": "0019", "toAccount": "3412", "day": "2026-12-06"}
+---
+شراء PoS
+عبر:4411;مدى-ابل باي
+بـSAR 8
+لـHadeel Al
+؜6/12/26 07:57
+>>> {"bank": "rajhi", "kind": "pos", "amount": 8, "spent": 8, "card": "4411", "merchant": "Hadeel Al", "day": "2026-12-06"}
+---
+حوالة بين حساباتك
+مبلغ:100SR
+من:5015
+إلى:0019
+17:22 6/12/26
+>>> {"bank": "rajhi", "kind": "self_out", "amount": 100, "fromAccount": "5015", "toAccount": "0019", "day": "2026-12-06"}
+---
+شراء PoS
+عبر:4411;مدى-ابل باي
+بـSAR 110
+لـKobe Burg
+؜6/12/26 17:23
+>>> {"bank": "rajhi", "kind": "pos", "amount": 110, "spent": 110, "card": "4411", "merchant": "Kobe Burg", "day": "2026-12-06"}
+---
+خدمة الادخار الذكي
+مبلغ SAR 3.82
+الى:3412
+من 0019
+في 7/12/26 01:26
+>>> {"bank": "rajhi", "kind": "saving", "amount": 3.82, "fromAccount": "0019", "toAccount": "3412", "day": "2026-12-07"}
+---
+تم إضافة 0.23 ريال إجمالي الاسترداد النقدي إلى بطاقتك الرقمية كاش باك المنتهية بـ 0810
+>>> {"bank": "rajhi", "kind": "cashback", "amount": 0.23, "card": "0810"}
+
+# ════ يور باي ════
+---
+شراء عبر نقاط بيع
+مبلغ: SAR 25.50
+بطاقة: ***1234
+من: STARBUCKS RIYAD..
+الرصيد المتبقي: 300.10
+في: 05-12-2026 14:30
+>>> {"bank": "urpay", "kind": "pos", "amount": 25.5, "spent": 25.5, "card": "1234", "merchant": "STARBUCKS RIYAD", "day": "2026-12-05"}
+---
+شراء دولي
+مبلغ: USD 10.00
+بطاقة: ***1234
+من: NETFLIX.COM
+الدولة: US
+الرصيد المتبقي: 200
+في: 06-12-2026 09:05
+>>> {"bank": "urpay", "kind": "online", "amount": 37.5, "spent": 37.5, "card": "1234", "merchant": "NETFLIX.COM", "estimated": true, "day": "2026-12-06"}
+---
+حوالة محلية
+مبلغ: SAR 150
+إلى: MOHAMMED
+الرصيد الحالي: 50
+في: 07-12-2026 10:00
+>>> {"bank": "urpay", "kind": "transfer", "amount": 150, "day": "2026-12-07"}
+---
+رمز التحقق: 123456
+لا تشاركه مع أحد
+>>> {"bank": "urpay", "kind": "otp"}
+---
+تمت إضافة بطاقتك إلى Apple Pay بنجاح
+>>> {"bank": "urpay", "kind": "notice"}
+
+# ════ الراجحي ════
+---
+شراء إنترنت
+بطاقة:4411 ;مدى
+مبلغ:SAR 45.5
+لـAMAZON SA
+رسوم وضريبة:1.15
+8/12/26 20:10
+>>> {"bank": "rajhi", "kind": "online", "amount": 45.5, "spent": 46.65, "card": "4411", "merchant": "AMAZON SA", "fee": 1.15, "day": "2026-12-08"}
+---
+حوالة صادرة
+مبلغ:SAR 500
+لـKhalid Ali
+رسوم وضريبة: 0.58
+عبر:4411;
+9/12/26 11:11
+>>> {"bank": "rajhi", "kind": "transfer_out", "amount": 500, "spent": 500.58, "card": "4411", "to": "Khalid Ali", "fee": 0.58, "day": "2026-12-09"}
+---
+تم رفض العملية
+بطاقة:4411 ;مدى
+مبلغ:SAR 99
+لـNOON
+9/12/26 12:00
+>>> {"bank": "rajhi", "kind": "declined", "amount": 99, "card": "4411", "merchant": "NOON", "day": "2026-12-09"}
