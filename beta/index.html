@@ -2880,6 +2880,73 @@ select.nx-in{flex:none;font-size:14px}
   .ovl{align-items:center !important;padding:16px !important}
   .dlg{border-radius:18px !important;width:min(480px,100%) !important;padding:18px !important}
 }
+
+/* ui2: الإدخال السريع */
+.nxq .nx-ch{align-items:flex-start;flex-wrap:wrap}
+.nx-k3q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.nx-k3q>div{background:var(--card-2);border-radius:10px;padding:9px 12px;display:grid}
+.nx-k3q b{font:700 20px/1.2 "Readex Pro",var(--font-ar,sans-serif)}
+.nxqt td{vertical-align:middle}
+.nxqt tr.sr td{background:color-mix(in srgb,var(--card-2) 45%,transparent);padding-block:5px;font-size:13.5px}
+.nxqt tr.flash td{background:var(--ok-soft)}
+.qq-n{display:grid;gap:1px;min-width:0}
+.qq-n>b{font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.qq-n>s{text-decoration:none;font-size:12.5px;color:var(--ink-3);white-space:normal}
+.qq-bar{width:140px;margin-top:4px}
+.qq-ic{border:0;cursor:pointer}
+.qq-sx{min-height:22px;font-size:12px;padding:0 8px}
+.qq-ck0{width:24px;flex:none}
+.nxq .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center;font-size:12px;flex:none;color:#fff;cursor:pointer;padding:0}
+.nxq .ck.sm{width:20px;height:20px}
+.nxq .ck.on{background:var(--ok);border-color:var(--ok)}
+.qq-w{display:inline-flex;align-items:center;gap:4px}
+.nx-qi{width:92px;border:1px solid transparent;background:transparent;border-radius:7px;padding:4px 6px;text-align:end;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.nx-qi.sp{border-color:var(--line);background:var(--card)}
+.nx-qi:hover,.nx-qi:focus{border-color:var(--line);background:var(--card);outline:none}
+.nx-qi:focus-visible{outline:2.5px solid var(--accent);outline-offset:1px}
+.qq-plus{border:0;background:var(--card-2);color:var(--ink-2);width:26px;height:26px;border-radius:7px;cursor:pointer;font-weight:700}
+@media (max-width:620px){ .nx-k3q{grid-template-columns:minmax(0,1fr)} .qq-bar{width:90px} }
+/* ui2: الخطة */
+.nxinc .nx-ch{align-items:flex-start}
+.nxinc-r{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.nxinc-r label{display:grid;gap:3px}
+.nxinc-r .nx-qi{width:120px;min-height:40px;font-size:16px}
+.nxinc-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:12px;background:var(--card-2)}
+.nxinc-bar i{display:block}
+.nxinc .nx-ins .f1>s{white-space:normal}
+.nx-t2e{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-top:14px}
+.nx-col{display:grid;gap:14px;align-content:start}
+@media (max-width:760px){ .nx-t2e{grid-template-columns:minmax(0,1fr)} }
+.nx-t2e .nx-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.nx-t2e .nx-row:last-child{border-bottom:0}
+.nx-t2e .nx-row b{font-weight:600}
+.nxv .chip.r{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);box-shadow:none}
+.nxrules .sec{margin:0 0 8px;padding:0;border:0}
+.nxrules .sec h2{font-size:16px}
+.nxrules>.card{border:0;box-shadow:none;padding:0;margin:0;background:none}
+.nxrules .acts{margin-top:8px}
+.nxpt>.nx-ch{padding:14px 16px 6px}
+
+/* ui2: الأهداف والأمنيات */
+.nx-gw{display:grid;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;margin-bottom:14px}
+@media (max-width:900px){ .nx-gw{grid-template-columns:minmax(0,1fr)} }
+.nxgoals .ngr{align-items:flex-start;padding:10px 6px}
+.ngr-t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ngr-t b:first-child{font-weight:600}
+.ngr-s{display:flex;justify-content:space-between;gap:6px;margin-top:3px}
+.nxgoals .nx-bar{margin-top:6px}
+.ngp{background:var(--card-2);border-radius:10px;padding:10px 12px;margin:2px 0 8px}
+.ngp .chip{min-height:28px}
+.ngarch{margin-top:10px}
+.ngarch .ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none;color:#fff;background:var(--ok)}
+
+.nxwall .nx-ch{flex-wrap:wrap}
+.nxwall .wfil.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-2);gap:2px;margin:0}
+.nxwall .wfil.seg .chip{background:none;box-shadow:none;border-radius:8px;min-height:30px;color:var(--ink-3)}
+.nxwall .wfil.seg .chip.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.nxwall .wfil.seg .chip i{font-style:normal;margin-inline-start:5px;font-size:12px;opacity:.7}
+.lnkb{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.nxwall .wgrid{margin-top:6px}
 </style>
 
 <div id="root"></div>
@@ -8233,8 +8300,8 @@ select.nx-in{flex:none;font-size:14px}
   function headInfo(){
     var k = ui.month, t = ui.tab || "dash";
     var inc = income(k), sp = actuals(k).sum, left = inc - sp;
-    var N = { dash:"اليوم", rep:"التقارير", year:"السنة", plan:"الخطة", env:"أرصدة البنود",
-              spend:"المصروف", accts:"مالي", inv:"الاستثمار", set:"الإعدادات", wish:"الأمنيات" };
+    var N = { dash:"اليوم", rep:"التقارير", year:"التقارير", plan:"الخطة", env:"المصروف",
+              spend:"المصروف", quick:"المصروف", slog:"المصروف", accts:"مالي", inv:"مالي", set:"الإعدادات", wish:"مالي" };
     var sub = "";
     if(t === "year"){
       var Y = yearSum(curYear());
@@ -8329,11 +8396,11 @@ select.nx-in{flex:none;font-size:14px}
   var NAV_G = [
     { k: "dash",  n: "اليوم",    g: NAV_SVG("<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>"), kids: ["dash"] },
     { k: "plan",  n: "الخطة",    g: NAV_SVG("<path d=\"M4 5h16M4 12h16M4 19h10\"/>"), kids: ["plan"] },
-    { k: "spend", n: "المصروف",  g: NAV_SVG("<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6\"/>"), kids: ["spend", "env"] },
+    { k: "spend", n: "المصروف",  g: NAV_SVG("<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6\"/>"), kids: ["spend", "quick", "env", "slog"] },
     { k: "money", n: "مالي",     g: NAV_SVG("<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M16 15h2\"/>"), kids: ["accts", "wish", "inv"] },
     { k: "rep",   n: "التقارير", g: NAV_SVG("<path d=\"M5 20V10M12 20V4M19 20v-7\"/>"), kids: ["rep", "year"] }
   ];
-  var SUB_N = { spend: "الدفتر", env: "أرصدة البنود", plan: "البنود والأهداف", wish: "الأمنيات",
+  var SUB_N = { spend: "الدفتر", quick: "الإدخال السريع", slog: "السجل", env: "أرصدة البنود", plan: "البنود والأهداف", wish: "الأهداف والأمنيات",
                 accts: "نظرة عامة", inv: "الاستثمار والزكاة", rep: "الشهر والتحليل", year: "السنة" };
   function navGroupOf(t){
     for(var i = 0; i < NAV_G.length; i++) if(NAV_G[i].kids.indexOf(t) >= 0) return NAV_G[i];
@@ -11221,7 +11288,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + chips + bar + '</div>';
   }
 
-  function wishHTML(k){
+  function wishHTML(k, noTop){
     var W = wishList(), R = wishRoom(k);
     var live = W.filter(wishActive);
     var slept = W.filter(function(x){ return !x.bought && x.snooze; });
@@ -11231,12 +11298,14 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     slept.sort(wishOrder);
     var h = "";
 
+    if(!noTop){
     h += '<div class="kpis wtwo">'
       + kpi("◈", "accent", "فائض الشهر", fmt(R.surplus), "", "لو مضى كما خُطّط")
       + kpi("◇", "ok", "ما بقي الآن", fmt(R.now), "", "وبه تشتري اليوم")
       + '</div>';
 
     h += wishSched(k, live, R);
+    }
 
     var rdy = wishReady(k);
     if(rdy.length){
@@ -11273,11 +11342,11 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
                 all: live.concat(slept, done, hid) };
     var show = SET[fil] || live;
 
-    h += '<div class="sec"><h2>أمنياتك</h2><span class="hint">'
+    h += '<div class="nxv"><div class="card nxwall"><div class="nx-ch"><div><h2>' + (noTop ? "كل أمنياتك" : "أمنياتك") + '</h2><span class="mu sm">'
       + (wishCap() ? ("سقفُ الكماليّات " + fmt(wishSpent(k)) + " من " + fmt(wishCap()))
-                   : "بلا سقف")
-      + ' · <a class="lnk" data-wcap="1">عدّله</a></span></div>'
-      + '<div class="wfil">'
+                   : "بلا سقف للكماليّات")
+      + ' · <button class="lnkb" data-wcap="1">عدّله</button></span></div>'
+      + '<div class="wfil seg">'
       + WFIL.map(function(f){
           return '<button class="chip sm' + (fil === f[0] ? " on" : "")
             + '" data-wfil="' + f[0] + '">' + f[1]
@@ -11288,7 +11357,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     var sel = ui.wsel;
     if(!sel || !show.some(function(x){ return x.id === sel; })) sel = "";
     if(!show.length){
-      h += '<div class="card"><div class="empty"><b>'
+      h += '<div class="nx-empty"><div class="empty"><b>'
         + (fil === "live" ? "لا أمنياتٍ نشطة" : "لا شيء هنا")
         + '</b>' + (fil === "live"
             ? "سجّل ما تريده بثمنه، فيُقال لك من أين يأتي ومتى تبلغه."
@@ -11353,6 +11422,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       h += '</div>';
     }
 
+    h += '</div></div>';
     if(fil === "bought" && hid.length){
       h += '<div class="card"><div class="mrow"><span class="mn">'
         + hid.length + ' مخفيّة<span class="ms">أُخفيت من القائمة وهي باقيةٌ '
@@ -11364,7 +11434,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '</div></div>';
     }
 
-    if(live.length > 1){
+    if(live.length > 1 && !noTop){
       var SC = wishSchedule(k);
       h += '<div class="sec"><h2>جدولُ الشراء</h2>'
         + '<span class="hint">'
@@ -11412,7 +11482,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
 
     h += wishLogHTML();
 
-    h += '<button class="wfab" data-addwish="1" title="أمنيةٌ جديدة">+</button>';
+    if(!noTop) h += '<button class="wfab" data-addwish="1" title="أمنيةٌ جديدة">+</button>';
     return h;
   }
 
@@ -11540,7 +11610,10 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   }
 
   function viewWish(){
-    return wishHTML(ui.month);
+    var k = ui.month, R0 = wishRoom(k);
+    var live = wishList().filter(function(x){ return wishActive(x); }).sort(wishOrder);
+    var sc = wishSched(k, live, R0) || '<div class="card wsched"><div class="nx-ch"><h2 class="nx-h">أمنياتك</h2><button class="chip" data-addwish="1">+ أمنية</button></div><p class="mu">ما فيه أمنيات. أضف أوّل وحدة وأقولك متى تقدر عليها.</p></div>';
+    return '<div class="nxv nx-gw">' + goalsBlock(k) + sc + '</div>' + wishHTML(k, true);
   }
   function wishSched(k, live, R){
     if(!live.length) return "";
@@ -11567,8 +11640,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '</s></span>'
         + '<button class="chip sm" data-wbuy="' + w.id + '">اشتريتها</button></div>';
     }).join("");
-    return '<div class="card wsched"><div class="nx-ch"><h2 class="nx-h">جدول الشراء</h2>'
-      + '<span class="hint">يفضل لك في المتوسّط ' + fmt(sp) + ' شهرياً</span></div>'
+    return '<div class="card wsched"><div class="nx-ch"><h2 class="nx-h">أمنياتك</h2><span class="nx-tools"><button class="chip' + (wishSortMode() === "price" ? "" : " on") + '" data-wsort="value">الأهم</button><button class="chip' + (wishSortMode() === "price" ? " on" : "") + '" data-wsort="price">الأرخص</button><button class="nx-btn sm" data-addwish="1">+ أمنية</button></span></div>'
+      + '<p class="mu sm" style="margin:0 0 6px">يفضل لك في المتوسّط ' + fmt(sp) + ' شهرياً. هذا جدول الشراء بالترتيب:</p>'
       + rows + '</div>';
   }
 
@@ -11608,96 +11681,15 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     var al = allocated(), un = inc - al;
     var h = nxPlanHead(k);
 
-    h += '<div class="card incard"><div class="increr">'
-      + '<span class="inclab">دخل ' + esc(mName(k)) + '</span>'
-      + '<span class="f"><label>الراتب</label><span class="qinw">'
-      + '<input class="ni w" type="number" inputmode="numeric" data-minc="salary" value="'
-      + o.salary + '">' + incWhyBtn("salary") + '</span></span>'
-      + '<span class="f"><label>دخل إضافي</label><span class="qinw">'
-      + '<input class="ni w" type="number" inputmode="numeric" data-minc="extra" value="'
-      + o.extra + '">' + incWhyBtn("extra") + '</span></span>'
-      + '<span class="incacts">'
-      + (o.own
-          ? '<button class="act" data-incdef="1">اجعله الافتراضي لكل شهر</button>'
-            + '<button class="act" data-increset="1">إرجاع للافتراضي</button>'
-          : '<span class="pill">من الافتراضي — عدّله ليخصّ هذا الشهر</span>')
-      + '</span></div>'
-      + '<div class="bar" style="margin-top:12px">'
-      + '<i style="width:' + (inc ? Math.min(100, planExp()/inc*100) : 0) + '%;background:var(--ink-3)"></i>'
-      + '<i style="width:' + (inc ? Math.min(100, planGoals()/inc*100) : 0) + '%;background:var(--ok)"></i>'
-      + '<i style="width:' + (inc ? Math.min(100, planInv()/inc*100) : 0) + '%;background:var(--ok-2)"></i>'
-      + '</div>'
-      + '<div class="foot"><span>مصروف ' + fmt(planExp()) + ' · أهداف ' + fmt(planGoals()) + ' · استثمار ' + fmt(planInv()) + '</span>'
-      + '<span>' + fmt(al) + ' / ' + fmt(inc) + '</span></div></div>';
-
+    h += planIncCard(k);
     if(ui.planTools) h += planSteps(k);
 
-    var RB = ruleBreaks(k);
-    if(RB.length){
-      h += '<div class="flag bad"><b>خالفتَ ' + (RB.length === 1 ? "قاعدة" : RB.length + " قواعد")
-        + ' وضعتَها لنفسك</b><ul class="rlist">'
-        + RB.map(function(v){ return '<li>' + ruleLine(v) + '</li>'; }).join("")
-        + '</ul></div>';
-    }
-
-    h += ritualCard();
-    h += doneBanner();
-
-
-    var bc = baseCost(), diff = inc - bc;
-    if(bc > 0 && Math.abs(diff) >= 1){
-      var down = diff < 0, pctd = Math.round(Math.abs(diff) / bc * 100);
-      h += '<div class="fitbar ' + (down ? "down" : "up") + '">'
-        + '<div class="ft"><b>' + (down ? "دخل هذا الشهر أقل من خطتك" : "دخل هذا الشهر أعلى من خطتك") + '</b>'
-        + '<s>الدخل <b>' + fmt(inc) + '</b> · الخطة الأساسية <b>' + fmt(bc) + '</b> · '
-        + 'الفرق <b>' + (down ? "‎−" : "‎+") + fmt(Math.abs(diff)) + '</b> (' + pctd + '٪)</s></div>'
-        + '<div class="acts">'
-        + '<button class="act solid" data-fit="smart">'
-        + (down ? "قلّص المرن فقط" : "وسّع المرن فقط") + '</button>'
-        + '<button class="act" data-fit="all">'
-        + (down ? "قلّص الكل بالنسبة" : "وسّع الكل بالنسبة") + '</button>'
-        + (hasOvr(k) ? '<button class="act" data-planreset="1">إرجاع للأساسية</button>' : "")
-        + '</div>'
-        + '<div class="fh">«المرن» = البنود المتغيّرة والاستثمار والأهداف. '
-        + 'الثابت والأقساط والموسمي لا تُمسّ — التزامات لا تتفاوض.<br>'
-        + 'التعديل يخصّ <b>' + esc(mName(k)) + '</b> وحده، وخطتك الأساسية تبقى كما هي.</div>'
-        + '</div>';
-    }
-
     var pt = planByType(k);
-    h += '<div class="sec nxwide"><h2>بنود المصروف</h2>'
-      + '<span class="hint">اضغط البند لتفريعه وتحديد نوعه</span>'
-      + '<button class="mini" data-classify="1" style="margin-inline-start:auto">'
-      + '◧ صنّف بنودك</button></div>';
-    h += '<div class="mixline nxwide"><span>ثابت <b>' + fmt(pt.fix) + '</b></span>'
-      + '<span>متغيّر <b>' + fmt(pt["var"]) + '</b></span>'
-      + '<span>موسمي <b>' + fmt(pt.seas) + '</b></span>'
-      + '<span>أقساط <b>' + fmt(pt.inst) + '</b></span></div>';
+    h += '<div class="card nxwide nxpt"><div class="nx-ch"><div><h2>بنود الخطة</h2>'
+      + '<span class="mu sm">ثابت ' + fmt(pt.fix) + ' · متغيّر ' + fmt(pt["var"]) + ' · موسمي ' + fmt(pt.seas) + ' · أقساط ' + fmt(pt.inst) + '</span></div>'
+      + '<span class="nx-tag" style="--k:' + (hasOvr(k) ? "var(--accent)" : "var(--ink-3)") + '">' + (hasOvr(k) ? "خطة خاصة بـ " + esc(mName(k)) : "الخطة الأساسية") + '</span></div>';
     var ACT = actuals(k);
-    h += '<div class="card nxwide">';
-    h += '<div class="planbar">'
-      + '<span class="badge ' + (hasOvr(k) ? "b-own" : "b-base") + '">'
-      + (hasOvr(k) ? "خطة خاصة بـ " + esc(mName(k)) : "الخطة الأساسية") + '</span>'
-      + (hasOvr(k)
-          ? '<button class="mini" data-planbase="1">اجعلها الأساسية</button>'
-            + '<button class="mini" data-planreset="1">إرجاع للأساسية</button>'
-          : "")
-      + '<button class="mini' + (ui.planTools ? " on" : "") + '" data-ptools="1" aria-expanded="'
-      + (ui.planTools ? "true" : "false") + '">أدوات الخطة ' + (ui.planTools ? "▴" : "▾") + '</button>'
-      + (!ui.planTools ? "" : '<span class="pbgrp"><span class="gl">ابْنِ من</span>'
-      + (hasOvr(k) ? ""
-          : '<button class="mini" data-plancopy="1" title="'
-            + esc("ينسخ خطة " + mName(shift(k, -1)) + " إلى هذا الشهر") + '">'
-            + esc(mName(shift(k, -1)).split(" ")[0]) + '</button>')
-      + '<button class="mini" data-buildplan="1" title="'
-      + esc("يقترح لكل بند مرن متوسط صرفك فيه خلال آخر ثلاثة أشهر") + '">'
-      + 'صرفي الفعلي</button></span>')
-      + (isPast(k)
-          ? '<span class="pbgrp end"><button class="mini' + (isLocked(k) ? " on" : "")
-            + '" data-lockm="' + k + '">'
-            + (isLocked(k) ? "🔒 مُقفَل" : "أقفِل الشهر") + '</button></span>'
-          : "")
-      + '</div>'
+    h += ''
       + (isLocked(k)
           ? '<div class="lockbar">🔒 هذا الشهر مُقفَل — طابقتَ أرصدته وأنهيتَه. '
             + 'التعديل ممكن لكنه يطلب فتحاً صريحاً.</div>'
@@ -11967,26 +11959,15 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + 'لذلك قد يزيد على دخلك — الفرق مال ادّخرته من قبل، لا دَيْن جديد.</div>';
     h += '<div style="padding:12px 15px 15px"><button class="addbtn" data-addcat="1">+ أضف بند مصروف خاص بك</button></div></div>';
 
-    var IL = allInst(k);
-    if(IL.length){
-      var free = instFreeMonth(k);
-      h += '<div class="sec"><h2>التزاماتك</h2><span class="hint">' + IL.length + ' قسط نشط</span></div>'
-        + '<div class="card">';
-      h += IL.map(function(i){
-        return '<div class="instbox"><div class="instrow">'
-          + '<span><span class="inm">' + esc(i.n) + '</span>'
-+ '<span class="ix">' + fmt(i.p) + ' · بقي ' + arN(i.left, "قسط") + ' · آخرها ' + esc(mName(i.end)) + '</span></span>'
-          + '<span class="iv">' + fmt(i.p * i.left) + '</span></div>'
-          + instBar(i, k) + '</div>';
-      }).join("");
-      h += '<div class="capline" style="border-bottom:0"><span>شهرياً <b>' + fmt(instMonthly(k)) + '</b></span>'
-        + '<span>المتبقي إجمالاً <b>' + fmt(instRemain(k)) + '</b></span>'
-        + (free ? '<span style="margin-inline-start:auto">تتحرر أموالك في <b>' + free + '</b></span>' : "")
-        + '</div><div style="padding:0 15px 12px"><button class="mini" data-instcheck="1">قبل ما تقسّط شيئاً جديداً — احسبه</button></div></div>';
-    }
+    h += planTail(k);
+    return h;
+  }
 
+  function goalsBlock(k){
+    var h = "";
     var ag = activeGoals();
-    h += '<div class="sec"><h2>الأهداف</h2><span class="hint">كم تحوّل لها شهرياً</span></div><div class="card">';
+    h += '<div class="card nxgoals"><div class="nx-ch"><div><h2>أهدافك</h2><span class="mu sm">كم تحوّل لها شهرياً ومتى تكتمل</span></div><button class="nx-btn sm" data-addgoal="1">+ هدف</button></div>';
+    if(!ag.length) h += '<p class="mu">ما عندك أهداف. أضف أول واحد.</p>';
     h += ag.map(function(g){
       var e = goalEta(g), done = e.done, open = !!ui.openGoal[g.id];
       var tg = goalTarget(g), sv = goalSaved(g);
@@ -11995,38 +11976,31 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         : e.endless ? "بلا نهاية · " + fmt(goalMonthly(g)) + " شهرياً"
         : e.months == null ? "لم تحدّد مبلغاً شهرياً"
         : "يكتمل " + e.when + " · " + fmt(goalMonthly(g)) + " شهرياً";
-      var r = '<div class="grow' + (done ? " done" : "") + '" data-opengoal="' + g.id + '">'
-        + '<span class="gic" style="background:' + (done ? "var(--ok)" : g.c + "22") + ';color:'
-        + (done ? "#fff" : g.c) + '">' + (done ? "✓" : g.e) + '</span>'
-        + '<span class="gtx"><b>' + esc(g.n)
-        + (gMode(g) !== "fixed"
-            ? '<span class="gmode ' + (gMode(g) === "endless" ? "endless" : "calc") + '">'
-              + gModeName(gMode(g)) + '</span>' : "")
-        + '<span class="chev' + (open ? " on" : "") + '">▾</span></b>'
-        + '<s>' + esc(sub) + '</s>'
-        + (tg > 0 ? '<span class="track"><i style="width:' + (p * 100) + '%;background:'
-            + (done ? "var(--ok)" : g.c) + '"></i></span>' : "")
-        + '</span>'
-        + '<span class="gamt"><b class="' + (sv < 0 ? "neg" : "") + '">' + fmt(sv) + '</b>'
-        + '<s>' + (tg > 0 ? "من " + fmt(tg) : "بلا سقف") + '</s></span></div>';
+      var r = '<button type="button" class="nx-rowb ngr' + (done ? " done" : "") + '" data-opengoal="' + g.id + '" aria-expanded="' + open + '">'
+        + '<span class="nx-ic" style="--k:' + (done ? "var(--ok)" : g.c) + '">' + (done ? "✓" : esc(String(g.n).charAt(0))) + '</span>'
+        + '<span class="f1"><span class="ngr-t"><b>' + esc(g.n)
+        + (gMode(g) !== "fixed" ? ' <span class="nx-tag" style="--k:' + (gMode(g) === "endless" ? "#8b5cf6" : "#0ea5c6") + '">' + gModeName(gMode(g)) + '</span>' : "")
+        + '</b><b class="num' + (sv < 0 ? " neg" : "") + '">' + fmt(sv) + ' <span class="mu sm">' + (tg > 0 ? "من " + fmt(tg) : "بلا سقف") + '</span></b></span>'
+        + (tg > 0 ? nxBar(p * 100, done ? "var(--ok)" : g.c) : "")
+        + '<span class="mu sm ngr-s"><span>' + esc(sub) + '</span><span>' + (open ? "▴" : "▾") + '</span></span></span></button>';
 
       if(open){
-        r += '<div class="gpanel">'
+        r += '<div class="gpanel ngp">'
           + '<div class="metaline" style="background:transparent;border-bottom:0;padding:0 0 8px">'
           + 'شهرياً <b>' + fmt(num(g.m)) + '</b>'
           + '<span class="sep">·</span>' + (tg > 0 ? 'المستهدف <b>' + fmt(tg) + '</b>' : 'بلا مستهدف')
           + (tg > 0 && !done ? '<span class="sep">·</span>المتبقي <b>' + fmt(tg - sv) + '</b>' : "")
           + '<span class="gacts">'
-          + '<button class="mini" data-geditb="' + g.id + '">تعديل</button>'
-          + (g.arch || goalCat(g) || goalInv(g) ? "" : ('<button class="mini" data-gwd="' + g.id + '">سحبتُ منه</button>'))
-          + (g.arch ? "" : ('<button class="mini" data-goarch="' + g.id + '">أرشفه</button>'))
-          + '<button class="mini bad" data-delgoal="' + g.id + '">احذفه</button>'
+          + '<button class="chip" data-geditb="' + g.id + '">تعديل</button>'
+          + (g.arch || goalCat(g) || goalInv(g) ? "" : ('<button class="chip" data-gwd="' + g.id + '">سحبتُ منه</button>'))
+          + (g.arch ? "" : ('<button class="chip" data-goarch="' + g.id + '">أرشفه</button>'))
+          + '<button class="chip r" data-delgoal="' + g.id + '">احذفه</button>'
           + '</span></div>'
           + (goalWhy(g) ? '<div class="gcalc" style="border-top:0;margin-top:0">' + goalWhy(g) + '</div>' : "")
           + (goalRepay(g, k)
               ? '<div class="flag" style="margin:4px 0 8px">↩ تردّ له <b>' + fmt(goalRepay(g, k)) + '</b> شهرياً فوق قسطه'
                 + ' — بقي ' + arN(goalRepayLeft(g, k), "شهر") + ' من ردّ ' + fmt(g.owe.a)
-                + ' <button class="mini" data-gwdend="' + g.id + '">أوقف الردّ</button></div>'
+                + ' <button class="chip" data-gwdend="' + g.id + '">أوقف الردّ</button></div>'
               : "")
           + '<div class="linkrow"><div class="lab">الحساب الذي يُحفظ فيه هذا الهدف</div>'
           + acctSelect("data-gsel", g.id, "g:" + g.id)
@@ -12053,290 +12027,192 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           + (done
               ? '<div class="eta">اكتمل. الإنهاء يعيد الـ ' + fmt(g.m) + ' ريال الشهرية إلى خطتك، '
                 + 'والمبلغ المدَّخر يبقى في حسابك كما هو.</div>'
-                + '<div class="acts"><button class="act solid" data-arch="' + g.id + '">تم — أنهِ الهدف</button>'
-                + '<button class="act" data-raise="' + g.id + '">بل ارفع المستهدف</button></div>'
+                + '<div class="acts"><button class="nx-btn sm" data-arch="' + g.id + '">تم — أنهِ الهدف</button>'
+                + '<button class="chip" data-raise="' + g.id + '">بل ارفع المستهدف</button></div>'
               : "")
           + '</div>';
       }
       return r;
     }).join("");
-    h += '<div style="padding:0 15px 15px"><button class="addbtn" data-addgoal="1">+ أضف هدفاً</button></div></div>';
 
 
-    var MM = month(k);
-    h += '<div class="sec"><h2>هذا الشهر وحده</h2>'
-      + '<span class="hint">تغييراتٌ تخصّ هذا الشهر ولا تمسّ خطّتك الأساسيّة</span></div><div class="card">'
-      + mrow("عمليات " + mName(k), arN((MM.items || []).length, "عملية") + "",
-             '<button class="mini bad" data-clearmonth="1">امسحها</button>')
-      + mrow("دخل " + mName(k),
-             incObj(k).own ? "مخصص لهذا الشهر وحده" : "من الافتراضي العامّ",
-             incObj(k).own ? '<button class="mini" data-increset="1">أرجِعه للعامّ</button>'
-                           : '<span class="pill">عامّ</span>')
-      + mrow("معالج بداية الشهر", MM.setup === true ? "أُنجز" : "لم يُنجز بعد",
-             '<button class="mini" data-rewiz="1">أعد تشغيله</button>')
-      + '</div>';
 
     var arch = state.goals.filter(function(g){ return g.arch; });
     if(arch.length){
-      h += '<div class="sec"><h2>أهداف محقَّقة</h2>'
-        + '<span class="hint" style="cursor:pointer" data-togglearch="1">' + (ui.showArch ? "إخفاء" : "عرض " + arch.length) + '</span></div>';
-      if(ui.showArch){
-        h += '<div class="card">' + arch.map(function(g){
-          return '<div class="row"><span class="ic" style="background:var(--ok-soft);color:var(--ok)">✓</span>'
-            + '<span><span class="nm">' + esc(g.n) + '</span>'
-            + '<span class="sub">تحقّق بمبلغ ' + fmt(goalSaved(g)) + ' ريال</span></span>'
-            + '<span class="rt"><button class="act" data-unarch="' + g.id + '">إعادة تفعيل</button></span></div>';
-        }).join("") + '</div>';
-      }
+      h += '<div class="ngarch"><button type="button" class="chip" data-togglearch="1">' + (ui.showArch ? "▴ أخفِ" : "▾") + ' أهداف محقّقة (' + arch.length + ')</button>';
+      if(ui.showArch) h += arch.map(function(g){
+        return '<div class="nx-row"><span class="ck on">✓</span><span class="f1"><b>' + esc(g.n) + '</b><div class="mu sm">تحقّق بمبلغ ' + fmt(goalSaved(g)) + '</div></span>'
+          + '<button class="chip" data-unarch="' + g.id + '">إعادة تفعيل</button></div>';
+      }).join("");
+      h += '</div>';
     }
+    h += '</div>';
     return h;
   }
-
-  function viewQuick(){
-    var k = ui.month, A = actuals(k), h = "";
-    var PA = actuals(shift(k, -1));           /* الشهر الماضي: تلميحٌ لا أكثر */
-    var CS = catRows();
-    var done = 0, canFill = 0;
-    CS.forEach(function(c){
-      if((A.by[c.k] || 0) > 0) done++;
-      else if((PA.by[c.k] || 0) > 0) canFill++;
-    });
-    var IO = incObj(k), inc = income(k);
-    var spentAll = A.sum, savedAll = 0;
-    var DM = distMap(k);
-    for(var dk in DM){
-      if(dk.charAt(0) === "g" || dk.charAt(0) === "i") savedAll += num(DM[dk]);
+  function planIncCard(k){
+    var o = incObj(k), inc = income(k), al = allocated();
+    var h = '<div class="nxv"><div class="card nxinc"><div class="nx-ch"><div><h2>دخل ' + esc(mName(k)) + '</h2>'
+      + '<span class="mu sm">' + (o.own ? "مخصّص لهذا الشهر وحده" : "من الدخل الافتراضي · عدّله ليخصّ هذا الشهر") + '</span></div>'
+      + '<b class="num nx-big">' + fmt(inc) + '</b></div>'
+      + '<div class="nxinc-r"><label><span class="mu sm">الراتب</span><span class="qq-w"><input class="nx-qi sp" type="text" inputmode="decimal" data-minc="salary" value="' + o.salary + '">' + incWhyBtn("salary") + '</span></label>'
+      + '<label><span class="mu sm">دخل إضافي</span><span class="qq-w"><input class="nx-qi sp" type="text" inputmode="decimal" data-minc="extra" value="' + o.extra + '">' + incWhyBtn("extra") + '</span></label>'
+      + (o.own ? '<span class="nx-tools"><button class="chip" data-incdef="1">اجعله الافتراضي</button><button class="chip" data-increset="1">ارجع للافتراضي</button></span>' : "")
+      + '</div>'
+      + '<div class="nxinc-bar">'
+      + '<i style="flex:' + Math.max(0, planExp()) + ';background:var(--ink-3)"></i>'
+      + '<i style="flex:' + Math.max(0, planGoals()) + ';background:var(--ok)"></i>'
+      + '<i style="flex:' + Math.max(0, planInv()) + ';background:#8b5cf6"></i>'
+      + '<i style="flex:' + Math.max(0, inc - al) + ';background:var(--card-2)"></i></div>'
+      + '<div class="mu sm" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px"><span>مصروف ' + fmt(planExp()) + ' · أهداف ' + fmt(planGoals()) + ' · استثمار ' + fmt(planInv()) + '</span><span class="num">' + fmt(al) + ' / ' + fmt(inc) + '</span></div>';
+    var RB = ruleBreaks(k);
+    if(RB.length) h += '<div class="nx-ins"><span class="nx-dot" style="background:var(--bad)"></span><span class="f1"><b>خالفتَ ' + (RB.length === 1 ? "قاعدة" : RB.length + " قواعد") + ' وضعتَها لنفسك</b><s>' + RB.map(function(v){ return ruleLine(v); }).join(" · ") + '</s></span></div>';
+    var bc = baseCost(), diff = inc - bc;
+    if(bc > 0 && Math.abs(diff) >= 1){
+      var down = diff < 0;
+      h += '<div class="nx-ins"><span class="nx-dot" style="background:' + (down ? "var(--warn)" : "var(--accent)") + '"></span><span class="f1"><b>'
+        + (down ? "دخل هذا الشهر أقل من خطتك بـ " : "دخل هذا الشهر أعلى من خطتك بـ ") + fmt(Math.abs(diff)) + '</b>'
+        + '<s>الخطة الأساسية ' + fmt(bc) + '. «المرن» = المتغيّر والاستثمار والأهداف، والالتزامات ما تنمس. التعديل يخصّ ' + esc(mName(k)) + ' وحده.</s></span>'
+        + '<span class="nx-tools"><button class="nx-btn sm" data-fit="smart">' + (down ? "قلّص المرن" : "وسّع المرن") + '</button>'
+        + '<button class="chip" data-fit="all">' + (down ? "قلّص الكل بالنسبة" : "وسّع الكل بالنسبة") + '</button>'
+        + (hasOvr(k) ? '<button class="chip" data-planreset="1">ارجع للأساسية</button>' : "") + '</span></div>';
     }
-    var restAll = inc - spentAll - savedAll;
-    h += '<div class="qinc nospan">'
-      + '<span class="f"><label>الراتب</label><span class="qinw">'
-      + '<input class="qi2" type="text" inputmode="decimal" data-minc="salary" value="'
-      + IO.salary + '">' + incWhyBtn("salary") + '</span></span>'
-      + '<span class="f"><label>دخل إضافي</label><span class="qinw">'
-      + '<input class="qi2" type="text" inputmode="decimal" data-minc="extra" value="'
-      + IO.extra + '">' + incWhyBtn("extra") + '</span></span>'
-      + '<span class="qsum">'
-      + '<span class="qs"><s>صُرف</s><b>' + fmt(spentAll) + '</b></span>'
-      + '<span class="qs"><s>ادّخار</s><b class="ok">' + fmt(savedAll) + '</b></span>'
-      + '<span class="qs big"><s>يبقى من دخلك</s><b class="'
-      + (restAll < 0 ? "bad" : "") + '">' + fmt(restAll) + '</b></span>'
-      + '</span></div>';
-    h += '<div class="qbar nospan">'
-      + '<span class="qp"><b>' + done + '</b> من ' + arN(CS.length, "بند") + ' أدخلته</span>'
-      + '<span class="qtrack"><i style="width:' + (CS.length ? done / CS.length * 100 : 0)
-      + '%"></i></span>'
-      + (canFill ? '<button class="chip sm" data-qfill="1" title="'
-          + esc("يملأ البنود الفارغة برقم " + mName(shift(k, -1)) + " — تعدّل ما شئت بعدها")
-          + '">املأ الفارغ بمثل ' + esc(mName(shift(k, -1)).split(" ")[0]) + '</button>' : "")
-      + '<span class="qh">اكتب <b>120+45</b> فيجمعها الحقل · <b>Enter</b> ينزل للتالي</span>'
+    return h + '</div></div>';
+  }
+  function planTail(k){
+    var MM = month(k), pmk = shift(k, -1), PV = !!ui.showPrev;
+    var row = function(t, d, c){ return '<div class="nx-row"><div class="f1"><b>' + t + '</b><div class="mu sm">' + d + '</div></div>' + c + '</div>'; };
+    var h = '<div class="nxv nx-t2e">';
+    h += '<div class="card"><div class="nx-ch"><h2>أدوات الخطة</h2></div>'
+      + row("ابنِ خطتي من صرفي", "كل بند مرن يأخذ متوسّط آخر 3 أشهر", '<button class="nx-btn sm" data-buildplan="1">ابنِها</button>')
+      + (hasOvr(k) ? "" : row("انسخ خطة " + esc(mName(pmk).split(" ")[0]), "نفس أرقام الشهر الماضي لهذا الشهر", '<button class="chip" data-plancopy="1">انسخ</button>'))
+      + row("قارن بـ " + esc(mName(pmk).split(" ")[0]), "عمود جنب كل بند بخطة الشهر الماضي والفرق", '<button class="chip' + (PV ? " on" : "") + '" data-showprev="1">' + (PV ? "أغلِق" : "قارن") + '</button>')
+      + row("جرّب دخلاً آخر", "اكتب دخلاً مفترضاً وشف أثره على البنود المرنة", '<button class="chip" data-whatif="1">جرّب</button>')
+      + row("مراحل الخطة", "الدخل ← الالتزامات ← الادّخار ← المرن", '<button class="chip' + (ui.planTools ? " on" : "") + '" data-ptools="1">' + (ui.planTools ? "أخفِها" : "اعرضها") + '</button>')
+      + row("صنّف بنودك", "احتياج أو كمالي أو التزام، للتقارير والقواعد", '<button class="chip" data-classify="1">صنّف</button>')
+      + (hasOvr(k) ? row("هذي خطة خاصة بـ " + esc(mName(k)), "تقدر تعتمدها أساسية أو ترجع للأساسية", '<span class="nx-tools"><button class="chip" data-planbase="1">اعتمدها</button><button class="chip" data-planreset="1">ارجع</button></span>') : "")
+      + (isPast(k) ? row(isLocked(k) ? "الشهر مُقفَل" : "أقفِل الشهر", "بعد ما تطابق أرصدته وتنهيه", '<button class="chip' + (isLocked(k) ? " on" : "") + '" data-lockm="' + k + '">' + (isLocked(k) ? "مُقفَل" : "أقفِله") + '</button>') : "")
+      + row("سجلّ أرصدة البنود", "رصيد كل بند ومن وين جا", '<button class="chip" data-tab="env">اعرضه</button>')
       + '</div>';
-    h += '<div class="card"><div class="qtab head"><span>البند</span><span>الخطة</span>'
-      + '<span>صُرف</span><span>الرصيد</span></div>';
+    h += '<div class="nx-col"><div class="card"><div class="nx-ch"><div><h2>هذا الشهر وحده</h2><span class="mu sm">ما يمسّ خطتك الأساسية</span></div></div>'
+      + row("عمليات " + esc(mName(k)), arN((MM.items || []).length, "عملية"), '<button class="chip r" data-clearmonth="1">امسحها</button>')
+      + row("دخل " + esc(mName(k)), incObj(k).own ? "مخصّص لهذا الشهر وحده" : "من الافتراضي العام", incObj(k).own ? '<button class="chip" data-increset="1">أرجِعه للعام</button>' : '<span class="chip" style="cursor:default">عام</span>')
+      + row("معالج بداية الشهر", MM.setup === true ? "أُنجز" : "ما أُنجز بعد", '<button class="chip" data-rewiz="1">أعد تشغيله</button>')
+      + '</div>';
+    h += '<div class="card nxrules">' + rulesCard() + '</div></div>';
+    return h + '</div>';
+  }
+  function viewQuick(){
+    var k = ui.month, A = actuals(k), PA = actuals(shift(k, -1));
+    var CS = catRows(), IO = incObj(k), inc = income(k);
+    var done = 0, canFill = 0, savedAll = 0, DM = distMap(k);
+    CS.forEach(function(c){ if((A.by[c.k] || 0) > 0) done++; else if((PA.by[c.k] || 0) > 0) canFill++; });
+    for(var dk in DM) if(dk.charAt(0) === "g" || dk.charAt(0) === "i") savedAll += num(DM[dk]);
+    var restAll = inc - A.sum - savedAll;
+    var qin = function(attr, val, ph, cls){
+      return '<input class="nx-qi' + (cls ? " " + cls : "") + '" type="text" inputmode="decimal" ' + attr
+        + ' value="' + (val || "") + '" placeholder="' + (ph || "0") + '">';
+    };
+    var ico = function(bg, fg, t, attr){
+      return '<span class="nx-ic"' + (attr || "") + ' style="--k:' + fg + '">' + t + '</span>';
+    };
+    var name = function(b, s, bar){
+      return '<span class="qq-n"><b>' + b + '</b>' + (s ? '<s>' + s + '</s>' : "") + (bar || "") + '</span>';
+    };
+    var gh = function(t, c2, c3, c4){
+      return '<tr class="gh"><td>' + t + '</td><td class="e">' + (c2 || "") + '</td><td class="e">' + (c3 || "") + '</td><td class="e">' + (c4 || "") + '</td></tr>';
+    };
+    var h = '<div class="nxv"><div class="card nxq"><div class="nx-ch"><div><h2>الإدخال السريع</h2>'
+      + '<span class="mu sm">اكتب المبلغ واضغط Enter، والحقل يحسب: 120+45. الدخل والخطة والصرف والادّخار في جدول واحد.</span></div>'
+      + '<div class="nx-tools"><span class="mu sm"><b class="num" style="color:var(--ink)">' + done + '</b> من ' + arN(CS.length, "بند") + ' أدخلته</span>'
+      + (canFill ? '<button class="chip" data-qfill="1">املأ الفارغ بمثل ' + esc(mName(shift(k, -1)).split(" ")[0]) + '</button>' : "")
+      + '</div></div>';
+    h += '<div class="nx-k3q">'
+      + '<div><span class="mu sm">صُرف</span><b class="num">' + fmt(A.sum) + '</b></div>'
+      + '<div><span class="mu sm">ادّخار واستثمار</span><b class="num pos">' + fmt(savedAll) + '</b></div>'
+      + '<div><span class="mu sm">يبقى من دخلك</span><b class="num' + (restAll < 0 ? " neg" : "") + '">' + fmt(restAll) + '</b></div></div>';
+    h += '<div class="nx-scroll"><table class="nx-tbl nxqt"><thead><tr><th>البند</th><th class="e">الخطة</th><th class="e">صُرف</th><th class="e">الرصيد</th></tr></thead><tbody>';
+    h += gh("الدخل", fmt(inc), "", "");
+    h += '<tr><td>' + name("الراتب", "يتكرّر كل شهر") + '</td><td class="e"><span class="qq-w">' + qin('data-minc="salary"', IO.salary) + incWhyBtn("salary") + '</span></td><td></td><td></td></tr>';
+    h += '<tr><td>' + name("دخل إضافي", "يدخل «بلا وجهة»") + '</td><td class="e"><span class="qq-w">' + qin('data-minc="extra"', IO.extra) + incWhyBtn("extra") + '</span></td><td></td><td></td></tr>';
     var TA = 0, TS = 0;
-    h += CS.map(function(c){
-      var cry = carryOf(c, k), avail = effPlan(c, k);
-      var capRow = isCap(c);
+    var row = function(c){
+      var cry = carryOf(c, k), avail = effPlan(c, k), capRow = isCap(c);
       if(capRow) avail = capOf(c);
-      var tk = typeOf(c);
-      var roCalc = capRow || c.off || tk === "cycle" || tk === "pct" || isInvCat(c);
-      var roWhy = c.off ? "موقوف مؤقّتاً"
-                : capRow ? "سقفٌ لا يُحجز من دخلك"
-                : tk === "cycle" ? ("المبلغ الكامل ÷ " + (num(c.every) || 12) + " شهراً")
-                : isInvCat(c) ? "مجموعُ ما تضعه في محافظك — وسقفُه في شاشة الاستثمار"
-                : ("نسبةٌ من دخل الشهر: " + num(c.pct) + "٪");
-      var sp = A.by[c.k] || 0, left = avail - sp;
-      var det = detailSum(k, c.k), dn = detailCount(k, c.k);
-      var pv = PA.by[c.k] || 0;
-      var isI = isInvCat(c);
+      var tk = typeOf(c), isI = isInvCat(c);
+      var roCalc = capRow || c.off || tk === "cycle" || tk === "pct" || isI;
+      var roWhy = c.off ? "موقوف مؤقّتاً" : capRow ? "سقفٌ لا يُحجز من دخلك"
+        : tk === "cycle" ? ("المبلغ الكامل ÷ " + (num(c.every) || 12) + " شهراً")
+        : isI ? "مجموعُ ما تضعه في محافظك" : ("نسبةٌ من دخل الشهر: " + num(c.pct) + "٪");
+      var sp = A.by[c.k] || 0, left = avail - sp, dn = detailCount(k, c.k), det = detailSum(k, c.k), pv = PA.by[c.k] || 0;
       var subs = isI ? (state.invest || []).length : (c.subs || []).length;
-      if(!capRow) TA += avail;
-      TS += sp;
-      return '<div class="qtab' + (ui.flash === c.k ? " flash" : "") + '">'
-        + '<span class="qn">'
-        + (capRow || c.off ? ""
-            : ('<button class="qok' + ((avail > 0 && sp >= avail) ? " on" : "")
-               + '" data-qfull="' + c.k + '" title="'
-               + esc((avail > 0 && sp >= avail) ? "تراجع عن الدفع" : "دفعتُه كاملاً")
-               + '">✓</button>'))
-        + '<button class="qi" data-calcq="' + c.k
-        + '" title="احسب في ' + esc(c.n) + '" style="background:' + c.c + '22;color:' + c.c + '">'
-        + iconOf(c) + '</button>'
-        + '<span class="qt' + (subs ? " has" : "") + '"'
-        + (subs ? (' data-qsub="' + c.k + '" title="'
-                   + esc(arN(subs, "فرع") + " — اضغط الصفّ لتفتحها")) + '"' : "")
-        + '><b>' + esc(c.n)
-        + (subs
-            ? ('<span class="qsx' + (ui.openQ[c.k] ? " on" : "") + '">'
-               + '<i>▾</i><em>' + subs + '</em></span>')
-            : "")
-        + '</b>'
-        + '<s>' + (capRow ? ('سقفٌ لا يُحجز · ' + fmt(Math.max(0, left)) + ' قبل بلوغه')
-              : dn ? arN(dn, "عملية", "مفصلة") + ' (' + fmt(det) + ')'
-              : (cry ? (cry > 0 ? "مُرحَّل +" : "مُرحَّل −") + fmt(Math.abs(cry))
-                       + ' · المتاح ' + fmt(avail)
-                 : (avail ? 'بلا رصيد مُرحَّل' : 'بلا خطة')))
-          + (catGoal(c) ? (' · يدّخر لـ«' + esc(catGoal(c).n) + '»') : "")
-          + '</s></span>'
-        + (avail > 0 || sp > 0
-            ? '<span class="qpg' + (sp > avail + 0.5 ? " over"
-                : (avail > 0 && sp >= avail - 0.5 ? " done"
-                : (avail > 0 && sp / avail >= nearRatio() ? " near" : ""))) + '" title="'
-              + esc((avail > 0 ? Math.round(sp / avail * 100) + "٪ من المتاح" : "بلا خطة")) + '">'
-              + '<i style="width:' + (avail > 0 ? Math.min(100, sp / avail * 100) : 100).toFixed(0) + '%"></i></span>'
-            : "")
-          + '</span>'
-        + (roCalc ? ('<span class="qin plan ro" title="' + esc(roWhy) + '">'
-                 + fmt(avail) + '</span>')
-             : ('<input class="qin plan" type="number" inputmode="decimal" step="any" '
-                + 'data-plan="' + c.k + '" value="' + rawP(c, k, c.k) + '"'
-                + (subs ? ' title="' + esc("سقف البند — مجموع فروعه " + fmt(subsSum(c, k))) + '"' : "")
-                + '>'))
-        + '<span class="qinw">'
-        + '<input class="qin' + (sp ? " has" : "") + '" type="number" inputmode="decimal" step="any" '
-        + 'data-quick="' + c.k + '" value="' + (sp || "") + '" placeholder="'
-        + (pv ? fmt(pv) : "0") + '">'
-        + '<button class="qwhy" data-spwhy="' + c.k + '" title="'
-        + esc("سجّل عمليّةً بسببها ويومِها") + '">+</button></span>'
-        + '<span class="qv' + (left < 0 ? " neg" : (left ? "" : " dim")) + '"'
-        + (cry && !capRow ? ' title="' + esc("خطّة الشهر " + fmt(avail - cry) + " + المُرحَّل "
-              + (cry > 0 ? "" : "‎−") + fmt(Math.abs(cry)) + " − صُرف " + fmt(sp)) + '"' : "")
-        + '>' + fmt(left)
-        + (cry && !capRow ? '<s class="' + (cry < 0 ? "dn" : "up") + '">‎'
-              + (cry > 0 ? "‎+" : "‎−") + fmt(Math.abs(cry)) + ' مُرحَّل</s>' : "")
-        + '</span>'
-        + '</div>'
-        + ((subs && ui.openQ[c.k] && isI)
-            ? ((state.invest || []).map(function(v){
-                var mo2 = num(v.m), pu2 = invPut(v, k), lf3 = mo2 - pu2;
-                return '<div class="qtab qsub">'
-                  + '<span class="qn"><span class="qt"><b>'
-                  + (v.kind === "auto" ? "🤖 " : "📊 ") + esc(v.n) + '</b>'
-                  + '<s>قيمتُها الآن ' + fmt(invVal(v))
-                  + (pu2 ? (' · أودعتَ فيها ' + fmt(pu2) + ' هذا الشهر') : "")
-                  + (invGoal(v) ? (' · تحمل هدف «' + esc(invGoal(v).n) + '»') : "")
-                  + '</s></span></span>'
-                  + '<span class="qv' + (mo2 ? "" : " dim") + '">' + fmt(mo2) + '</span>'
-                  + '<input class="qin' + (pu2 ? " has" : "") + '" type="text" '
-                  + 'inputmode="decimal" data-iquick="' + v.id + '" value="'
-                  + (pu2 || "") + '" placeholder="0">'
-                  + '<span class="qv' + (lf3 > 0 ? "" : " dim") + '">'
-                  + fmt(lf3) + '</span></div>';
-              }).join("")
-              + '<div class="qtab qsub rest"><span class="qn"><span class="qt">'
-              + '<b>القيمةُ تُحدَّث من تبويب الاستثمار</b>'
-              + '<s>هنا ما تودعه · وهناك ما صار إليه</s></span></span>'
-              + '<span class="qv"></span><span class="qv"></span>'
-              + '<span class="qv"></span></div>')
-            : "")
-        + ((subs && ui.openQ[c.k] && !isI)
-            ? ((c.subs || []).map(function(x){
-                var sp2 = linePlan(x, k, lineKey(c.k, x.id));
-                var sv2 = A.bySub[x.id] || 0;
-                var lf2 = sp2 - sv2;
-                var paid2 = (sp2 > 0 && sv2 >= sp2);
-                return '<div class="qtab qsub">'
-                  + '<span class="qn">'
-                  + '<button class="qok' + (paid2 ? " on" : "") + '" data-qfull="'
-                  + c.k + '|' + x.id + '" title="'
-                  + esc(paid2 ? "تراجع عن الدفع" : "دفعتُها كاملةً") + '">✓</button>'
-                  + '<span class="qt"><b>'
-                  + (iconOf(x) ? (iconOf(x) + ' ') : "") + esc(x.n) + '</b>'
-                  + '<s>' + (typeOf(x) === "inst" && x.end
-                              ? ('قسط · ' + instLeft(x, k) + ' متبقّية')
-                              : (typeInfo(typeOf(x)) || {}).n || "") + '</s></span></span>'
-                  + '<input class="qin plan" type="number" inputmode="decimal" step="any" '
-                  + 'data-sub="' + c.k + '|' + x.id + '" value="' + sp2 + '">'
-                  + '<input class="qin' + (sv2 ? " has" : "") + '" type="number" '
-                  + 'inputmode="decimal" step="any" data-qsubspend="' + c.k + '|' + x.id
-                  + '" value="' + (sv2 || "") + '" placeholder="0">'
-                  + '<span class="qv' + (lf2 < 0 ? " neg" : (lf2 ? "" : " dim")) + '">'
-                  + fmt(lf2) + '</span></div>';
-              }).join("")
-              + '<div class="qtab qsub rest"><span class="qn"><span class="qt">'
-              + '<b>لم تُخصَّص لفرع</b><s>' + freeHint(c, k) + '</s></span></span>'
-              + '<span class="qv">' + fmt(catFree(c, k)) + '</span>'
-              + '<span class="qv"></span><span class="qv"></span></div>')
-            : "");
-    }).join("");
-    h += '<div class="qtab foot"><span class="qn">'
-      + '<span class="qi" style="background:var(--card-2)">Σ</span>'
-      + '<span class="qt"><b>المجموع</b><s>' + arN(CS.length, "بند") + '</s></span></span>'
-      + '<span class="qv">' + fmt(TA) + '</span>'
-      + '<span class="qv" style="font-size:15px">' + fmt(TS) + '</span>'
-      + '<span class="qv' + (TA - TS < 0 ? " neg" : "") + '">' + fmt(TA - TS) + '</span></div>';
-    h += '<div class="qadd"><button class="addbtn sm" data-addcat="1">'
-      + '+ بند جديد</button></div>';
-    h += '</div>';
+      if(!capRow) TA += avail; TS += sp;
+      var paid = avail > 0 && sp >= avail;
+      var pct = avail > 0 ? Math.min(100, sp / avail * 100) : (sp > 0 ? 100 : 0);
+      var col = sp > avail + 0.5 ? "var(--bad)" : c.c;
+      var sub = capRow ? ('سقفٌ · ' + fmt(Math.max(0, left)) + ' قبل بلوغه')
+        : dn ? arN(dn, "عملية", "مفصلة") + ' (' + fmt(det) + ')'
+        : cry ? ((cry > 0 ? "مُرحَّل +" : "مُرحَّل −") + fmt(Math.abs(cry)))
+        : (avail ? "" : "بلا خطة");
+      if(catGoal(c)) sub += (sub ? " · " : "") + 'يدّخر لـ«' + esc(catGoal(c).n) + '»';
+      var r = '<tr class="' + (ui.flash === c.k ? "flash" : "") + '"><td><span class="nx-cell">'
+        + (capRow || c.off ? '<span class="qq-ck0"></span>' : '<button class="ck' + (paid ? " on" : "") + '" data-qfull="' + c.k + '" title="' + (paid ? "تراجع عن الدفع" : "دفعتُه كاملاً") + '" aria-label="' + (paid ? "تراجع عن الدفع" : "دفعتُه كاملاً") + '">' + (paid ? "✓" : "") + '</button>')
+        + '<button class="nx-ic qq-ic" data-calcq="' + c.k + '" style="--k:' + c.c + '" title="احسب في ' + esc(c.n) + '">' + iconOf(c) + '</button>'
+        + name(esc(c.n) + (subs ? ' <button class="chip qq-sx" data-qsub="' + c.k + '">' + (ui.openQ[c.k] ? "▾" : "◂") + ' ' + arN(subs, "فرع") + '</button>' : ""), sub,
+               (avail > 0 || sp > 0) ? '<span class="nx-bar qq-bar"><i style="width:' + pct.toFixed(0) + '%;background:' + col + '"></i></span>' : "")
+        + '</span></td>'
+        + '<td class="e">' + (roCalc ? '<span class="num mu" title="' + esc(roWhy) + '">' + fmt(avail) + '</span>' : qin('data-plan="' + c.k + '"', rawP(c, k, c.k))) + '</td>'
+        + '<td class="e"><span class="qq-w">' + qin('data-quick="' + c.k + '"', sp || "", pv ? fmt(pv) : "0", "sp") + '<button class="qq-plus" data-spwhy="' + c.k + '" title="سجّل عمليّةً بسببها ويومِها" aria-label="سجّل عملية">+</button></span></td>'
+        + '<td class="e num' + (left < 0 ? " neg" : (left ? "" : " mu")) + '">' + fmt(left) + '</td></tr>';
+      if(subs && ui.openQ[c.k] && isI){
+        r += (state.invest || []).map(function(v){
+          var mo2 = num(v.m), pu2 = invPut(v, k);
+          return '<tr class="sr"><td>' + name(esc(v.n), 'قيمتُها ' + fmt(invVal(v))) + '</td><td class="e num mu">' + fmt(mo2) + '</td><td class="e">' + qin('data-iquick="' + v.id + '"', pu2 || "") + '</td><td class="e num mu">' + fmt(mo2 - pu2) + '</td></tr>';
+        }).join("");
+      }
+      if(subs && ui.openQ[c.k] && !isI){
+        r += (c.subs || []).map(function(x){
+          var sp2 = linePlan(x, k, lineKey(c.k, x.id)), sv2 = A.bySub[x.id] || 0, paid2 = sp2 > 0 && sv2 >= sp2;
+          return '<tr class="sr"><td><span class="nx-cell"><button class="ck sm' + (paid2 ? " on" : "") + '" data-qfull="' + c.k + '|' + x.id + '" aria-label="' + (paid2 ? "تراجع عن الدفع" : "دفعتُها كاملةً") + '">' + (paid2 ? "✓" : "") + '</button>'
+            + name(esc(x.n), typeOf(x) === "inst" && x.end ? ('قسط · ' + instLeft(x, k) + ' متبقّية') : ((typeInfo(typeOf(x)) || {}).n || "")) + '</span></td>'
+            + '<td class="e">' + qin('data-sub="' + c.k + '|' + x.id + '"', sp2) + '</td>'
+            + '<td class="e">' + qin('data-qsubspend="' + c.k + '|' + x.id + '"', sv2 || "", "0", "sp") + '</td>'
+            + '<td class="e num' + (sp2 - sv2 < 0 ? " neg" : " mu") + '">' + fmt(sp2 - sv2) + '</td></tr>';
+        }).join("") + '<tr class="sr"><td>' + name("لم تُخصَّص لفرع", freeHint(c, k)) + '</td><td class="e num mu">' + fmt(catFree(c, k)) + '</td><td></td><td></td></tr>';
+      }
+      return r;
+    };
+    var isVarC = function(c){ return typeOf(c) === "var" && !isInvCat(c); };
+    var FX = CS.filter(function(c){ return !isVarC(c) && !isInvCat(c); }), VR = CS.filter(isVarC), IV = CS.filter(isInvCat);
+    if(FX.length) h += gh("التزامات") + FX.map(row).join("");
+    if(VR.length) h += gh("صرف") + VR.map(row).join("");
+    if(IV.length) h += gh("استثمار") + IV.map(row).join("");
+    h += '<tr class="gh"><td>المجموع · ' + arN(CS.length, "بند") + '</td><td class="e num">' + fmt(TA) + '</td><td class="e num">' + fmt(TS) + '</td><td class="e num' + (TA - TS < 0 ? " neg" : "") + '">' + fmt(TA - TS) + '</td></tr>';
     var QG = activeGoals();
     if(QG.length){
       var GT = 0, GD = 0;
-      h += '<div class="sec"><h2>الأهداف والادّخار</h2>'
-        + '<span class="hint">المخطّطُ من دخلك مقابل ما حوّلتَه فعلاً</span></div><div class="card">';
-      h += '<div class="qtab head"><span>الهدف</span><span>المخطط</span>'
-        + '<span>وضعت</span><span>المتبقي</span></div>';
+      h += gh("ادّخار · أهدافك", "شهرياً", "وضعت", "المتبقي");
       h += QG.map(function(g){
-        var mo = goalMonthly(g), mv = goalMoved(g, k), left = mo - mv;
-        var tg = goalTarget(g), sv = goalSaved(g), dn = isDone(g);
+        var mo = goalMonthly(g), mv = goalMoved(g, k), tg = goalTarget(g), sv = goalSaved(g), dn = isDone(g);
         GT += mo; GD += mv;
-        return '<div class="qtab' + (ui.flash === "g:" + g.id ? " flash" : "") + '">'
-          + '<span class="qn"><span class="qi" style="background:' + g.c + '22;color:' + g.c + '">'
-          + (dn ? "✓" : g.e) + '</span>'
-          + '<span class="qt"><b>' + esc(g.n) + '</b>'
-          + '<s>' + (dn ? "مكتمل — لا اقتطاع"
-              : "المُدَّخر " + fmt(sv) + (tg ? " من " + fmt(tg) : " · بلا سقف"))
-          + (goalCat(g) ? (' · رصيدُ بند «' + esc(goalCat(g).n) + '»') : "")
-          + '</s></span></span>'
-          + '<span class="qv' + (mo ? "" : " dim") + '">' + fmt(mo) + '</span>'
-          + '<input class="qin' + (mv ? " has" : "") + '" type="number" inputmode="decimal" step="any" '
-          + 'data-gquick="' + g.id + '" value="' + (mv || "") + '" placeholder="0">'
-          + '<span class="qv' + (left > 0 ? "" : " dim") + '">' + fmt(left) + '</span></div>';
+        return '<tr class="' + (ui.flash === "g:" + g.id ? "flash" : "") + '"><td><span class="nx-cell">' + ico("", g.c, dn ? "✓" : esc(String(g.n).charAt(0)))
+          + name(esc(g.n), dn ? "مكتمل" : "المُدَّخر " + fmt(sv) + (tg ? " من " + fmt(tg) : ""), tg ? '<span class="nx-bar qq-bar"><i style="width:' + Math.min(100, sv / tg * 100).toFixed(0) + '%;background:' + g.c + '"></i></span>' : "") + '</span></td>'
+          + '<td class="e num mu">' + fmt(mo) + '</td><td class="e">' + qin('data-gquick="' + g.id + '"', mv || "") + '</td><td class="e num' + (mo - mv > 0 ? "" : " mu") + '">' + fmt(mo - mv) + '</td></tr>';
       }).join("");
-      h += '<div class="qtab foot"><span class="qn">'
-        + '<span class="qi" style="background:var(--card-2)">Σ</span>'
-        + '<span class="qt"><b>مجموع الادّخار</b><s>' + arN(QG.length, "هدف") + '</s></span></span>'
-        + '<span class="qv">' + fmt(GT) + '</span>'
-        + '<span class="qv" style="font-size:15px">' + fmt(GD) + '</span>'
-        + '<span class="qv">' + fmt(GT - GD) + '</span></div></div>';
-      h += '<div class="hintnote" data-note="nd8288ab">لك أن تضع <b>أقلّ من المخطط</b> في أي شهر — اكتب ما وضعته فعلاً '
-        + 'ويبقى الفرق في «المتبقي». والمبلغ يُضاف لمُدَّخر الهدف مباشرة إن لم يكن مربوطاً بحساب بنكي، '
-        + 'وإلا فارصده يُقرأ من الحساب.</div>';
+      h += '<tr class="gh"><td>مجموع الادّخار</td><td class="e num">' + fmt(GT) + '</td><td class="e num">' + fmt(GD) + '</td><td class="e num">' + fmt(GT - GD) + '</td></tr>';
     }
-
     var QI = state.invest || [];
     if(QI.length){
       var IT = 0, ID = 0;
-      var icap2 = invCap(k);
-      h += '<div class="sec"><h2>استثمارُك</h2>'
-        + '<span class="hint">المخطّطُ من دخلك مقابل ما أودعتَه فعلاً</span></div><div class="card">';
-      h += '<div class="qtab head"><span>المحفظة</span><span>المخطط</span>'
-        + '<span>أودعت</span><span>المتبقي</span></div>';
+      h += gh("استثمار · محافظك", "شهرياً", "أودعت", "المتبقي");
       h += QI.map(function(v){
-        var mo3 = num(v.m), pu3 = invPut(v, k), lf4 = mo3 - pu3;
-        IT += mo3; ID += pu3;
-        return '<div class="qtab' + (ui.flash === "i:" + v.id ? " flash" : "") + '">'
-          + '<span class="qn"><span class="qi" style="background:var(--accent-soft);color:var(--accent)">'
-          + (v.kind === "auto" ? "🤖" : "📊") + '</span>'
-          + '<span class="qt"><b>' + esc(v.n) + '</b>'
-          + '<s>قيمتُها الآن ' + fmt(invVal(v))
-          + (invGoal(v) ? (' · تحمل هدف «' + esc(invGoal(v).n) + '»') : "") + '</s></span></span>'
-          + '<span class="qv' + (mo3 ? "" : " dim") + '">' + fmt(mo3) + '</span>'
-          + '<input class="qin' + (pu3 ? " has" : "") + '" type="text" '
-          + 'inputmode="decimal" data-iquick="' + v.id + '" value="'
-          + (pu3 || "") + '" placeholder="0">'
-          + '<span class="qv' + (lf4 > 0 ? "" : " dim") + '">' + fmt(lf4) + '</span></div>';
+        var mo3 = num(v.m), pu3 = invPut(v, k); IT += mo3; ID += pu3;
+        return '<tr class="' + (ui.flash === "i:" + v.id ? "flash" : "") + '"><td><span class="nx-cell">' + ico("", "#8b5cf6", esc(String(v.n).charAt(0)))
+          + name(esc(v.n), 'قيمتُها الآن ' + fmt(invVal(v)) + (invGoal(v) ? ' · تحمل هدف «' + esc(invGoal(v).n) + '»' : "")) + '</span></td>'
+          + '<td class="e num mu">' + fmt(mo3) + '</td><td class="e">' + qin('data-iquick="' + v.id + '"', pu3 || "") + '</td><td class="e num mu">' + fmt(mo3 - pu3) + '</td></tr>';
       }).join("");
-      h += '<div class="qtab foot"><span class="qn">'
-        + '<span class="qi" style="background:var(--card-2)">Σ</span>'
-        + '<span class="qt"><b>مجموع الاستثمار</b><s>' + arNum2(QI.length)
-        + (isFinite(icap2) ? (' · سقفُك ' + fmt(icap2)) : "") + '</s></span></span>'
-        + '<span class="qv">' + fmt(IT) + '</span>'
-        + '<span class="qv" style="font-size:15px">' + fmt(ID) + '</span>'
-        + '<span class="qv">' + fmt(IT - ID) + '</span></div></div>';
-      h += '<div class="hintnote" data-note="n1e0c7f5">هنا <b>ما تودعه</b> '
-        + 'هذا الشهر — وقيمةُ المحفظة وربحُها في تبويب «الاستثمار». '
-        + 'والمبلغُ يصل المحفظةَ بالفرق، فلا يُحسب مرّتين.</div>';
+      h += '<tr class="gh"><td>مجموع الاستثمار</td><td class="e num">' + fmt(IT) + '</td><td class="e num">' + fmt(ID) + '</td><td class="e num">' + fmt(IT - ID) + '</td></tr>';
     }
-
+    h += '</tbody></table></div><div class="nx-foot" style="text-align:start"><button class="chip" data-addcat="1">+ بند جديد</button></div></div></div>';
     return h;
   }
 
@@ -12354,34 +12230,13 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '<button class="act" data-clearjump="1">تمام</button></div></div>';
     }
     h += nxSpend(k);
-    h += viewQuick();
-    var _tailAt = h.length;
-
-    var TAIL = [];
-
-    var keys = Object.keys(state.months).filter(function(x){ return actuals(x).sum > 0; }).sort().slice(-6);
-    if(keys.length > 1){
-      var mx = Math.max.apply(null, keys.map(function(x){ return actuals(x).sum; }));
-      h += '<div class="sec"><h2>الأشهر السابقة</h2></div><div class="card" style="padding:6px 15px">'
-        + keys.reverse().map(function(x){
-            var s2 = actuals(x).sum;
-            return '<div class="row" style="grid-template-columns:62px minmax(0,1fr) 76px;padding:9px 0">'
-              + '<span class="mono" style="font-size:12.5px;color:var(--ink-3)">' + x + '</span>'
-              + '<span class="track" style="margin:0"><i style="width:' + (s2/mx*100) + '%;background:'
-              + (x === k ? "var(--accent)" : "var(--line-2)") + '"></i></span>'
-              + '<span class="rt"><span class="a" style="font-size:13.5px">' + fmt(s2) + '</span></span></div>';
-          }).join("") + '</div>';
-      TAIL.push(h.slice(_tailAt)); h = h.slice(0, _tailAt);
-    }
-    var _lg = spendLogHTML(k);
-    if(_lg) TAIL.push(_lg);
-    if(TAIL.length)
-      h += '<div class="sgrid">'
-         + TAIL.map(function(x){ return '<div class="sgc">' + x + '</div>'; }).join("")
-         + '</div>';
     return h;
   }
 
+  function viewSlog(){
+    var lg = spendLogHTML(ui.month);
+    return lg || '<div class="card nx-empty"><b>ما فيه حركات مسجّلة لهذا الشهر بعد.</b><p class="mu sm">كل مصروف أو تعديل أو نقل تسوّيه يظهر هنا بترتيبه.</p></div>';
+  }
   var LOGKIND = { q: "إدخالٌ سريع", sub: "صرفُ فرع", add: "عمليةٌ جديدة",
                   edit: "تعديلُ عملية", del: "حذفُ عملية", buy: "شراءُ أمنية",
                   g: "ادّخار", i: "استثمار", inc: "دخل", plan: "تعديلُ الخطة",
@@ -14567,6 +14422,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     var body = ui.tab === "set" ? viewSet()
              : ui.tab === "year" ? viewYear()
              : ui.tab === "env" ? viewEnv()
+             : ui.tab === "quick" ? viewQuick()
+             : ui.tab === "slog" ? viewSlog()
              : ui.tab === "plan" ? viewPlan()
              : ui.tab === "wish" ? viewWish()
              : ui.tab === "spend" ? viewSpend()
@@ -19424,7 +19281,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     window.claude.use("artifact").then(function(api){ pubApi = api; })["catch"](function(){});
   }
 
-  var KB_TABS = ["dash", "spend", "plan", "accts", "rep", "env", "wish", "inv", "year"];
+  var KB_TABS = ["dash", "spend", "plan", "accts", "rep", "env", "wish", "inv", "year", "quick", "slog"];
   function kbTyping(t){
     if(!t) return false;
     var tag = t.tagName;
