@@ -9435,24 +9435,27 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       } });
   }
   var SMS_IOS_LIVE = true;   /* shortcuts/ في الجذر: موقَّع برابط https://masrouf.muzanlab.com/ (وbeta/shortcuts برابط /beta/) */
+  function smsIosBeta(){ return /-beta|dev/.test(APP_VERSION); }
+  function smsIosName(){ return smsIosBeta() ? "مصروف-رسالة-بيتا" : "مصروف-رسالة"; }
   function smsIosOn(){ return SMS_IOS_LIVE || /-beta|dev/.test(APP_VERSION); }
   var SMS_IOS = [
     { f: "مصروف-رسالة.shortcut", n: "مصروف-رسالة", tag: "يفتح مصروف",
+      icl: "https://www.icloud.com/shortcuts/3c895829b60b433a90e815d05a619fce",
+      iclBeta: "https://www.icloud.com/shortcuts/6e158e71f15a4b43bcb81c069239a719", nBeta: "مصروف-رسالة-بيتا",
       d: "كلّ ما وصلتك رسالة شراء يفتح مصروف والعملية جاهزة تراجعها. الرابط داخل الاختصار، فما تكتب ولا ترسل أي رابط." }
   ];
   var IOS_GUIDE = [
     { h: "ثبّت الاختصار", s: [
-      "افتح هذي الصفحة من <b>Safari</b> على الآيفون، واضغط <b>نزّل الاختصار</b> فوق.",
-      "إذا سألك Safari اختر <b>Download</b>. بعدها اضغط سهم التنزيلات فوق، أو افتح تطبيق <b>Files</b> ثم <b>Downloads</b>.",
-      "اضغط على ملف <b>مصروف-رسالة</b>، فينفتح تطبيق <b>Shortcuts</b>.",
-      "اضغط <b>Add Shortcut</b>. صار الاختصار عندك في <b>Library</b>."
+      "من الآيفون اضغط <b>أضف الاختصار</b> فوق، فينفتح تطبيق <b>Shortcuts</b> على صفحة الاختصار.",
+      "اضغط <b>Add Shortcut</b>. صار الاختصار عندك في <b>Library</b>.",
+      "ما انفتح Shortcuts؟ اضغط <b>Get Shortcut</b> في الصفحة اللي انفتحت."
     ]},
     { h: "خلّه يشتغل لحاله مع كل رسالة من البنك (iOS 27)", s: [
       "في تطبيق <b>Shortcuts</b> افتح <b>Library</b> ثم <b>Automation</b>، واضغط <b>+</b> فوق. إذا انفتحت شاشة <b>Describe a shortcut</b> اضغط <b>Edit</b>.",
       "اختر فئة <b>Automation</b> ثم <b>Message</b>.",
       "لا تختار شي في <b>Sender</b> (خلّه فاضي)، واضغط <b>Message contains</b> واكتب كلمة تجي في رسايل الشراء من كل بنوكك، مثل <b>شراء</b> أو <b>SAR</b>. كذا أتمتة وحدة تكفي لكل البنوك.",
       "اضغط السهم <b>›</b> جنب المحفّز: خلّ <b>Automation</b> شغّال، وطفّ <b>Confirm Before Run</b>. هذي اللي تخليه يشتغل بدون ما يسألك.",
-      "ابحث في الإجراءات عن <b>Run Shortcut</b> وأضفه تحت المحفّز، واضغط كلمة <b>Shortcut</b> فيه واختر <b>مصروف-رسالة</b>.",
+      "ابحث في الإجراءات عن <b>Run Shortcut</b> وأضفه تحت المحفّز، واضغط كلمة <b>Shortcut</b> فيه واختر <b>{اسم}</b>.",
       "اضغط السهم الصغير على طرف الإجراء، وعند <b>Input</b> اختر <b>Shortcut Input</b> (نص الرسالة).",
       "اضغط <b>Done</b>. بتلقى الأتمتة في Library ثم Automation وهي شغّالة.",
       "تبي بنوك معيّنة بس؟ بدل الكلمة اختر البنك في <b>Sender</b>، وسوّ أتمتة لكل بنك."
@@ -9472,10 +9475,10 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     ]}
   ];
   function iosGuide(){
-    return '<div class="iosg"><div class="flag ok"><b>باختصار:</b> نزّل الاختصار وأضفه، وسوّ أتمتة وحدة لكل البنوك. '
+    return '<div class="iosg"><div class="flag ok"><b>باختصار:</b> أضف الاختصار، وسوّ أتمتة وحدة لكل البنوك. '
       + 'ما تحتاج ترسل أو تنسخ أي رابط، الرابط داخل الاختصار.</div>' + IOS_GUIDE.map(function(g, i){
       return '<h4>' + (i + 1) + '. ' + g.h + '</h4><ol>'
-        + g.s.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ol>';
+        + g.s.map(function(x){ return '<li>' + x.replace("{اسم}", smsIosName()) + '</li>'; }).join("") + '</ol>';
     }).join("") + '</div>';
   }
   function smsIosDlg(){
@@ -9483,9 +9486,11 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       || (/Macintosh/.test(navigator.userAgent || "") && navigator.maxTouchPoints > 1);
     var h = (ios ? "" : '<p class="hintnote">افتح هذي الصفحة من الآيفون عشان ينفتح الاختصار في تطبيق Shortcuts.</p>')
       + SMS_IOS.map(function(x){
-          return '<div class="iosc"><div class="iosh"><b>' + esc(x.n) + '</b><span class="iost">' + esc(x.tag) + '</span></div>'
+          var b = smsIosBeta(), u = (b ? x.iclBeta : x.icl) || "";
+          return '<div class="iosc"><div class="iosh"><b>' + esc(b && x.nBeta ? x.nBeta : x.n) + '</b><span class="iost">' + esc(x.tag) + '</span></div>'
             + '<p>' + esc(x.d) + '</p>'
-            + '<a class="mini" href="shortcuts/' + encodeURIComponent(x.f) + '" download>نزّل الاختصار</a></div>';
+            + (u ? '<a class="mini" href="' + esc(u) + '" target="_blank" rel="noopener">أضف الاختصار</a>'
+                 : '<a class="mini" href="shortcuts/' + encodeURIComponent(x.f) + '" download>نزّل الاختصار</a>') + '</div>';
         }).join("")
       + iosGuide();
     ask({ title: "اختصار الآيفون",
@@ -18182,7 +18187,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.3-beta+81";
+  var APP_VERSION = "0.3-beta+82";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
