@@ -2947,6 +2947,24 @@ select.nx-in{flex:none;font-size:14px}
 .nxwall .wfil.seg .chip i{font-style:normal;margin-inline-start:5px;font-size:12px;opacity:.7}
 .lnkb{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
 .nxwall .wgrid{margin-top:6px}
+
+/* ui2: مالي */
+.nx-t2m{display:grid;gap:14px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin-top:14px;align-items:start}
+.nx-t3m{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;align-items:start}
+@media (max-width:1180px){ .nx-t3m{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .nx-t3m>.nx-col:first-child{grid-column:1/-1} }
+@media (max-width:860px){ .nx-t2m,.nx-t3m{grid-template-columns:minmax(0,1fr)} }
+.nxsc .nx-ch{flex-wrap:wrap}
+.nxsc .nx-ch .hint{font-size:13px;color:var(--ink-3)}
+.nxsc>.row,.nxsc .row{padding-inline:0}
+.nxsh{margin:4px 0 8px}
+
+/* ui2: التقارير */
+.nxana-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.nx-seg2{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-2);gap:2px}
+.nx-seg2 button{border:0;background:none;border-radius:8px;padding:0 12px;min-height:30px;font:inherit;font-size:13.5px;color:var(--ink-3);cursor:pointer}
+.nx-seg2 button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.nxana-bar .chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.nxana-rh{flex-basis:100%;text-align:start}
 </style>
 
 <div id="root"></div>
@@ -8301,7 +8319,7 @@ select.nx-in{flex:none;font-size:14px}
     var k = ui.month, t = ui.tab || "dash";
     var inc = income(k), sp = actuals(k).sum, left = inc - sp;
     var N = { dash:"اليوم", rep:"التقارير", year:"التقارير", plan:"الخطة", env:"المصروف",
-              spend:"المصروف", quick:"المصروف", slog:"المصروف", accts:"مالي", inv:"مالي", set:"الإعدادات", wish:"مالي" };
+              spend:"المصروف", ana:"التقارير", quick:"المصروف", slog:"المصروف", accts:"مالي", inv:"مالي", set:"الإعدادات", wish:"مالي" };
     var sub = "";
     if(t === "year"){
       var Y = yearSum(curYear());
@@ -8398,10 +8416,10 @@ select.nx-in{flex:none;font-size:14px}
     { k: "plan",  n: "الخطة",    g: NAV_SVG("<path d=\"M4 5h16M4 12h16M4 19h10\"/>"), kids: ["plan"] },
     { k: "spend", n: "المصروف",  g: NAV_SVG("<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6\"/>"), kids: ["spend", "quick", "env", "slog"] },
     { k: "money", n: "مالي",     g: NAV_SVG("<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M16 15h2\"/>"), kids: ["accts", "wish", "inv"] },
-    { k: "rep",   n: "التقارير", g: NAV_SVG("<path d=\"M5 20V10M12 20V4M19 20v-7\"/>"), kids: ["rep", "year"] }
+    { k: "rep",   n: "التقارير", g: NAV_SVG("<path d=\"M5 20V10M12 20V4M19 20v-7\"/>"), kids: ["rep", "year", "ana"] }
   ];
   var SUB_N = { spend: "الدفتر", quick: "الإدخال السريع", slog: "السجل", env: "أرصدة البنود", plan: "البنود والأهداف", wish: "الأهداف والأمنيات",
-                accts: "نظرة عامة", inv: "الاستثمار والزكاة", rep: "الشهر والتحليل", year: "السنة" };
+                accts: "نظرة عامة", inv: "الاستثمار والزكاة", rep: "الشهر", year: "السنة", ana: "التحليل" };
   function navGroupOf(t){
     for(var i = 0; i < NAV_G.length; i++) if(NAV_G[i].kids.indexOf(t) >= 0) return NAV_G[i];
     return null;
@@ -11003,15 +11021,15 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     return h;
   }
   function viewRep(){
-    var MS = repMonths(), h = nxRepHead(ui.month);
+    return nxRepHead(ui.month);
+  }
+  function viewAna(){
+    var MS = repMonths(), h = "";
     var PICKS = [3, 6, 12];
     var isAn = (ui.repTab !== "show");
-    h += '<div class="wfil lfil nospan">'
-      + '<button class="chip sm' + (isAn ? " on" : "") + '" data-reptab="an">'
-      + '◈ الحكم</button>'
-      + '<button class="chip sm' + (isAn ? "" : " on") + '" data-reptab="show">'
-      + '▤ التفاصيل</button></div>';
-    h += '<div class="card repbar nospan"><span class="rl">الفترة</span>'
+    h += '<div class="nxv nxana-bar"><div class="nx-seg2"><button class="' + (isAn ? "on" : "") + '" data-reptab="an">الحكم</button>'
+      + '<button class="' + (isAn ? "" : "on") + '" data-reptab="show">التفاصيل</button></div>'
+      + '<span class="f1"></span><span class="mu sm">الفترة</span>'
       + PICKS.map(function(n){
           return '<button class="chip sm' + (num(ui.repN) === n ? " on" : "")
             + '" data-repn="' + n + '">آخر ' + arMonths(n) + '</button>';
@@ -11022,6 +11040,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           ? esc(mName(MS[0])) + " ← " + esc(mName(MS[MS.length - 1])) + " · "
             + arMonths(MS.length) + " فيها حركة"
           : "لا أشهر فيها حركة بعد") + '</span></div>';
+    h = h.replace('<span class="rh">', '<span class="rh mu sm nxana-rh">');
 
     if(!MS.length){
       h += '<div class="card"><div class="empty"><b>لا شيءَ يُقاس بعد</b>'
@@ -11032,7 +11051,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       return h;
     }
 
-    if(isAn) return h + analysisHTML(MS);
+    if(isAn) return h + '<div class="nxv nxana">' + secCard(analysisHTML(MS)) + '</div>';
 
     var T = repTotals(MS), left = T.inc - T.spent;
     var per = function(v){ return T.inc > 0 ? Math.round(v / T.inc * 100) : 0; };
@@ -11225,7 +11244,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       }
     }
     h += '</div>';
-    return h;
+    return secCard(h);
   }
 
   var WFIL = [["live", "نشطة"], ["snooze", "مؤجَّلة"],
@@ -12051,7 +12070,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   }
   function planIncCard(k){
     var o = incObj(k), inc = income(k), al = allocated();
-    var h = '<div class="nxv"><div class="card nxinc"><div class="nx-ch"><div><h2>دخل ' + esc(mName(k)) + '</h2>'
+    var h = '<div class="nxv spanall"><div class="card nxinc"><div class="nx-ch"><div><h2>دخل ' + esc(mName(k)) + '</h2>'
       + '<span class="mu sm">' + (o.own ? "مخصّص لهذا الشهر وحده" : "من الدخل الافتراضي · عدّله ليخصّ هذا الشهر") + '</span></div>'
       + '<b class="num nx-big">' + fmt(inc) + '</b></div>'
       + '<div class="nxinc-r"><label><span class="mu sm">الراتب</span><span class="qq-w"><input class="nx-qi sp" type="text" inputmode="decimal" data-minc="salary" value="' + o.salary + '">' + incWhyBtn("salary") + '</span></label>'
@@ -12081,7 +12100,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   function planTail(k){
     var MM = month(k), pmk = shift(k, -1), PV = !!ui.showPrev;
     var row = function(t, d, c){ return '<div class="nx-row"><div class="f1"><b>' + t + '</b><div class="mu sm">' + d + '</div></div>' + c + '</div>'; };
-    var h = '<div class="nxv nx-t2e">';
+    var h = '<div class="nxv spanall nx-t2e">';
     h += '<div class="card"><div class="nx-ch"><h2>أدوات الخطة</h2></div>'
       + row("ابنِ خطتي من صرفي", "كل بند مرن يأخذ متوسّط آخر 3 أشهر", '<button class="nx-btn sm" data-buildplan="1">ابنِها</button>')
       + (hasOvr(k) ? "" : row("انسخ خطة " + esc(mName(pmk).split(" ")[0]), "نفس أرقام الشهر الماضي لهذا الشهر", '<button class="chip" data-plancopy="1">انسخ</button>'))
@@ -13005,7 +13024,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     activeGoals().forEach(function(x){ if(!g && (/طوار|طواري|احتياط/.test(x.n || "") || x.e === "🛟")) g = x; });
     return g;
   }
-  function nxMoney(k){
+  function nxMoney(k, parts){
+    var P = {};
     var hasA = accts().length;
     var inv = investVal(), invIn = investIn(), gain = inv - invIn;
     var eg = nxEmgGoal(), emg = eg ? goalSaved(eg) : 0;
@@ -13023,6 +13043,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + nxKpi("الطوارئ تكفيك", eg ? months.toFixed(1) + ' شهر' : "—", eg ? '<span>هدفك 6</span>' : '<span>ما عندك صندوق طوارئ</span>')
       + nxKpi("عليك", fmt(debt), "", debt > 0 ? "neg" : "")
       + '</div><div class="nx-t3">';
+    P.kpi = '<div class="nx-k4">' + h.split('<div class="nx-k4">')[1].split('<div class="nx-t3">')[0]; var _m0 = h.length;
     var SEG = [["الاستثمار", inv, "var(--ok-2)"], ["الطوارئ", emg, "#1f6feb"], ["أهداف أخرى", goalsOther, "#8b5cf6"],
                ["نقد تشغيليّ", cash, "var(--ok)"], ["في صناديق الصرف", hasA ? 0 : boxes, "#d99a1e"]].filter(function(x){ return x[1] > 0; });
     var segT = 0; SEG.forEach(function(x){ segT += x[1]; });
@@ -13031,6 +13052,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + SEG.map(function(x){ return '<div class="nx-row sm"><span class="nx-dot" style="background:' + x[2] + '"></span><span class="f1">' + x[0] + '</span><span class="num">' + fmt(x[1]) + '</span></div>'; }).join("")
       + (debt > 0 ? '<div class="nx-row sm"><span class="nx-dot" style="background:var(--warn)"></span><span class="f1">عليك</span><span class="num neg">−' + fmt(debt) + '</span></div>' : '')
       + '</div>';
+    P.where = h.slice(_m0); _m0 = h.length;
     h += '<div class="card nx-avail">' + nxDonut([[Math.min(6, months), "#1f6feb"], [Math.max(0, 6 - months), "var(--card-2)"]], 100,
         '<b class="nx-big" style="font-size:20px">' + (eg ? months.toFixed(1) : "0") + '</b><span class="hint">شهر</span>')
       + '<div><h2>صندوق الطوارئ</h2>'
@@ -13039,9 +13061,10 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
               ? '<div style="margin-top:6px;font-size:13.5px">بـ' + fmt(goalMonthly(eg, k)) + ' شهرياً توصل ستة أشهر بعد ' + arN(Math.ceil((need * 6 - emg) / goalMonthly(eg, k)), "شهر") + '.</div>'
               : '')
           + (goalRepayLeft && goalRepayLeft(eg, k) > 0 ? '<div class="hint" style="margin-top:4px">تردّ له ' + fmt(goalRepayLeft(eg, k)) + ' باقي.</div>' : '')
-          + '<div class="nx-tools" style="margin-top:8px"><button class="nx-btn sm" data-tab="plan">افتح أهدافك</button></div>'
+          + '<div class="nx-tools" style="margin-top:8px"><button class="nx-btn sm" data-tab="wish">افتح أهدافك</button></div>'
         : '<div class="hint">أضف هدفاً باسم «صندوق الطوارئ» من الخطة، وتشوف هنا كم شهر يكفيك.</div>')
       + '</div></div>';
+    P.emg = h.slice(_m0); _m0 = h.length;
     var IL = allInst(k);
     h += '<div class="card c3"><div class="nx-ch"><h2>الأقساط</h2><span class="hint">متى تتحرّر</span></div>'
       + (IL.length ? IL.map(function(i){
@@ -13051,9 +13074,17 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
             + '<div class="hint">' + fmt(i.p) + ' شهرياً · باقي ' + arN(i.left, "شهر") + ' · ' + fmt(i.p * i.left) + '</div>'
             + nxBar(tot > 0 ? (1 - i.left / tot) * 100 : 0, "var(--accent)") + '</div>';
         }).join("") + '<div class="nx-tools" style="margin-top:8px"><button class="nx-btn sm" data-instcheck="1">قبل ما تقسّط شي جديد</button></div>'
-        : '<p class="hint">ما عليك أقساط. 👌</p>')
+        : '<p class="hint">ما عليك أقساط.</p>')
       + '</div></div></div>';
+    P.inst = h.slice(_m0).replace(/<\/div><\/div><\/div>$/, "</div>");
+    if(parts) return P;
     return h;
+  }
+  function secCard(x){
+    return String(x).replace(/<div class="sec( [^"]*)?"><h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/div>\s*<div class="card( [^"]*)?">/g,
+      function(m, sc, t, rest, cc){ return '<div class="card nxsc' + (cc || "") + '"><div class="nx-ch"><h2>' + t + '</h2>' + rest + '</div>'; })
+      .replace(/<div class="sec( [^"]*)?"><h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/div>/g,
+      function(m, sc, t, rest){ return '<div class="nx-ch nxsh"><h2>' + t + '</h2>' + rest + '</div>'; });
   }
   function viewAccts(){
     var A = accts(), h = "";
@@ -13063,7 +13094,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     state.invest.forEach(function(v){ invSum += linkedSum("i:" + v.id); });
 
     var AS = assetTotal(), LB = liabTotal(ui.month), NW = AS - LB;
-    h += nxMoney(ui.month);
+    var MP = nxMoney(ui.month, true), SG = {}, _a0 = h.length;
+    var cutA = function(nm){ SG[nm] = h.slice(_a0); _a0 = h.length; };
     if(false) h += '<div class="kpis">'
       + kpi("▲", NW < 0 ? "warn" : "gold", "صافي ثروتك", fmt(NW), "",
             "الأصول ناقص الالتزامات")
@@ -13088,6 +13120,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + '<div><span class="nl">الصافي</span><span class="nv">' + fmt(NW) + '</span></div>'
       + '</div></div>';
 
+    cutA("old");
     var SM = snapMonths(), REC = reconcile(ui.month);
     h += '<div class="sec"><h2>حركة ثروتك</h2><span class="hint">'
       + (SM.length > 1 ? "لقطة كل شهر" : "تحت التكوين") + '</span></div><div class="card">';
@@ -13129,12 +13162,14 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     }
     h += '</div>';
 
+    cutA("net");
     var dc = distCard(ui.month);
     if(dc){
       h += '<div class="sec"><h2>توزيع ' + esc(mName(ui.month)) + '</h2>'
         + '<span class="hint">من حساب الراتب إلى حسابات الخطة</span></div>' + dc;
     }
 
+    cutA("dist");
     if(LB > 0){
       h += '<div class="sec"><h2>ما عليك</h2><span class="hint">يُطرح من ثروتك</span></div><div class="card">';
       var IL = allInst(ui.month);
@@ -13172,6 +13207,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '</div>';
     }
 
+    cutA("debt");
     h += '<div class="sec"><h2>أين أموالك</h2><span class="hint">حسب وجهة كل حساب</span></div><div class="card">';
     h += '<div class="row"><span class="ic" style="background:var(--card-2);color:var(--ink-2)">💳</span>'
       + '<span><span class="nm">تشغيلي</span><span class="sub">' + arN(linkedTo("ops").length, "حساب") + ' · منه تصرف</span></span>'
@@ -13197,6 +13233,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     }).join("");
     h += '</div>';
 
+    cutA("where");
     var qy = acctQuery(), hid = hiddenCount(), PIN = pinnedAccts(), ARC = archAccts();
     h += '<div class="sec"><h2>حساباتك</h2><span class="hint">'
       + (qy ? "نتيجة البحث" : "اضغط الحساب لتعديله") + '</span></div><div class="card">';
@@ -13256,9 +13293,16 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
 
     h += '<div style="padding:12px 15px 15px"><button class="addbtn" data-addacct="1">+ أضف حساباً أو محفظة</button></div></div>';
 
+    cutA("accts");
     h += '<div class="hintnote" data-note="n69eb379">حين تسحب من حساب مرتبط بهدف، سيُنبّهك الموقع ويسجّل السحب في حركات الحساب — '
       + 'فتعرف لاحقاً لماذا تأخّر هدفك.</div>';
-    return h;
+    cutA("note");
+    var C = function(x){ return secCard(x || ""); };
+    return '<div class="nxv spanall nxmn">' + MP.kpi
+      + '<div class="nx-t2m">' + C(SG.net) + MP.where + '</div>'
+      + '<div class="nx-t3m"><div class="nx-col">' + C(SG.accts) + SG.note + '</div>'
+      + '<div class="nx-col">' + MP.emg + C(SG.where) + '</div>'
+      + '<div class="nx-col">' + MP.inst + C(SG.debt) + C(SG.dist) + '</div></div></div>';
   }
 
   function viewEnv(){
@@ -14423,6 +14467,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
              : ui.tab === "year" ? viewYear()
              : ui.tab === "env" ? viewEnv()
              : ui.tab === "quick" ? viewQuick()
+             : ui.tab === "ana" ? viewAna()
              : ui.tab === "slog" ? viewSlog()
              : ui.tab === "plan" ? viewPlan()
              : ui.tab === "wish" ? viewWish()
@@ -19281,7 +19326,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     window.claude.use("artifact").then(function(api){ pubApi = api; })["catch"](function(){});
   }
 
-  var KB_TABS = ["dash", "spend", "plan", "accts", "rep", "env", "wish", "inv", "year", "quick", "slog"];
+  var KB_TABS = ["dash", "spend", "plan", "accts", "rep", "env", "wish", "inv", "year", "quick", "slog", "ana"];
   function kbTyping(t){
     if(!t) return false;
     var tag = t.tagName;
