@@ -3131,6 +3131,11 @@ select.nx-in{flex:none;font-size:14px}
 .nxinc .nx-ins{flex-wrap:wrap}
 .nxinc .nx-ins .nx-tools{flex-basis:100%;justify-content:flex-start}
 @media (max-width:620px){ .nxant .qq-n s,.nxant th:nth-child(2),.nxant td:nth-child(2){display:none} .nxant td{white-space:nowrap} }
+
+/* ui2: رمز الريال داخل خانات المبالغ (على اليسار) */
+:root{--sar-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1256 1256'%3E%3Cpath fill='%238E939C' d='M0,0M750,1119 C730,1163,716,1211,711,1262 C711,1262,1136,1172,1136,1172 C1156,1127,1169,1079,1174,1028 C1174,1028,750,1119,750,1119Z M1136,901 C1136,901,1136,901,1136,901 C1156,857,1169,809,1174,758 C1174,758,843,828,843,828 C843,828,843,693,843,693 C843,693,1136,631,1136,631 C1156,587,1169,538,1174,488 C1174,488,843,558,843,558 C843,558,843,72,843,72 C793,100,748,138,711,183 C711,183,711,586,711,586 C711,586,579,614,579,614 C579,614,579,6,579,6 C528,34,483,72,447,117 C447,117,447,642,447,642 C447,642,151,705,151,705 C131,750,117,798,112,849 C112,849,447,777,447,777 C447,777,447,948,447,948 C447,948,88,1024,88,1024 C68,1068,55,1117,50,1167 C50,1167,425,1088,425,1088 C456,1081,482,1063,499,1038 C499,1038,568,936,568,936 C568,936,568,936,568,936 C575,926,579,913,579,899 C579,899,579,749,579,749 C579,749,711,721,711,721 C711,721,711,992,711,992 C711,992,1136,901,1136,901Z '/%3E%3C/svg%3E")}
+input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],input[data-minc],input[data-sub],input[data-inv],input[data-paysug],input[data-invtgt],input[data-invclose],input[data-invcap],input[data-dprinc],input[data-dpay],input[data-nisab],input[data-holdp],input[data-zaknisab]{background-image:var(--sar-ic)!important;background-repeat:no-repeat!important;background-position:left 7px center!important;background-size:.8em .8em!important;padding-left:1.55em!important}
+:root.cur-x input{background-image:none!important;padding-left:8px!important}
 </style>
 
 <div id="root"></div>
@@ -3342,20 +3347,22 @@ select.nx-in{flex:none;font-size:14px}
   var SAR_ALIASES = ["", "ريال", "ريال سعودي", "ر.س", "ر س", "رس", "SAR", "SR", "sar", "\uFDFC", "\u20C1"];
   function isSAR(){ return state.cur === undefined || SAR_ALIASES.indexOf(String(state.cur).trim()) >= 0; }
   function cur(){ return isSAR() ? "\u20C1" : String(state.cur); }
-  function curTag(){ return '<span class="curs">' + esc(cur()) + '</span>'; }
-  function moneyVal(v){
-    v = String(v == null ? "" : v);
-    return /^[\u200e\u2212\-+]*[\d\u0660-\u0669][\d\u0660-\u0669,.]*$/.test(v) ? v + curTag() : v;
-  }
   var AR_DIGITS = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
   function arNum(str){
     return String(str).replace(/[0-9]/g, function(d){ return AR_DIGITS.charAt(+d); });
   }
-  function fmt(n){
+  function fmtN(n){
     var r = Math.round(n || 0);
     var out = Math.abs(r).toLocaleString("en-US");
     if(state.arDigits) out = arNum(out);
     return r < 0 ? "‎−" + out : out;
+  }
+  /* كل مبلغ: رمز العملة على يسار الرقم، معزولاً حتى لا يقلبه اتجاه السطر */
+  function fmt(n){
+    var r = Math.round(n || 0);
+    var out = Math.abs(r).toLocaleString("en-US");
+    if(state.arDigits) out = arNum(out);
+    return "\u2066" + cur() + "\u00A0" + (r < 0 ? "\u2212" : "") + out + "\u2069";
   }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
@@ -6610,6 +6617,7 @@ select.nx-in{flex:none;font-size:14px}
             + esc(x.label) + '</label>'
             + '<input id="df' + i + '" type="' + (x.type === "calc" ? "text" : (x.type || "text")) + '"'
             + (x.type === "number" || x.type === "calc" ? ' inputmode="decimal"' : "")
+            + ((x.type === "number" || x.type === "calc") && !/٪|%|شهر؟|كم شهر|عدد|أشهر|يوم|كمي|كمّي|نسبة/.test(x.label || "") ? ' class="money"' : "")
             + ' value="' + esc(x.value == null ? "" : x.value) + '"'
             + ' placeholder="' + esc(x.ph || "") + '"></div>';
     })();
@@ -7534,9 +7542,9 @@ select.nx-in{flex:none;font-size:14px}
     if(now >= p){
       W.push({ t: "ok", i: "✓", n: "اشترِها اليوم",
         d: (got > 0
-             ? ("مع " + fmt(got) + " " + esc(cur()) + " اجتمعت في خطّتها، ما تستطيع"
+             ? ("مع " + fmt(got) + " اجتمعت في خطّتها، ما تستطيع"
                 + " دفعه اليوم " + fmt(now) + " — تسعها ويبقى " + fmt(now - p) + ".")
-             : ("ما بقي الآن " + fmt(now) + " " + esc(cur()) + " — تسعها ويبقى "
+             : ("ما بقي الآن " + fmt(now) + " — تسعها ويبقى "
                 + fmt(now - p) + "، ولا تمسّ خطّةً ولا ادّخاراً.")),
         b: "سجّلها مصروفاً", a: 'data-wbuy="' + x.id + '"' });
     } else if(sur >= need){
@@ -7554,7 +7562,7 @@ select.nx-in{flex:none;font-size:14px}
     if(p > now && need > sur && solo){
       var cz = whyMonth(k, solo.k, false);
       W.push({ t: "ok", i: "◈", n: "اشترِها في " + esc(mName(solo.k)) + " بلا ادّخار",
-        d: "فائضُ ذلك الشهر " + fmt(solo.sur + own) + " " + esc(cur())
+        d: "فائضُ ذلك الشهر " + fmt(solo.sur + own)
            + (got > 0 ? " — يسعُ ما بقي منها وحدَه." : " — يسعها وحدَه.")
            + (cz ? (" و" + esc(cz.why) + " فيتحرّر " + fmt(cz.amt) + ".") : "") });
     }
@@ -7580,7 +7588,7 @@ select.nx-in{flex:none;font-size:14px}
              : "لا تبلغُها في سنة",
         d: n
             ? ((gl ? ("بدل " + fmt(num(gl.m) || num(gl.pm)) + " اليوم")
-                   : (fmt(per) + " " + esc(cur()) + " شهرياً"))
+                   : (fmt(per) + " شهرياً"))
                + " — تكتمل في " + esc(mName(shift(k, n - 1))) + "."
                + (fits
                    ? (uneven
@@ -7606,7 +7614,7 @@ select.nx-in{flex:none;font-size:14px}
       if(tight && tight.sur < sur * 0.75){
         var tz = whyMonth(k, tight.k, true);
         W.push({ t: "warn", i: "▲", n: "تجنّب " + esc(mName(tight.k)),
-          d: "فائضُه " + fmt(tight.sur) + " " + esc(cur()) + " لا غير"
+          d: "فائضُه " + fmt(tight.sur) + " لا غير"
              + (tz ? (" — " + esc(tz.why) + " بـ " + fmt(tz.amt) + ".") : ".")
              + " فلا تُثقله بها." });
       }
@@ -7652,7 +7660,7 @@ select.nx-in{flex:none;font-size:14px}
              + esc(wkindName(x.kind, true) || "التخفيضات")
              + " عرفاً لا وعداً"
              + (so ? (". وفائضُ " + (nowSea ? "شهرك " : "ذلك الشهر ")
-                      + fmt(so.sur + own) + " " + esc(cur())
+                      + fmt(so.sur + own)
                       + (so.sur + own >= need ? " يسعها وحدَه." : ".")) : ".")
              + " ولا يُقدَّر لك توفيرٌ برقمٍ مخترع — سجّل السعرَ حين تراه"
              + " فيُقال لك بالرقم." });
@@ -7662,7 +7670,7 @@ select.nx-in{flex:none;font-size:14px}
     if(num(x.wait) > 0 && reach && reach.i > 0){
       var wm = reach.i + 1;
       W.push({ t: "cost", i: "⧗", n: "تأجيلُها ليس مجّاناً",
-        d: "قدّرتَ كلفةَ انتظارها " + fmt(num(x.wait)) + " " + esc(cur())
+        d: "قدّرتَ كلفةَ انتظارها " + fmt(num(x.wait))
            + " شهرياً — فتأخيرُها " + arMonths(wm) + " يكلّفك "
            + fmt(num(x.wait) * wm) + ". احسبها في ثمنها." });
     }
@@ -7675,7 +7683,7 @@ select.nx-in{flex:none;font-size:14px}
           hard = { k: O[e2].k, room: room };
       }
       W.push({ t: "cost", i: "▦", n: "قسّمها على أربع دفعات",
-        d: fmt(per4) + " " + esc(cur()) + " اليوم ثمّ ثلاثٌ مثلُها — تبلغها الآن"
+        d: fmt(per4) + " اليوم ثمّ ثلاثٌ مثلُها — تبلغها الآن"
            + " لا بعد أشهر."
            + (hard
                ? (" لكنّها التزامٌ لا يُؤجَّل: " + esc(mName(hard.k)) + " يتّسع لـ"
@@ -7693,7 +7701,7 @@ select.nx-in{flex:none;font-size:14px}
     if(p > now && g && n3 <= 6){
       W.push({ t: "cost", i: "⏸",
         n: "أوقف «" + esc(g.n) + "» " + arMonths(n3),
-        d: "يوفّر " + fmt(num(g.m) * n3) + " " + esc(cur())
+        d: "يوفّر " + fmt(num(g.m) * n3)
            + " فتبلغها — بمقابل: هدفُك يتأخّر " + arMonths(n3)
            + ". آخرُ الطرق لا أوّلُها." });
     }
@@ -7702,7 +7710,7 @@ select.nx-in{flex:none;font-size:14px}
       var need = Math.ceil(p / 6);
       W.push({ t: "warn", i: "!", n: "شهرُك لا فائض فيه",
         d: "خطّتُك وادّخارُك يستوعبان دخلك كلَّه. لتبلغها في ستّة أشهر يلزمك "
-           + fmt(need) + " " + esc(cur())
+           + fmt(need)
            + " شهرياً — إمّا من خفض بندٍ بقدرها أو من دخلٍ زائد." });
     }
     return W;
@@ -7852,7 +7860,7 @@ select.nx-in{flex:none;font-size:14px}
       title: "رصيد «" + c.n + "»",
       msg: 'هذا البند حساب مستقل. كل شهر: <b>رصيد الشهر الماضي + مبلغ خطته − ما صرفت</b> '
         + '= الرصيد الجديد.<br>رصيده الآن <b>' + (bal >= 0 ? "" : "‎−") + fmt(Math.abs(bal))
-        + '</b> ' + cur() + '، يُضاف إلى ميزانية ' + esc(mName(mk)) + '.',
+        + '</b>، يُضاف إلى ميزانية ' + esc(mName(mk)) + '.',
       html: body,
       ok: "إغلاق",
       cancel: false
@@ -8023,7 +8031,7 @@ select.nx-in{flex:none;font-size:14px}
   function overCapDlg(o){
     ask({
       title: "تجاوزت سقف «" + o.catName + "»",
-      msg: 'السقف الشهري <b>' + fmt(o.cap) + '</b> ' + cur() + '.<br>'
+      msg: 'السقف الشهري <b>' + fmt(o.cap) + '</b>.<br>'
          + 'محجوز لغيره <b>' + fmt(o.others) + '</b> · المتبقي <b>' + fmt(o.room) + '</b>.<br>'
          + 'وأنت كتبت <b>' + fmt(o.want) + '</b> لـ «' + esc(o.lineName) + '».',
       html: '<ul class="dlist">'
@@ -8282,7 +8290,7 @@ select.nx-in{flex:none;font-size:14px}
     }
     var sp = autoSplit(), inc = income(k), src = salaryAcct();
     var planned = distPlanned(), moved = distMoved(k), left = planned - moved;
-    return '<div class="wiz"><h3>✅ اعتمدنا دخل ' + esc(mName(k)) + ' — ' + fmt(inc) + ' ' + cur() + '</h3>'
+    return '<div class="wiz"><h3>✅ اعتمدنا دخل ' + esc(mName(k)) + ' — ' + fmt(inc) + '</h3>'
       + '<p>' + (src
           ? 'سأحوّل هذه المبالغ من <b>' + esc(src.bank + " · " + src.n) + '</b> إلى حساباتها — تحويلات حقيقية تُخصم وتُضاف.'
           : '<span style="color:var(--warn)">لم تحدّد حساب الراتب بعد.</span> اخترْه أولاً من الزر أدناه.') + '</p>'
@@ -8707,7 +8715,7 @@ select.nx-in{flex:none;font-size:14px}
   }
   function kpi(icon, tone, lab, val, delta, note){
     return '<div class="kpi nxk"><div class="kl">' + esc(lab) + '</div>'
-      + '<div class="kv">' + moneyVal(val) + '</div>'
+      + '<div class="kv">' + val + '</div>'
       + '<div class="kd">' + (delta || "") + (note ? (delta ? " · " : "") + note : "") + '</div></div>';
   }
   function deltaTxt(now, prev, badUp){
@@ -8722,10 +8730,10 @@ select.nx-in{flex:none;font-size:14px}
     var out = [], A = actuals(k), inc = income(k), un = inc - allocated();
     if(un < 0)
       out.push({ i: "!", t: "warn", r: 1, h: "خطتك تتجاوز دخل الشهر",
-        b: "بـ <b>" + fmt(-un) + "</b> " + cur() + ". راجع «الخطة» وقلّص بنداً.",
+        b: "بـ <b>" + fmt(-un) + "</b>. راجع «الخطة» وقلّص بنداً.",
         btn: 'data-tab="plan"', bl: "افتح الخطة" });
     else if(un > 0)
-      out.push({ i: "◔", t: "gold", r: 5, h: fmt(un) + " " + cur() + " بلا وجهة",
+      out.push({ i: "◔", t: "gold", r: 5, h: fmt(un) + " بلا وجهة",
         b: "أعطِ كل ريال صندوقاً أو هدفاً.", btn: 'data-tab="plan"', bl: "وزّعه" });
     var over = [];
     visibleCats().forEach(function(c){
@@ -8742,7 +8750,7 @@ select.nx-in{flex:none;font-size:14px}
         b: over.slice(0, 3).map(function(x){
              return esc(x.n) + " <b>+" + fmt(x.d) + "</b>"; }).join(" · ")
            + (over.length > 3 ? " …" : "")
-           + " — مجموعها <b>" + fmt(tot) + "</b> " + cur() + ".", r: 0 });
+           + " — مجموعها <b>" + fmt(tot) + "</b>.", r: 0 });
     }
     if(k === todayKey()){
       var FR = fundRows(k).rows.filter(function(r){ return r.st !== "ok" && r.gap > 0.5 && r.bal >= 0; });
@@ -8768,7 +8776,7 @@ select.nx-in{flex:none;font-size:14px}
       var d = distMap(k), put = 0;
       for(var key in d){ if(key.charAt(0) === "i") put += num(d[key]); }
       if(!put) out.push({ i: "◺", t: "gold", r: 6, h: "الاستثمار لم يُموَّل هذا الشهر",
-        b: "خطتك <b>" + fmt(pi) + "</b> " + cur() + " ولم يخرج منها شيء بعد.", btn: 'data-tab="inv"', bl: "افتح مالي" });
+        b: "خطتك <b>" + fmt(pi) + "</b> ولم يخرج منها شيء بعد.", btn: 'data-tab="inv"', bl: "افتح مالي" });
     }
     state.invest.forEach(function(v){
       var g = invGainOf(v, k), prev = invValAt(v, shift(k, -1));
@@ -8814,9 +8822,9 @@ select.nx-in{flex:none;font-size:14px}
     if(!d.length) return "";
     return d.map(function(g){
       var freed = num(g.m);
-      return '<div class="flag ok">🎉 <b>' + esc(g.n) + '</b> اكتمل — وصلت إلى ' + fmt(goalTarget(g)) + ' ' + cur() + '.'
+      return '<div class="flag ok">🎉 <b>' + esc(g.n) + '</b> اكتمل — وصلت إلى ' + fmt(goalTarget(g)) + '.'
         + (freed > 0
-            ? '<br>لم يعد يحتاج الـ <b>' + fmt(freed) + '</b> ' + cur() + ' الشهرية. إنهاؤه يعيدها إلى خطتك '
+            ? '<br>لم يعد يحتاج الـ <b>' + fmt(freed) + '</b> الشهرية. إنهاؤه يعيدها إلى خطتك '
               + 'لتوزّعها على هدف آخر أو على الاستثمار. مدخراتك تبقى كما هي — لا يُحذف منها شيء.'
             : '<br>مدخراته تبقى كما هي — الإنهاء يخرجه من قائمة الأهداف النشطة فقط.')
         + '<div class="acts">'
@@ -8913,7 +8921,7 @@ select.nx-in{flex:none;font-size:14px}
     return '<div class="card hero">'
       + '<div class="hmain">'
       +   '<div class="hlab">' + (left < 0 ? "تجاوزتَ دخلك بـ" : "يبقى من دخلك") + ' · ' + esc(mName(k)) + '</div>'
-      +   '<div class="hbig' + (left < 0 ? " neg" : "") + '">' + fmt(Math.abs(left)) + '<small>' + esc(cur()) + '</small></div>'
+      +   '<div class="hbig' + (left < 0 ? " neg" : "") + '">' + fmt(Math.abs(left)) + '</div>'
       +   '<div class="hsub">' + sub + '</div>'
       +   '<div class="hbar"><span class="hfill" style="width:' + pct.toFixed(1) + '%"></span>'
       +     (mark !== null ? '<span class="hmark" style="inset-inline-start:' + mark.toFixed(1) + '%" title="'
@@ -9625,7 +9633,7 @@ select.nx-in{flex:none;font-size:14px}
       h += arch.map(function(g){
         return '<div class="row"><span class="ic" style="background:var(--ok-soft);color:var(--ok)">✓</span>'
           + '<span><span class="nm">' + esc(g.n) + '</span>'
-          + '<span class="sub">تحقّق بمبلغ ' + fmt(goalSaved(g)) + ' ' + cur() + '</span></span>'
+          + '<span class="sub">تحقّق بمبلغ ' + fmt(goalSaved(g)) + '</span></span>'
           + '<span class="rt"><span class="a" style="color:var(--ok)">100٪</span></span></div>';
       }).join("") + '</div>';
     }
@@ -9655,8 +9663,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(RC && Math.abs(RC.gap) >= 1){
       h += '<div class="flag ' + (RC.gap < 0 ? "bad" : "hint") + '">'
         + (RC.gap < 0
-            ? 'رصيدك نقص <b>' + fmt(Math.abs(RC.gap)) + '</b> ' + cur() + ' أكثر مما تفسّره خطتك — مصروف لم تسجّله.'
-            : 'رصيدك زاد <b>' + fmt(RC.gap) + '</b> ' + cur() + ' فوق المتوقَّع — دخل لم تسجّله.')
+            ? 'رصيدك نقص <b>' + fmt(Math.abs(RC.gap)) + '</b> أكثر مما تفسّره خطتك — مصروف لم تسجّله.'
+            : 'رصيدك زاد <b>' + fmt(RC.gap) + '</b> فوق المتوقَّع — دخل لم تسجّله.')
         + '<div class="acts"><button class="act" data-tab="accts">افتح التسوية</button></div></div>';
     }
 
@@ -9916,7 +9924,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
 
   function nxKpi(lab, val, side, cls, bars, col){
     return '<div class="card nx-kp"><div class="l"><span>' + lab + '</span>' + (side || "") + '</div>'
-      + '<div class="v"><span class="nx-big ' + (cls || "") + '">' + moneyVal(val) + '</span>'
+      + '<div class="v"><span class="nx-big ' + (cls || "") + '">' + val + '</span>'
       + (bars ? '<span class="nx-spk">' + bars.map(function(v){
           return '<i style="height:' + Math.max(8, Math.min(100, v)).toFixed(0) + '%;background:' + col + '"></i>'; }).join("") + '</span>' : "")
       + '</div></div>';
@@ -10314,7 +10322,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     var opts = [];
     FT.forEach(function(x){ opts.push({ v: x.d, n: x.n + " · الآن " + fmt(x.w) }); });
     GT.forEach(function(x){ opts.push({ v: x.d, n: x.n + " · هدف · الآن " + fmt(x.w) }); });
-    ask({ title: "وزّع " + fmt(un) + " " + cur(),
+    ask({ title: "وزّع " + fmt(un),
       msg: "هذا ما لم تُعطِه وجهة بعد في <b>" + esc(mName(mk)) + "</b>.",
       fields: [
         { label: "إلى أين", type: "select", value: opts.length ? opts[0].v : "",
@@ -11354,7 +11362,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     h += '<div class="sec"><h2>احتياج · كمالي · التزام</h2>'
       + '<span class="hint">نسبةُ كلّ نوعٍ من مجموع ما صرفتَه</span></div><div class="card">';
     if(unsure > 0){
-      h += '<div class="clsnag"><b>' + fmt(unsure) + ' ' + cur() + ' (' + per(unsure)
+      h += '<div class="clsnag"><b>' + fmt(unsure) + ' (' + per(unsure)
         + '٪) على تصنيف افتراضي لم تؤكّده</b>'
         + '<s>الأرقام أدناه تفترض تصنيفاً استنتجه التطبيق من اسم كل بند ونوعه. '
         + 'أكّدها مرة واحدة فتصير هذه القسمة قولك أنت، وتبقى مضبوطة لكل شهر قادم.</s>'
@@ -11438,7 +11446,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           + (x.g > 0 ? "‎+" : "‎−") + fmt(Math.abs(x.g)) + '</span></div>';
       }).join("");
       h += '<div class="yhint" data-note="n7c3c42b" style="border-bottom:0">مجموع الفروق <b>'
-        + (leakSum >= 0 ? "‎+" : "‎−") + fmt(Math.abs(leakSum)) + '</b> ' + cur() + ' على '
+        + (leakSum >= 0 ? "‎+" : "‎−") + fmt(Math.abs(leakSum)) + '</b> على '
         + arMonths(MS.length) + '. الفرق السالب مصروف لم تسجّله، والموجب دخل لم تسجّله '
         + '— كلاهما يُصلَح من تبويب الحسابات.</div>';
     }
@@ -11520,7 +11528,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       : ('<div class="track wtrack"><i style="width:' + pct + '%;background:'
          + (pct >= 100 ? "var(--ok)" : "var(--accent)") + '"></i></div>');
     var rng = wishRange(x);
-    var price = fmt(x.bought ? num(x.paid || p) : p) + ' ' + esc(cur());
+    var price = fmt(x.bought ? num(x.paid || p) : p);
     var rngTx = (rng && !x.bought)
       ? ('<s class="wrng" title="' + esc("المعتمدُ متوسّطُ المدى") + '">'
          + fmt(rng.lo) + '–' + fmt(rng.hi) + '</s>') : "";
@@ -11698,7 +11706,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + SC.map(function(o){
             return '<div class="schr' + (o.k ? "" : " no") + '">'
               + '<b>' + (o.w.e || "🎁") + ' ' + esc(o.w.n) + '</b>'
-              + '<s>' + fmt(wishPrice(o.w)) + ' ' + esc(cur())
+              + '<s>' + fmt(wishPrice(o.w))
               + (wishGot(o.w) > 0 ? (' · بقي ' + fmt(wishNeed(o.w))) : "")
               + ' · أهمّيّة ' + wishImp(o.w) + '/٥</s>'
               + '<i>' + (o.k ? esc(mName(o.k)) : "لا تبلغها هذه السنة") + '</i></div>';
@@ -11820,8 +11828,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
              ? mName(shift(k, Math.max(0, Math.ceil(rest / rate) - 1))) : "";
     return '<div class="wplan' + (paused ? " off" : "") + '">'
       + '<s class="wlab">خطةُ الشراء' + (paused ? " · موقوفة" : "") + '</s>'
-      + '<div class="wpnum"><b>' + fmt(got) + '</b> من ' + fmt(p) + ' '
-      + esc(cur()) + '<s>' + (rest <= 0
+      + '<div class="wpnum"><b>' + fmt(got) + '</b> من ' + fmt(p) + '<s>' + (rest <= 0
           ? "اكتملت — اشترِها متى شئت"
           : (paused
               ? ("موقوفةٌ عند هذا الحدّ — قسطُها " + fmt(rate) + " محفوظ")
@@ -12277,7 +12284,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
               : "")
           + '</div>'
           + (done
-              ? '<div class="eta">اكتمل. الإنهاء يعيد الـ ' + fmt(g.m) + ' ' + cur() + ' الشهرية إلى خطتك، '
+              ? '<div class="eta">اكتمل. الإنهاء يعيد الـ ' + fmt(g.m) + ' الشهرية إلى خطتك، '
                 + 'والمبلغ المدَّخر يبقى في حسابك كما هو.</div>'
                 + '<div class="acts"><button class="nx-btn sm" data-arch="' + g.id + '">تم — أنهِ الهدف</button>'
                 + '<button class="chip" data-raise="' + g.id + '">بل ارفع المستهدف</button></div>'
@@ -13060,7 +13067,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
                + '">' + fmt(val) + '</span>')
             : ('<input class="qin' + (now !== null ? " has" : "") + '" type="number" '
                + 'inputmode="decimal" step="any" data-invclose="' + v.id
-               + '" placeholder="' + fmt(val) + '" value="'
+               + '" placeholder="' + fmtN(val) + '" value="'
                + (mode === "val" ? (now === null ? "" : now)
                                  : (gain === null ? "" : gain)) + '">'))
         + '<span class="qv ' + (pr > 0 ? "up" : pr < 0 ? "dn" : "dim") + '">'
@@ -13478,8 +13485,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + (Math.abs(g) < 1
             ? 'مضبوط. كل ريال تحرّك في حسابك مفسَّر بدخلك ومصروفك.'
             : (g < 0
-                ? 'ينقص <b>' + fmt(Math.abs(g)) + '</b> ' + cur() + '. صرفت أكثر مما سجّلت — مصروف لم تدوّنه، أو رسوم بنكية، أو تحويل خارج التطبيق.'
-                : 'يزيد <b>' + fmt(g) + '</b> ' + cur() + '. دخل لم تسجّله — أو مصروف دوّنته ولم تدفعه فعلاً.'))
+                ? 'ينقص <b>' + fmt(Math.abs(g)) + '</b>. صرفت أكثر مما سجّلت — مصروف لم تدوّنه، أو رسوم بنكية، أو تحويل خارج التطبيق.'
+                : 'يزيد <b>' + fmt(g) + '</b>. دخل لم تسجّله — أو مصروف دوّنته ولم تدفعه فعلاً.'))
         + '</div>';
       h += '<div class="acts"><button class="act" data-snapnow="' + ui.month + '">حدّث لقطة هذا الشهر</button></div>';
       h += '</div>';
@@ -13530,10 +13537,10 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         + '<span class="sub">' + (instFreeMonth(ui.month) ? "تتحرر أموالك في " + mName(instFreeMonth(ui.month)) : "") + '</span></span>'
         + '<span class="rt"><span class="a" style="color:var(--warn)">\u200E−' + fmt(LB) + '</span></span></div></div>';
       h += '<div class="hintnote" data-note="n683513d">هذا <b>كامل ما تبقى عليك</b>، ويُطرح من ثروتك مرة واحدة. '
-        + 'أما خطتك فتقتطع <b>' + fmt(instMonthly(ui.month)) + '</b> ' + cur() + ' شهرياً فقط — '
+        + 'أما خطتك فتقتطع <b>' + fmt(instMonthly(ui.month)) + '</b> شهرياً فقط — '
         + 'الرقمان مختلفان لأن أحدهما دَيْن والآخر قسط شهر.'
         + (debtMonthlyTotal()
-            ? '<br>وأقساط التزاماتك <b>' + fmt(debtMonthlyTotal()) + '</b> ' + cur() + ' شهرياً '
+            ? '<br>وأقساط التزاماتك <b>' + fmt(debtMonthlyTotal()) + '</b> شهرياً '
               + '<b>غير مقتطعة من خطتك</b> — لأن اقتطاعها تلقائياً قد يحسبها مرتين لو كان لها بند '
               + 'في الخطة أصلاً. أضفها بنداً بنفسك إن أردت أن تحجزها.'
             : "")
@@ -14729,7 +14736,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
               '<button class="mini' + (trackSrc() ? " on" : "") + '" data-tracksrc="1">'
               + (trackSrc() ? "مفعَّل" : "معطَّل") + '</button>');
     h += accts().map(function(a){
-      return mrow(a.bank + " · " + a.n, acctPurpose(a).t + " · " + fmt(a.bal) + " " + cur(),
+      return mrow(a.bank + " · " + a.n, acctPurpose(a).t + " · " + fmt(a.bal),
         '<button class="mini" data-editacct="' + a.id + '">تعديل</button>');
     }).join("");
     h += '<div style="padding:12px 15px"><button class="addbtn" data-addacct="1">+ حساب جديد</button></div></div>';
@@ -14834,6 +14841,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   }
   function icoRestore(L){ (L || []).forEach(function(p){ p[0].e = p[1]; }); if(L === _icoLive) _icoLive = null; }
   function render(){
+    try{ document.documentElement.classList.toggle("cur-x", !isSAR()); }catch(e){}
     var _rt0 = Date.now();
     var sameTab = (_scTab === ui.tab);
     var keepY = sameTab
@@ -15562,7 +15570,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var show = function(){
         if(!hint) return;
         var r = calcAmt(el.value);
-        hint.textContent = (r === null) ? "" : ("= " + fmt(r) + " " + cur());
+        hint.textContent = (r === null) ? "" : ("= " + fmt(r));
       };
       el.oninput = show;
       el.onblur = function(){
@@ -15839,7 +15847,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       g = byId(state.goals, id);
       if(!g) return;
       ask({ title: "ارفع مستهدف «" + g.n + "»",
-        msg: "الحالي <b>" + fmt(goalTarget(g)) + "</b> " + cur() + " · المُدَّخر <b>" + fmt(goalSaved(g)) + "</b>",
+        msg: "الحالي <b>" + fmt(goalTarget(g)) + "</b> · المُدَّخر <b>" + fmt(goalSaved(g)) + "</b>",
         fields: [{ label: "المستهدف الجديد", type: "number", value: String(goalTarget(g) * 2) }],
         ok: "اعتمد",
         onOk: function(v){
@@ -16091,7 +16099,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
                                  { v: "arch", n: "تُؤرشف — يرجع قسطُها لخطّتك" }] });
       ask({ title: "حذفُ «" + w.n + "»",
         msg: (g3
-               ? ("لها خطّةٌ اجتمع فيها " + fmt(got3) + " " + esc(cur())
+               ? ("لها خطّةٌ اجتمع فيها " + fmt(got3)
                   + " — والمالُ لا يُحذف مع الأمنية.")
                : "تُحذف من قائمتك. ودفترُ سعرها معها."),
         fields: f3, ok: "احذفها", danger: true,
@@ -16947,14 +16955,14 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
         if(!setInvValue(v0, mk, val)){ toast("عدّة محافظ — حدّثها من تبويب الحسابات"); return; }
         invMove(v0, "val", val, mk, "");
         toast((g >= 0 ? "ربح " : "خسارة ") + mName(mk) + ": "
-              + (g >= 0 ? "‎+" : "‎−") + fmt(Math.abs(g)) + " " + cur());
+              + (g >= 0 ? "‎+" : "‎−") + fmt(Math.abs(g)));
         save(); render();
       };
       if(base > 0 && Math.abs(g) > base / 2){
         confirmDlg((g >= 0 ? "ربح" : "خسارة") + " غير معتادة — تأكيد",
           "كتابة <b>" + fmt(val) + "</b> تعني "
           + (g >= 0 ? "ربحاً قدره" : "خسارةً قدرها") + " <b>" + fmt(Math.abs(g))
-          + "</b> " + cur() + "، أي <b>" + Math.round(Math.abs(g) / base * 100) + "٪</b> من المحفظة."
+          + "</b>، أي <b>" + Math.round(Math.abs(g) / base * 100) + "٪</b> من المحفظة."
           + "<br>قيمة المحفظة أول الشهر كانت <b>" + fmt(prev) + "</b> وأودعتَ فيها <b>"
           + fmt(put) + "</b>."
           + "<br><br>تأكّد أنك كتبت <b>قيمة المحفظة كاملة</b> لا مبلغ الإيداع.",
@@ -17311,7 +17319,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(!a) return;
       var to = num(el.value), d = Math.round(to - num(a.bal));
       if(!d){ render(); return; }
-      ask({ title: (d > 0 ? "زيادة" : "نقص") + " " + fmt(Math.abs(d)) + " " + cur() + " — ما سببها؟",
+      ask({ title: (d > 0 ? "زيادة" : "نقص") + " " + fmt(Math.abs(d)) + " — ما سببها؟",
         msg: "رصيد <b>" + esc(a.n) + "</b> من <b>" + fmt(a.bal) + "</b> إلى <b>" + fmt(to) + "</b>."
            + "<br>كل تغيير يُكتب في الدفتر بسببه، فلا يبقى ريال بلا تفسير."
            + "<br>وإن كان مصروفاً أو تحويلاً فسجّله من مكانه ليُحسب في خطتك.",
@@ -17333,7 +17341,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(isOut && a.link && a.link.charAt(0) === "g")
         warn = "تنبيه: هذا سحب من مدخرات <b>" + esc(linkLabel(a.link).t) + "</b> — سيتأخر هدفك.";
       ask({ title: (isOut ? "سحب من " : "إيداع في ") + a.bank + " · " + a.n,
-        msg: warn || ("الرصيد الحالي <b>" + fmt(a.bal) + "</b> " + cur() + ""),
+        msg: warn || ("الرصيد الحالي <b>" + fmt(a.bal) + "</b>"),
         fields: [{ label: "المبلغ", type: "number", value: "" },
                  { label: "السبب (اختياري)", value: "", ph: isOut ? "مثال: إصلاح السيارة" : "مثال: تحويل شهري" }],
         ok: isOut ? "سجّل السحب" : "سجّل الإيداع", danger: isOut,
@@ -17354,7 +17362,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var opts = acctOptions(a.id);
       if(!opts.length){ toast("تحتاج حساباً آخر لتحوّل إليه"); return; }
       ask({ title: "تحويل من " + a.bank + " · " + a.n,
-        msg: "الرصيد الحالي <b>" + fmt(a.bal) + "</b> " + cur() + " — التحويل لا يغيّر مجموع ثروتك."
+        msg: "الرصيد الحالي <b>" + fmt(a.bal) + "</b> — التحويل لا يغيّر مجموع ثروتك."
           + (accts().some(function(x){ return x.id !== a.id && isDebt(x); })
               ? "<br>واختيار حساب <b>التزام</b> يعني <b>سداداً</b>: يقلّ رصيدك ويقلّ ما عليك بالقدر نفسه."
               : ""),
@@ -17370,7 +17378,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           var K = transferKind(a, t), cap = transferCap(a, t);
           if(cap !== null && amt > cap){
             toast(cap > 0
-              ? "المتبقّي على «" + t.bank + "» " + fmt(cap) + " " + cur() + " فقط"
+              ? "المتبقّي على «" + t.bank + "» " + fmt(cap) + " فقط"
               : "«" + t.bank + "» مسدَّد بالكامل");
             return;
           }
@@ -17727,7 +17735,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       confirmDlg("وحِّد " + arN(OW.length, "شهر") + " على العامّ",
         "سيُحذف من هذه الشهور دخلُها الخاصّ وخطتُها الخاصة، فتقرأ الافتراضي. "
         + "<b>حركات المصروف لا تُمسّ</b> — لكن تقاريرك ستتغيّر لأن دخل تلك الشهور "
-        + "سيصير " + fmt(num(state.income.salary) + num(state.income.extra)) + " " + cur() + ".",
+        + "سيصير " + fmt(num(state.income.salary) + num(state.income.extra)) + ".",
         "وحِّدها", function(){
           var n = 0;
           OW.forEach(function(x){
@@ -17832,7 +17840,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       if(!a) return;
       if(!a.arch && num(a.bal) !== 0){
         confirmDlg("أرشفة «" + a.n + "»؟",
-          "رصيده <b>" + fmt(a.bal) + "</b> " + cur() + " — سيبقى محسوباً في ثروتك، لكنه يختفي من القائمة.",
+          "رصيده <b>" + fmt(a.bal) + "</b> — سيبقى محسوباً في ثروتك، لكنه يختفي من القائمة.",
           "أرشفه", function(){ a.arch = true; a.pin = false; toast("أُرشف"); save(); render(); });
         return;
       }
@@ -17880,7 +17888,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       var id = b.getAttribute("data-delacct"), a = acctOf(id);
       if(!a) return;
       var nlog = (a.log || []).length, L2 = linkLabel(a.link);
-      var det = "الرصيد <b>" + fmt(a.bal) + "</b> " + cur() + " · <b>" + nlog + "</b> حركة مسجّلة"
+      var det = "الرصيد <b>" + fmt(a.bal) + "</b> · <b>" + nlog + "</b> حركة مسجّلة"
               + (a.link && a.link !== "ops"
                   ? " · مرتبط بـ <b>" + esc(L2.t) + "</b> وسينخفض مُدَّخره"
                   : "");
@@ -17916,7 +17924,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+73";
+  var APP_VERSION = "0.2-beta+74";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
@@ -19243,7 +19251,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     var L = [], i;
     function line(t){ L.push(t == null ? "" : String(t)); }
     function rule(){ line("──────────────────────────────────────────"); }
-    function money(n){ return fmt(num(n)) + " " + cur(); }
+    function money(n){ return fmt(num(n)); }
 
     line("مصروف — خلاصة بياناتك");
     line("حُفظت في " + stamp() + " · التحديث " + verLabel());
