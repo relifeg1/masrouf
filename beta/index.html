@@ -22,7 +22,6 @@
 </head>
 <body>
 <style id="app-style">
-/* رمز الريال السعودي U+20C1 — خط SaudiRiyal (OFL-1.1, emran-alhaddad/saudi-riyal-font) */
 @font-face{font-family:"SarSym";src:url(data:font/woff2;base64,d09GMgABAAAAAAT0AA0AAAAAC2QAAASeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP0ZGVE0cGhgGYACCZhEICocEhXcLGgABNgIkAzAEIAWHLgeBBRvVCSCOwnEvSojJ5ORhKiWep9/bPPc32mdnUaW+wXeJKlVIJCg8CIfcQWViVHSETJeZqNqErgZPp/28VaAy13pTkXvNQZv4IHCbHD9In+dyevP5Cfy7K+slmC3ybGwuLx2T18L1PKA2pnPbFCvQCdbLLSJq0N0AB31thACv29f9APD1k6ZUJ0tAD4aoQDO8bhmyFC1UI+oCuAO15AO2Q8G5MwSqDefwClCi9Be6wX9nQPsMEKAeA1AQUIMaLCGACzQCljAqQE+OwoCjcu0D6kv8/x/sl6sfkIpP/3/9/WpgdgoEQAeYoIR0QACkAlSghuJ31w3LAXyr/P+vAvSAOTCAzAK5B6CBQzRNhcGgGoYLL+dYrlnFKgu9iOcEj646uXaI2W3sJ9lTI4EetCRQAgulmH6SYMZBziQb1xBipCaQaS6l0vWRWr1q1aFDnTA52r1fr8fUTpXKWvLQ4KnSwb0+PppFHxtVC1at2uXrO9JOSIUWTzV+QWdXLT0K2uhG0jpJEiZs6WjSR9KuG9Zv1u+P2q1UujpcsT1L3dNzqhQszNevVtPHSYnHKlXoGEWtDpi6yX/duUgVJGGvzwIypcpt/Ni4Jly1atcq32n6zc+V4+ld7k6gz53h7vgOHLKN10L3KkUS7kouYUcPhGVony1zOi//ctkTdm/3kAqubk+P0MptoSFlXH1d5ZyIwuAyWX7+z+picypWzAjs1xCbVaGJLgqt5qqbqg/Y6ntEjm76aneF9Yjvano5HXrdrjSkllfHmVOk+o/IY8O89mBNc9Lbwcoe28z7DRmFzSmN4wbrT5X+B/E2SdMQn2S1PFaUu1OkJfIXKxVt+w1pFa2xjdll47yrvsvczl7/4ETotcmj56Zkzxs3b+7w0ZMNx9wX7srQ8rIsghhH+yj839cG7rwS/FVUQnWXgYUdjUP+HL5C8fybvBJ6ZQRWMKOhfsi7ZqHZEz4e3TZxMtEqXR8kGN0n/5/a9jk9IKKiFlmPtlWvYKy8rF34efCtxR9snP0uNWnu7Jj8kj9HHV1INdJDNT2jhozoFXwqYPLE+VjfWDBpsq7FUrJmU3brXPVwppI6gm8PCAjcX9RU3FdX8KtcJcczkIBc+4K9C8ZdxNPL/LtD9KcF19fLgOpBtODVPMNO+5d0/C2p2BEBPefddskgYA8Aa9mMABgKQwChUg9RkbGjprcJDW9v0SJ+QccrQRhDkk6Os7mYoEtPTCIZQk6xo9ALyCFMI3lIDtjnGFLlm9EzZJUcNNIoAAUACL10ULSMoCUYAkaUk2BRfgAnwm+QoZJMytlMKIQkH0pUBpAqdhjUMjIGGlTuklr2MTzoI92UJ23+wONVGmQ40WC8UgM5iCwsRBYopXLQcHEwXzrQIVosogW4IRrFwqmv4ZzGEQ2Em8tRFmff4c5x4kDgmpXdKAOJhsMnRWOAIg8/SVZ+YGXZ5ee18vMkZYbYopod2PHxMh22lbggxy4aiTp8UzunkRxGMUliNsQgyayTKk8k+l05RzpGmT7YjNb5FSWKKTxHRVTCPj0ISoRIUaJDEZowhCWctufXnHPwkJG/e0pZDQA=) format("woff2");font-weight:100 500;unicode-range:U+20C1,U+E900}
 @font-face{font-family:"SarSym";src:url(data:font/woff2;base64,d09GMk9UVE8AAAWoAAoAAAAADGQAAAVcAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYxyBmAAdAE2AiQDKD9sdGFnEgQGBYctByAbrAtRlCxOieyLA54Mb+RgxYeVCNNn6ibiVNV+Iu7SXN7DMXieH4d/7tNARoBxEVJoS0JXyFsoW1Moa0KaP3h17UL8Z0G+wBqkolCFS0d0cb3/9H9m67tCDa7gd/JWZq0/QJPsJM2HiFWr1tLePW+ILU35CMfCxNgIk9+uDhIpVNFAwkU4QgfkEqEjfCxJFyFEQJA608kHaOYTPEYwgogEzt+7MCg9+j+fFrH2vqj2xzh+xKofcfpHvFlZiXX+sfa3jQP2dSsOW6ke7uaC470xi5nB3UyAMN/6tK8HXiIqOC4pOSU1LTe7+EyoLja6TllRtXBaqpb1etfB2QghKyIRUSIlSng7vBVCM4PF4QnqUy9mzx63qH8GMALA+KHXAAKchaCqZ3+R9X/T3/FDL8bx5L4+sqOeQ/5kKShTh/Ce48012bmYEdGdKW1ZTQRI178DKPS07zm3iwTINywBSLqB/R2BAbxZi7VAsLxAPtouAHzuGJ8w3+AASnjUzhkAeTo6eFgHZ1Mq65uiO5LbR1TD+NN8bJvU620Yk8zmMK/2G0qac1hVc3NNZxEBkE+Jxnt0kTnLrLZ12DwLn9/vhJ/xPeum18lbDgD48nGcyRQmqo+3/eOHXpPN7in/xE6XHH+4VAK4GjJdBK1a/B+EZwCoF717sIcAWAKUKijRP9EyrX0Pr+X2ZhH/XGiehgi/3QS2JhDMPmtjok7o3cbtlrVcJfoX5PgLmFA1CDp+ItViuqSNoImt2dPrzJJOwC3sI5gXX3ib1xLwbVpiHJ+pkEnzRwD8UA5KrhwOyLRRrsfS0x3NFI8BSQ3ll0cgR+ghQDEhrhdXg9MdEpaIHNLxisDya2dFiWy0UNHEvPpWBUegl4TBX6omfTKiAIWSAoH6UKuXeIqi3ARnuJJHuk+albhwLVM/fKhbiF2gKx3ha3kgF77uJK2dXR24Ipz4coGvkPAVoLjYhNSoaKq4Ed0rXiHhmeQZnhGwBgBZiOZ5XkXkVolsdFFsUEJAUgglBieHxYIAphOx+ExNxn+9UbR9llsFeRWGlUc2UFxQfGB8CMWER4fHRFBseGxEQialIjlaeCw+Fh5RxMOAl6f7FrvF/58AtIQDxPb5sX272CC+hBoOF+1N20ZAO3JAhUgS8wIpNyjdI96bCiwEW+EsBcUHxPvEkV+sX6QvCODKAEiiJ9ELNyWFjIkjAJkOAAKEeEEkz58X/q6+Q3wi0/yQPV8bSQDkSgCBa40AwDUBAmSTAJDYjqKINgIUkwSAwMURAOTDAWK60UzXk6nW05/qx3ebflFGQ1JrfPMq+xvuQe4gDa0WJBoLalm1AavaQeSS7BSDNgkEb0YLNyCJ/Jz/vybInkQbBKE96MnSAeG+GEYqwgViut+pmkKl3VHi8RW+Us/8/0+3+P+R4LrUXeCSGeGFAPgqgb1jdlJlX6Q9Abi7s2atyJ5Pbq1GZeBMWH6zvhT299ZbDArMSYbMX5lgsUvtsEBqcAqhZsgb/9yNWU1Nom1LhHCIwpNw0aQ7EEOieLEoNjNdABEPFHkxPcWLeBVLvbtLfRBf8nQs9WOpP0sDJ9ESlDaLNYEllkTw4UIUhlvRhJQlhkCPYhG2xBHAhXgg5Mf0zPCKtn33wRuzQUBVdA4NAQRwEjWgRyPGa5XAIoAAAggggAACACGAAEAIIAAQAsjh83K3Si91KNF/uUlhXUsVkQf1dlBvDnQHmEtGtTejszIqISuPyBhOftilcytw+ut9M94gSbF6NydKLHAzJRInatEz1EUvX3dC/Xz86cw1U5dXVV7BcH91d3ErkDkY6MP2Lppo3ZLES+GNI8oAAAA=) format("woff2");font-weight:600 900;unicode-range:U+20C1,U+E900}
 
@@ -1942,7 +1941,6 @@ select.nx-in{flex:none;font-size:14px}
 .nx-segbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0 12px}
 .nx-segbar i{display:block;height:100%;min-width:4px}
 .nx-t2m.nxtop{align-items:stretch}
-/* ui2: account views */
 .accvsw{display:flex;width:max-content;max-width:calc(100% - 32px);overflow-x:auto;margin:0 16px 8px}
 .accvsw button{white-space:nowrap!important;flex:none!important;padding:5px 12px!important;font-size:12.5px!important}
 .acc{--g1:#34373E;--g2:#16171A;color:#fff;border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;justify-content:space-between;
@@ -2716,10 +2714,8 @@ select.nx-in{flex:none;font-size:14px}
 .wiz.rit .ritsteps span.on{background:var(--accent);color:#fff;font-weight:600}
 .wiz.rit .act.solid{background:var(--accent);border-color:var(--accent);color:#fff}
 
-/* ═══ مطابقة النموذج المعتمد (beta+67) ═══ */
 :root{--muted:var(--ink-3);--acc:var(--accent);--bad:var(--warn);--bg2:var(--card-2);
   --fg:var(--ink);--line2:var(--line-2)}
-/* الشريط العلويّ: عنوان وسطر، وحبّة الشهر وزرّ المصروف */
 .topbar{border-bottom:0 !important;align-items:center !important;padding:18px 0 4px;margin-bottom:16px}
 .topbar .brand{font:700 26px/1.2 "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em}
 .topbar .hsub{font-size:14px;color:var(--ink-3);margin-top:2px}
@@ -2736,7 +2732,6 @@ select.nx-in{flex:none;font-size:14px}
   background:var(--card);color:var(--ink-2);font-size:16px}
 .gear.on{box-shadow:0 0 0 1px var(--accent)}
 .mstrip2{display:none !important}
-/* قائمة الأشهر */
 .mpscrim{position:fixed;inset:0;background:#0008;z-index:90}
 .mpbox{position:fixed;z-index:91;top:50%;left:50%;transform:translate(-50%,-50%);
   width:min(480px,calc(100% - 32px));max-height:92vh;overflow-y:auto;background:var(--bg);
@@ -2757,7 +2752,6 @@ select.nx-in{flex:none;font-size:14px}
 .mprow .mpn.neg{color:var(--warn)}.mprow .mpn.pos{color:var(--ok)}
 .mprow:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 
-/* الشريط الجانبي كما في النموذج */
 @media (min-width:820px){
   .nav{width:232px;background:var(--bg);border-inline-end:1px solid var(--line);padding:16px 12px}
   .nav-in{padding:0;gap:2px;height:100%;min-height:0}
@@ -2803,7 +2797,6 @@ select.nx-in{flex:none;font-size:14px}
   .topbar .brand{font-size:22px}
 }
 
-/* أزرار وحبوب وشرائح كما في النموذج */
 .chip{border:0;background:var(--card-2);box-shadow:0 0 0 1px var(--line);color:var(--ink);
   border-radius:99px;padding:0 12px;min-height:32px;font-size:13.5px;font-weight:400}
 .chip.on,.v-plan .chip.on,.v-plan .sortbar .chip.on,.qasubs .chip.on{background:var(--ink);color:var(--bg);
@@ -2821,18 +2814,15 @@ select.nx-in{flex:none;font-size:14px}
 .subtabs button{min-height:30px;padding:0 11px;border-radius:8px;font-size:13.5px;color:var(--ink-3);font-weight:400}
 .subtabs button.on{background:var(--card);color:var(--ink);font-weight:400;
   box-shadow:var(--shadow),0 0 0 1px var(--line)}
-/* الإعدادات: قائمة كقائمة النموذج */
 .setnav .snv{border-radius:10px;min-height:38px;color:var(--ink-3)}
 .setnav .snv:hover{background:var(--card-2);color:var(--ink)}
 .setnav .snv.on,.setnav .snv.on:hover{background:var(--card);color:var(--ink);font-weight:600;
   box-shadow:0 0 0 1px var(--line),var(--shadow)}
 .setnav .snv.on s{color:var(--ink-3)}
 .setnav .snvfam{font-size:12px;color:var(--ink-3)}
-/* شرح الشاشة: كملاحظة النموذج */
 .hintnote.gcard{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--card-2);
   border:0;border-radius:10px;padding:9px 12px;font-size:14px;color:var(--ink-2)}
 .hintnote.gcard .mini{margin-inline-start:auto}
-/* بطاقة «وصل الراتب»: بطاقة عاديّة بلا إطار برتقاليّ */
 .wiz,.wiz.rit{border:0;border-radius:14px;box-shadow:0 0 0 1px var(--line),var(--shadow);
   background:var(--card);padding:14px 16px}
 :root[data-theme="dark"] .card,:root[data-theme="dark"] .wiz{background:linear-gradient(180deg,#191b1f,#141619)}
@@ -2869,9 +2859,7 @@ select.nx-in{flex:none;font-size:14px}
   .topbar .tact{gap:8px}
 }
 @media (max-width:420px){ .nx-avail{grid-template-columns:auto minmax(0,1fr) !important;gap:12px} }
-/* ═══ beta+67 · الجولة الثانية: النوافذ والدرج والإضافة ═══ */
 .nx-seg:has(button){height:auto;overflow:visible}
-/* النافذة كنافذة النموذج */
 .ovl{background:#0008;backdrop-filter:none;-webkit-backdrop-filter:none;align-items:center;padding:16px}
 .dlg{background:var(--bg);border:0;border-radius:18px;width:min(480px,100%);max-width:480px;
   padding:18px;box-shadow:0 30px 80px #0007;max-height:92vh}
@@ -2895,7 +2883,6 @@ select.nx-in{flex:none;font-size:14px}
   .ovl{align-items:flex-end;padding:0}
   .dlg{border-radius:18px 18px 0 0;width:100%;max-width:none;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 }
-/* نافذة المصروف */
 .qadlg .dmsg{margin:4px 0 10px}
 .qadlg .qaty{margin:0}
 .qadlg #df0{font:700 38px "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif;text-align:center;min-height:64px;
@@ -2915,7 +2902,6 @@ select.nx-in{flex:none;font-size:14px}
 .qadlg .qac.more{grid-column:1/-1;text-align:center;background:transparent;box-shadow:0 0 0 1px var(--line);color:var(--ink-3)}
 .qadlg .qaleft{background:var(--card-2);border-radius:10px}
 @media (max-width:819px){ .qadlg .qachips{grid-template-columns:repeat(2,minmax(0,1fr))} }
-/* الدرج */
 .nx-drawer{padding:18px}
 .nx-drawer > .nx-ch .nx-ic{width:30px !important;height:30px !important;font-size:15px !important}
 .nx-drawer > .nx-ch h2{font:700 24px/1.2 "SarSym","Readex Pro","IBM Plex Sans Arabic",sans-serif !important}
@@ -2929,7 +2915,6 @@ select.nx-in{flex:none;font-size:14px}
 .drcard .fdk{background:var(--card-2)}
 .nx-drfoot{position:sticky;bottom:-18px;background:var(--bg);padding:12px 0 6px;margin-top:10px}
 .nx-drfoot .nx-btn{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
-/* «وصل الراتب» كما في النموذج: حلقة برتقاليّة وخطوات مسطّرة */
 .wiz.rit{box-shadow:0 0 0 2px var(--accent) !important}
 .wiz.rit .ritsteps>span{border-bottom:1px solid var(--line);border-radius:0 !important;padding:9px 0 !important}
 .wiz.rit .ritsteps>span:last-child{border-bottom:0}
@@ -2939,10 +2924,9 @@ select.nx-in{flex:none;font-size:14px}
 .wiz.rit .ritsteps em{font-size:12.5px;font-weight:400;padding:1px 9px}
 .wiz.rit .ritbody input.ni{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;font-size:16px;text-align:end}
 .wiz.rit .acts .act{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
-/* الإعدادات: قائمة بلا عناوين مجموعات */
 .setnav .snvfam{display:none}
+button.snvfam.snvdev,button.setfam.snvdev{display:block;width:100%;text-align:start;cursor:pointer;font:inherit;font-size:12px;color:var(--ink-3);background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin-top:6px;padding:12px 12px 8px}
 .setnav .snv{font-size:15px}
-/* التنبيه السفليّ */
 .toast{border-radius:12px;padding:10px 16px;font-size:14px}
 .drwk{display:flex;justify-content:space-between;margin-top:10px}
 .drwk span{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--ink-3)}
@@ -2952,7 +2936,6 @@ select.nx-in{flex:none;font-size:14px}
   .dlg{border-radius:18px !important;width:min(480px,100%) !important;padding:18px !important}
 }
 
-/* ui2: الإدخال السريع */
 .nxq .nx-ch{align-items:flex-start;flex-wrap:wrap}
 .nx-k3q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
 .nx-k3q>div{background:var(--card-2);border-radius:10px;padding:9px 12px;display:grid}
@@ -2977,7 +2960,6 @@ select.nx-in{flex:none;font-size:14px}
 .nx-qi:focus-visible{outline:2.5px solid var(--accent);outline-offset:1px}
 .qq-plus{border:0;background:var(--card-2);color:var(--ink-2);width:26px;height:26px;border-radius:7px;cursor:pointer;font-weight:700}
 @media (max-width:620px){ .nx-k3q{grid-template-columns:minmax(0,1fr)} .qq-bar{width:90px} }
-/* ui2: الخطة */
 .nxinc .nx-ch{align-items:flex-start}
 .nxinc-r{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
 .nxinc-r label{display:grid;gap:3px}
@@ -2998,7 +2980,6 @@ select.nx-in{flex:none;font-size:14px}
 .nxrules .acts{margin-top:8px}
 .nxpt>.nx-ch{padding:14px 16px 6px}
 
-/* ui2: الأهداف والأمنيات */
 .nx-gw{display:grid;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;margin-bottom:14px}
 @media (max-width:900px){ .nx-gw{grid-template-columns:minmax(0,1fr)} }
 .nxgoals .ngr{align-items:flex-start;padding:10px 6px}
@@ -3019,7 +3000,6 @@ select.nx-in{flex:none;font-size:14px}
 .lnkb{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
 .nxwall .wgrid{margin-top:6px}
 
-/* ui2: مالي */
 .nx-t2m{display:grid;gap:14px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin-top:14px;align-items:start}
 .nx-t3m{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;align-items:start}
 @media (max-width:1180px){ .nx-t3m{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .nx-t3m>.nx-col:first-child{grid-column:1/-1} }
@@ -3029,7 +3009,6 @@ select.nx-in{flex:none;font-size:14px}
 .card.nxsc .row{padding-inline:16px}
 .nxsh{margin:4px 0 8px}
 
-/* ui2: التقارير */
 .nxana-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .nx-seg2{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-2);gap:2px}
 .nx-seg2 button{border:0;background:none;border-radius:8px;padding:0 12px;min-height:30px;font:inherit;font-size:13.5px;color:var(--ink-3);cursor:pointer}
@@ -3037,7 +3016,6 @@ select.nx-in{flex:none;font-size:14px}
 .nxana-bar .chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
 .nxana-rh{flex-basis:100%;text-align:start}
 
-/* ui2: صفوف السجل بلا صناديق «كان/صار» */
 .lgmv{gap:5px;font-size:13px;color:var(--ink-3)}
 .lgmv>i{font-style:normal;opacity:.6}
 .lgn{flex-direction:row;min-width:0;gap:4px;background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;align-items:baseline}
@@ -3047,7 +3025,6 @@ select.nx-in{flex:none;font-size:14px}
 .lgr .del{border:0;background:none;color:var(--ink-3);width:28px;height:28px;border-radius:8px}
 .lgr .del:hover{background:var(--warn-soft);color:var(--warn)}
 
-/* ui2: عناوين الأقسام القديمة صارت رؤوس بطاقات */
 .card.nxsc{padding:0;overflow:hidden}
 .card.nxsc>.nx-ch{padding:14px 16px 8px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .card.nxsc>.nx-ch h2{font-size:16px;margin:0}
@@ -3061,14 +3038,12 @@ select.nx-in{flex:none;font-size:14px}
 .card.nxsc>.nx-ch{grid-column:1/-1}
 .v-env .card.nxsc{padding:0 0 12px}
 
-/* ui2: بطاقات الأرقام كالنموذج */
 .kpi.nxk{background:var(--card);border:0;border-radius:14px;box-shadow:0 0 0 1px var(--line),var(--shadow);padding:14px 16px;display:grid;gap:4px}
 .kpi.nxk .kl{color:var(--ink-3);font-size:13px;display:block}
 .kpi.nxk .kv{font:700 26px/1.1 "SarSym","Readex Pro",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .kpi.nxk .kd{font-size:12.5px;color:var(--ink-3)}
 .kpis{gap:14px}
 
-/* ui2: كروت الأمنيات */
 .nxwall .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px}
 .nxwall .wcard{margin:0;border:0;box-shadow:0 0 0 1px var(--line);border-radius:12px;padding:0;background:var(--card)}
 .nxwall .wcard.open{grid-column:1/-1}
@@ -3098,7 +3073,6 @@ select.nx-in{flex:none;font-size:14px}
 .nxpt>.nx-ch h2{font-size:16px}
 .nxpt .nxmv{border:0;background:var(--card-2);border-radius:8px;min-height:30px;padding:0 10px;cursor:pointer;color:var(--ink)}
 
-/* ui2: الحسابات */
 .nxmn .acct{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:none}
 .nxmn .acct:hover{background:var(--card-2)}
 .nxmn .acct .f1{display:grid;gap:1px;min-width:0}
@@ -3115,7 +3089,6 @@ select.nx-in{flex:none;font-size:14px}
 .nxmn .asearch{flex:1;border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:38px;padding:0 14px;font:inherit}
 .nxmn .addbtn{border:1px dashed var(--line);background:none;border-radius:10px;min-height:40px;width:100%;color:var(--ink-3);font:inherit;cursor:pointer}
 
-/* ui2: توزيع الراتب */
 .distcard .srcline{background:none !important;border:0;padding:0 16px 8px;font-size:13px;color:var(--ink-3);display:flex;gap:8px;align-items:center}
 .distcard .srcline b{color:var(--ink)}
 .distcard .dl{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);background:none !important}
@@ -3132,7 +3105,6 @@ select.nx-in{flex:none;font-size:14px}
 .nxinc .nx-ins .nx-tools{flex-basis:100%;justify-content:flex-start}
 @media (max-width:620px){ .nxant .qq-n s,.nxant th:nth-child(2),.nxant td:nth-child(2){display:none} .nxant td{white-space:nowrap} }
 
-/* ui2: رمز الريال داخل خانات المبالغ (على اليسار) */
 :root{--sar-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1256 1256'%3E%3Cpath fill='%238E939C' d='M0,0M750,1119 C730,1163,716,1211,711,1262 C711,1262,1136,1172,1136,1172 C1156,1127,1169,1079,1174,1028 C1174,1028,750,1119,750,1119Z M1136,901 C1136,901,1136,901,1136,901 C1156,857,1169,809,1174,758 C1174,758,843,828,843,828 C843,828,843,693,843,693 C843,693,1136,631,1136,631 C1156,587,1169,538,1174,488 C1174,488,843,558,843,558 C843,558,843,72,843,72 C793,100,748,138,711,183 C711,183,711,586,711,586 C711,586,579,614,579,614 C579,614,579,6,579,6 C528,34,483,72,447,117 C447,117,447,642,447,642 C447,642,151,705,151,705 C131,750,117,798,112,849 C112,849,447,777,447,777 C447,777,447,948,447,948 C447,948,88,1024,88,1024 C68,1068,55,1117,50,1167 C50,1167,425,1088,425,1088 C456,1081,482,1063,499,1038 C499,1038,568,936,568,936 C568,936,568,936,568,936 C575,926,579,913,579,899 C579,899,579,749,579,749 C579,749,711,721,711,721 C711,721,711,992,711,992 C711,992,1136,901,1136,901Z '/%3E%3C/svg%3E")}
 input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],input[data-minc],input[data-sub],input[data-inv],input[data-paysug],input[data-invtgt],input[data-invclose],input[data-invcap],input[data-dprinc],input[data-dpay],input[data-nisab],input[data-holdp],input[data-zaknisab]{background-image:var(--sar-ic)!important;background-repeat:no-repeat!important;background-position:left 7px center!important;background-size:.8em .8em!important;padding-left:1.55em!important}
 :root.cur-x input{background-image:none!important;padding-left:8px!important}
@@ -3357,7 +3329,6 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     if(state.arDigits) out = arNum(out);
     return r < 0 ? "‎−" + out : out;
   }
-  /* كل مبلغ: رمز العملة على يسار الرقم، معزولاً حتى لا يقلبه اتجاه السطر */
   function fmt(n){
     var r = Math.round(n || 0);
     var out = Math.abs(r).toLocaleString("en-US");
@@ -4518,6 +4489,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
             + linkedChips("i:" + v.id, "inv", "data-iunlink")
           : acctSelectOne("data-ipick", v.id, "i:" + v.id))
       + '<div class="abtns">'
+      + '<button class="mini" data-editinv="' + v.id + '">✎ اسمها</button>'
       + '<button class="mini" data-addwallet="' + v.id + '">+ محفظةٌ أخرى مثلها</button>'
       + '<button class="mini bad" data-delinv="' + v.id + '">احذف المحفظة</button>'
       + '</div></div>';
@@ -4653,6 +4625,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     return state.zak;
   }
   function zakPot(){
+    if(zakatOn()) return money(zakatBase().base);
     var t = 0;
     (state.invest || []).forEach(function(v){ if(invZak(v)) t += invVal(v); });
     return money(t);
@@ -4665,7 +4638,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     return Math.floor((Date.now() - d.getTime()) / 86400000);
   }
   function zakInfo(){
-    var c = zakConf(), pot = zakPot(), nis = num(c.nisab);
+    var c = zakConf(), pot = zakPot(), nis = num(c.nisab) || num(state.nisab);
     var days = zakDays();
     var left = days === null ? null : Math.max(0, HAWL - days);
     return {
@@ -4782,11 +4755,22 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     var z = zakInfo(), c = zakConf();
     var n = 0;
     (state.invest || []).forEach(function(v){ if(invZak(v)) n++; });
-    if(!state.invest || !state.invest.length) return "";
-    return '<div class="sec"><h2>زكاةُ مالك المستثمَر</h2>'
+    if((!state.invest || !state.invest.length) && !zakatOn())
+      return '<div class="sec"><h2>زكاةُ مالك</h2>'
+        + '<span class="hint">حاسبةٌ على اختيارك — لا فتوى</span></div>'
+        + '<div class="card">' + mrow("زكاة المال",
+            "حسابٌ تقديريّ من نقدك ومدّخرك ومحافظك — فعّلها لتظهر الحاسبة هنا",
+            '<button class="mini" data-zakat="1">فعّلها</button>') + '</div>';
+    return '<div class="sec"><h2>' + (zakatOn() ? 'زكاةُ مالك' : 'زكاةُ مالك المستثمَر') + '</h2>'
       + '<span class="hint">حاسبةٌ على اختيارك — لا فتوى</span></div>'
       + '<div class="zk2"><div class="card zpick"><div class="nx-ch"><h2 class="nx-h">ما يدخل وعاءها</h2>'
       + '<span class="hint">اختر المحافظ</span></div>'
+      + '<div class="zpr"><span class="f1">زكاة المال: نقدُك ومدّخرك'
+      + '<span style="display:block;font-size:12px;color:var(--muted);margin-top:2px">' + (zakatOn()
+          ? 'أرصدةُ حساباتك داخل الوعاء — والأقساطُ المؤجَّلة لا تُطرح لأنّ الحول لم يحل عليها'
+          : 'الوعاءُ الآن محافظُك وحدها. فعّلها ليدخل نقدُك ومدّخرك') + '</span></span>'
+      + '<button class="mini' + (zakatOn() ? " on" : "") + '" data-zakat="1">'
+      + (zakatOn() ? "مفعّلة" : "فعّلها") + '</button></div>'
       + (state.invest || []).filter(function(v){ return !v.arch; }).map(function(v){
           return '<label class="zpr"><input type="checkbox" data-invzakc="' + v.id + '"'
             + (invZak(v) ? " checked" : "") + '><span class="f1">' + esc(v.n) + '</span>'
@@ -4796,7 +4780,8 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       + '<div class="card zbig' + (z.due ? " zdue" : "") + '" style="padding:14px 16px">'
       + '<div class="zrow"><span class="zl">الوعاء</span>'
       + '<b class="zv">' + fmt(z.pot) + '</b>'
-      + '<s class="zs">' + n + ' من محافظك وسمتَها بالزكاة</s></div>'
+      + '<s class="zs">' + n + ' من محافظك وسمتَها بالزكاة'
+      + (zakatOn() ? ' · ونقدُك ومدّخرك' : '') + '</s></div>'
       + (z.due
           ? ('<div class="zrow big"><span class="zl">زكاتُك</span>'
              + '<b class="zv ok">' + fmt(z.amount) + '</b>'
@@ -4810,7 +4795,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       + esc(c.start || "") + '"></div>'
       + '<div class="f2"><label>النصاب (قيمةُ ٨٥ جراماً من الذهب)</label>'
       + '<input class="ni" type="number" inputmode="numeric" data-zaknisab="1" value="'
-      + (num(c.nisab) || "") + '" placeholder="اكتبه بنفسك"></div>'
+      + (num(c.nisab) || num(state.nisab) || "") + '" placeholder="اكتبه بنفسك"></div>'
       + '</div>'
       + '<div class="ahint" style="padding:8px 0 0">'
       + (!c.start ? "اكتب بدءَ حولك ليُعرف متى يحول. "
@@ -4819,10 +4804,10 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
                                        ? (" · اليوم " + esc(hijriOf(null))) : "")
                                    + ". ")
                                 : "حال حولُك. "))
-      + (!num(c.nisab) ? "والنصابُ يُكتب بيدك: سعرُ الذهب لا يُجلب من "
+      + (!z.nisab ? "والنصابُ يُكتب بيدك: سعرُ الذهب لا يُجلب من "
                          + "الإنترنت لأنّ التطبيق يعمل بلا اتّصال. "
                        : (z.over === false
-                           ? ("ووعاؤك دون النصاب (" + fmt(num(c.nisab)) + "). ")
+                           ? ("ووعاؤك دون النصاب (" + fmt(z.nisab) + "). ")
                            : ""))
       + 'وأحكامُ الزكاة يختلف فيها أهلُ العلم — فالوسمُ والحسابُ '
       + 'على اختيارك، والإخراجُ بيدك.</div>'
@@ -7812,8 +7797,10 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       + '<button class="mini" data-devcopy="1">انسخه</button></div>'
 
       + '<div class="mrow off"><span class="mn">تصفير القناة'
-      + '<span class="ms">يمسح بيانات التجربة وحدها. والقناة الحيّة '
-      + 'بمعزلٍ عنها لا تتأثّر.</span></span>'
+      + '<span class="ms">يمسح ذاكرة قناة التجربة كلَّها — بياناتها وسجلَّ المزامنة '
+      + 'ومراقبَ الأخطاء — ثمّ يعيد فتحها. وهو غير «تصفير كل البيانات» في منطقة '
+      + 'الخطر: ذاك يمسح بياناتك ويُبقي السجلّات، وموجودٌ في الحيّة أيضاً. '
+      + 'وهذا للمجرِّب وحده، والقناة الحيّة بمعزلٍ عنه لا تتأثّر.</span></span>'
       + '<button class="mini bad" data-devwipe="1">صفّرها</button></div>'
       + '</div>';
   }
@@ -9388,16 +9375,10 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
         if(state.smsBox) smsPull(true);
       } });
   }
-  /* اختصارات الآيفون: ملفّان موقَّعان بجانب الصفحة (shortcuts/).
-     اسم الملفّ هو اسم الاختصار بعد إضافته، فلا يُغيَّر. */
   var SMS_IOS = [
     { f: "مصروف-رسالة.shortcut", n: "مصروف-رسالة", tag: "يفتح مصروف",
       d: "كلّ ما وصلتك رسالة شراء يفتح مصروف والعملية جاهزة تراجعها. الرابط داخل الاختصار، فما تكتب ولا ترسل أي رابط." }
-    /* مصروف-صندوق (يرسل بالخلفية) يُضاف هنا حين يجهز خادم الصندوق:
-    { f: "مصروف-صندوق.shortcut", n: "مصروف-صندوق", tag: "بالخلفية",
-      d: "يرسل الرسالة لصندوقك بصمت بدون ما يفتح شي، ومصروف يسجّلها أول ما تفتحه. يحتاج رابط الصندوق من «التسجيل التلقائي»، ويسألك عنه وقت الإضافة." } */
   ];
-  /* الشرح الكامل تحت زرّ التحميل. الكلمات بالإنجليزي كما تظهر في الآيفون. */
   var IOS_GUIDE = [
     { h: "ثبّت الاختصار", s: [
       "افتح هذي الصفحة من <b>Safari</b> على الآيفون، واضغط <b>نزّل الاختصار</b> فوق.",
@@ -11615,6 +11596,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
             + '<i>' + (CNT[f[0]] || 0) + '</i></button>';
         }).join("")
       + '</div>';
+    h += rulesCard();
 
     var sel = ui.wsel;
     if(!sel || !show.some(function(x){ return x.id === sel; })) sel = "";
@@ -14345,32 +14327,176 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   function viewSet(){
     var h = "";
 
-    h += '<div class="sec"><h2>الدخل الافتراضي</h2><span class="hint">يُستخدم للأشهر الجديدة</span></div>'
-      + '<div class="card p"><div class="fields">'
+    var mm = month(ui.month);
+    var nItems = 0; for(var kk in state.months) nItems += state.months[kk].items.length;
+
+    h += '<div class="sec"><h2>الحفظ والمزامنة</h2>'
+      + '<span class="hint">' + esc(storageName(storageMode())) + '</span></div>'
+      + '<div class="card">'
+      + (function(){
+          var raw = "";
+          try{ raw = localStorage.getItem(LSKEY) || ""; }catch(e){}
+          var n = 0, mk;
+          for(mk in (state.months || {})) n += ((state.months[mk].items) || []).length;
+          var eng = idbState === "ok" ? "IndexedDB" : idbState === "off" ? "تخزين المتصفّح" : "…";
+          return '<div class="mrow"><span class="mn">محفوظةٌ في هذا الجهاز'
+            + '<span class="ms">'
+            + arN(Object.keys(state.months || {}).length, "شهر") + ' · ' + arN(n, "حركة") + ' · '
+            + ((state.cats || []).length) + ' بنداً · '
+            + ((state.goals || []).length) + ' هدفاً · '
+            + ((state.accts || []).length) + ' حساباً'
+            + (raw ? (' — ' + kb(raw.length)) : '')
+            + (lastSave ? (' · آخر كتابة ' + clock(lastSave)) : '')
+            + '<br>' + esc(eng)
+            + (quota && quota.all ? (' · ' + kb(quota.used) + ' من ' + kb(quota.all)) : '')
+            + (persisted === true ? ' · ديمومة ممنوحة' : '')
+            + '. وتُكتب هنا أوّلاً مهما اخترتَ، فيعمل التطبيق بلا إنترنت.'
+            + '</span></span></div>';
+        })()
+      + (syncOn() ? syncRowHTML() : "")
+      + storageHTML(true)
+      + (!cloudAllowed()
+          ? ('<div class="mrow off"><span class="mn">المزامنة بين الأجهزة'
+             + '<span class="ms">غير متاحة داخل أرتفاكت كلود — سياسة الأمان تمنع '
+             + 'الاتّصال بمضيف خارجي. وتعمل في النسخة المستقلّة.</span></span>'
+             + '<span class="pill">غير متاحة هنا</span></div>')
+          : "")
+      + ((signedIn() || gdOn() || gdStale())
+          ? ('<div class="mrow"><span class="mn">حسابك'
+             + '<span class="ms">'
+             + (signedIn() ? esc(cloudWho()) : '')
+             + (gdOn() ? ((signedIn() ? ' · ' : '') + 'جلسة درايف قائمة. وإن قيل لك '
+                          + '«انتهت الجلسة» والإذن يبدو قائماً، فجدّده.')
+                : gdStale() ? ((signedIn() ? ' · ' : '') + 'جلسة درايف انتهت — وإذنُه '
+                          + 'يعيش ساعةً، وهذا حدُّ جوجل. ويجدّده التطبيق صامتاً غالباً.')
+                : '')
+             + '</span></span><span class="cmodes">'
+             + (gdOn() ? '<button class="mini" data-gdin="1">جدّد الإذن</button>'
+                : gdStale() ? '<button class="mini on" data-gdin="1">ادخل ثانيةً</button>' : '')
+             + '<button class="mini" data-allout="1">اخرج</button></span></div>')
+          : "")
+      + '</div>';
+
+    h += '<div class="sec"><h2>النسخة الاحتياطية</h2>'
+      + '<span class="hint">' + (syncOn() ? "لك نسخةٌ خارج الجهاز" : "لا نسخة خارج الجهاز")
+      + '</span></div><div class="card">'
+      + mrow("بياناتك", arN(Object.keys(state.months).length, "شهر") + " · " + arN(nItems, "عملية") + " · " + arN(accts().length, "حساب")
+               + " — ملفٌّ واحد فيه كلُّ شيء. احفظه خارج الجهاز (بريدك · درايف · مفتاح)، "
+               + "والاستعادةُ تفحص الملفّ وتعرض ما فيه قبل أن يحلّ محلّ شيء.",
+             '<span class="cmodes"><button class="mini on" data-backup="1">خذ نسخة</button>'
+             + '<button class="mini" data-restore="1">استعادة</button></span>')
+      + '<div class="mrow"><span class="mn">أين هي الآن'
+      + '<span class="ms">في متصفّح هذا الجهاز — ويضيع ما فيه إن مُسحت بيانات '
+      + 'المتصفّح أو فُقد الجهاز. '
+      + (syncOn() ? ('ولك نسخةٌ في <b>' + esc(storageName(storageMode())) + '</b> تُرفع بعد كل تعديل.')
+                  : 'ولا مزامنة الآن: الجهاز وحده يحملها.')
+      + '</span></span></div>'
+      + (snapInfo()
+          ? ('<div class="mrow"><span class="mn">وإن أخطأ تحديث'
+             + '<span class="ms">عندك لقطةٌ حُفظت قبل آخر تحديثٍ غيّر بنية '
+             + 'بياناتك، من الإصدار <b>'
+             + esc(String((snapInfo() || {}).ver || "")) + '</b>. فلو أخطأ '
+             + 'التحديث رجعتَ إليها بضغطة.</span></span>'
+             + '<span class="cmodes">'
+             + '<button class="mini" data-snapdl="1">نزّلها</button>'
+             + '<button class="mini" data-snapback="1">ارجع إليها</button>'
+             + '<button class="mini" data-snapdrop="1">احذفها</button></span></div>')
+          : ('<div class="mrow off"><span class="mn">وإن أخطأ تحديث'
+             + '<span class="ms">يحفظ التطبيق لقطةً قبل أيّ تحديثٍ يغيّر بنية '
+             + 'البيانات، فترجع إليها بضغطة. ولا لقطة عندك الآن — لم يصلك '
+             + 'تحديثٌ من هذا النوع بعد.</span></span>'
+             + '<span class="pill">لا حاجة بعد</span></div>'))
+      + '</div>';
+
+    var _mg = migFind().length, _mu = migUndoList().length;
+    if(_mg || _mu){
+      h += '<div class="sec"><h2>الترقية من نسخةٍ أقدم</h2>'
+        + '<span class="hint">ما بنيتَه بأدواتٍ أقدم — يُنقل إلى مكانه أو '
+        + 'يُردّ كما كان</span></div><div class="card">'
+        + (_mg ? mrow("ما يمكن نقلُه",
+                      _mg + " شيئاً يشبه هدفاً أو محفظة",
+                      '<button class="mini" data-migshow="1">اعرضها</button>') : "")
+        + (_mu ? mrow("ما انتقل من مكانه",
+                      _mu + " — تردّه بمالِه وقسطِه كما كان",
+                      '<button class="mini" data-migback="1">أرِني</button>') : "")
+        + '</div>';
+      if(ui.migBack) h += migUndoHTML();
+    }
+
+    h += '<div class="sec"><h2>منطقة الخطر</h2></div><div class="card">'
+      + mrow("تصفير كل البيانات", "يمسح كل شيء ويبدأ من جديد",
+             '<button class="mini bad" data-wipe="1">تصفير</button>')
+      + '</div>';
+
+    h += '<div class="sec"><h2>الدخل</h2><span class="hint">يُستخدم للأشهر الجديدة</span></div>'
+      + '<div class="card"><div style="padding:14px 15px 4px"><div class="fields">'
       + '<div class="f"><label>الراتب</label><input class="ni w" type="number" inputmode="numeric" data-inc="salary" value="' + num(state.income.salary) + '"></div>'
       + '<div class="f"><label>دخل إضافي</label><input class="ni w" type="number" inputmode="numeric" data-inc="extra" value="' + num(state.income.extra) + '"></div>'
       + '</div>'
-      + '<div class="eta">أي شهر لم تحدّد له دخلاً خاصاً يأخذ هذا المبلغ.</div></div>';
+      + '<div class="eta">أي شهر لم تحدّد له دخلاً خاصاً يأخذ هذا المبلغ.</div></div>'
+      + '<div class="mrow"><span class="mn">خطةٌ واحدة لكل الشهور'
+      + '<span class="ms">حين تُطفأ يستطيع كل شهرٍ أن يخالف الخطة العامّة '
+      + 'بدخلٍ وخطةٍ خاصّين به.</span></span>'
+      + '<button class="mini' + (onePlan() ? " on" : "") + '" data-oneplan="1">'
+      + (onePlan() ? "مفعّلة" : "مطفأة") + '</button></div>'
+      + (function(){
+          var OW = ownMonths();
+          if(!OW.length)
+            return '<div class="mrow"><span class="mn">شهورٌ تخالف العامّ'
+              + '<span class="ms">لا شهر يخالف — كلّها تقرأ الإعداد العامّ.'
+              + '</span></span><span class="pill">الكلّ على العامّ</span></div>';
+          return '<div class="mrow"><span class="mn">شهورٌ تخالف العامّ'
+            + '<span class="ms"><b>' + arN(OW.length, "شهر") + '</b> لها دخلٌ أو خطةٌ خاصّة. '
+            + 'توحيدها يجعلها تقرأ العامّ — ولا يمسّ حركات مصروفها.</span></span>'
+            + '<button class="mini" data-unify="1">وحِّدها</button></div>';
+        })()
+      + '</div>';
 
-    if(!(window.claude && window.claude.use)){
-      h += '<div class="sec"><h2>تثبيت التطبيق</h2>'
-        + '<span class="hint">' + (isInstalled() ? "مثبَّت" : "من المتصفّح") + '</span></div>'
-        + '<div class="card"><div class="mrow"><span class="mn">ثبّته كتطبيق'
-        + '<span class="ms">' + (isInstalled()
-            ? "يعمل الآن كتطبيق مستقلّ — بلا شريط متصفّح، وبلا إنترنت."
-            : (installPrompt
-                ? "أيقونة على شاشتك · يفتح في ملء الشاشة · ويعمل بلا إنترنت."
-                : "افتحه من خادم https ثم استعمل «تثبيت» في قائمة متصفّحك. "
-                  + "من الملفّ مباشرة لا يمكن التثبيت — قيدٌ في المتصفّحات لا فينا."))
-        + '</span></span>'
-        + (isInstalled() ? '<span class="pill">مثبَّت</span>'
-           : (installPrompt ? '<button class="mini on" data-install="1">ثبّته</button>'
-                            : '<span class="pill">غير متاح هنا</span>'))
-        + '</div></div>';
-    }
+    h += '<div class="sec nxwide"><h2>بنود المصروف</h2>'
+      + '<span class="hint">' + state.cats.length + ' بند</span>'
+      + '<button class="mini" data-classify="1" style="margin-inline-start:auto">'
+      + '◧ صنّف بنودك</button></div><div class="card">';
+    h += state.cats.map(function(c, i){
+      var t = typeOf(c);
+      return '<div class="mrow rowb"' + (c.hidden ? ' data-hid="1"' : "") + '>'
+        + '<span><span class="mn">' + esc(c.e + " " + c.n) + '</span>'
+        + '<span class="ms">' + (t === "var" ? "متغيّر" : typeInfo(t).n) + ' · ' + clsInfo(clsOf(c)).n
+        + ' · ' + (c.subs || []).length + ' فرعي · مخطط ' + fmt(catPlan(c))
+        + (c.hidden ? " · مخفي" : "") + '</span></span>'
+        + '<button class="mini" data-editcat="' + c.k + '">تعديل</button></div>';
+    }).join("");
+    h += '<div style="padding:12px 15px"><button class="addbtn" data-addcat="1">+ بند مصروف جديد</button></div>'
+      + '</div>';
+
+    var sal = salaryAcct();
+    h += '<div class="sec"><h2>الحسابات</h2><span class="hint">' + arN(accts().length, "حساب") + '</span></div><div class="card">';
+    h += mrow("حساب الراتب", sal ? sal.bank + " · " + sal.n : "لم يُحدَّد بعد",
+              '<button class="mini" data-setsal="1">غيّر</button>');
+    h += mrow("تتبّع مصدر الدفع",
+              trackSrc() ? "كل مصروف يُخصم من حسابه" : "معطَّل — المصروف لا يمسّ الأرصدة",
+              '<button class="mini' + (trackSrc() ? " on" : "") + '" data-tracksrc="1">'
+              + (trackSrc() ? "مفعَّل" : "معطَّل") + '</button>');
+    h += mrow("حساباتك تُدار من «مالي»",
+              "إضافةُ حسابٍ وتعديلُه وأرصدتُه — كلُّها في صفحة مالي.",
+              '<button class="mini" data-tab="accts">افتح مالي</button>');
+    h += '</div>';
+
+    var MSV = monthStart();
+    h += '<div class="sec"><h2>شهرك</h2>'
+      + '<span class="hint">' + (MSV === 1 ? "يطابق الميلادي" : "يبدأ يوم " + MSV) + '</span></div>'
+      + '<div class="card">'
+      + '<div class="mrow"><span class="mn">يبدأ شهري يوم'
+      + '<span class="ms">من يُقبض راتبه يوم ٢٧ يعيش شهراً مالياً آخر: مصروف يوم ٢٨ '
+      + 'يقع في شهرٍ لم يُقبض بعد. والفترة تُنسب إلى الشهر الذي يقع فيه أكثرها.</span></span>'
+      + '<input class="ni s" type="text" inputmode="numeric" data-mstart="1" value="' + MSV + '"></div>'
+      + '<div class="mrow"><span class="mn">ما ينتقل بين الشهور'
+      + '<span class="ms">رصيد البند = خطته ناقص ما صُرف. وما يتبقّى منه — أو يزيد '
+      + 'عليه — أينتقل إلى الشهر التالي أم يُصفَّر؟</span></span>'
+      + '<span class="cmodes">' + '<button class="chip sm' + (carryMode() === "all" ? " on" : "") + '" data-carrymode="all" title="الفائض والعجز كلاهما ينتقل">الكل</button>' + '<button class="chip sm' + (carryMode() === "neg" ? " on" : "") + '" data-carrymode="neg" title="التجاوز يلاحقك والفائض لا يغريك">السالب وحده</button>' + '<button class="chip sm' + (carryMode() === "none" ? " on" : "") + '" data-carrymode="none" title="كل شهر يبدأ نظيفاً من خطته">لا شيء</button>' + '</span></div>'
+      + '</div>';
 
     h += '<div class="sec"><h2>رسائل البنك</h2>'
-      + '<span class="hint">' + (smsBox() ? "التسجيل التلقائي مربوط" : "سجّل من الرسالة نفسها") + '</span></div>'
+      + '<span class="hint">' + (smsBox() ? "صندوق الرسائل مربوط" : "سجّل من الرسالة نفسها") + '</span></div>'
       + '<div class="card">'
       + '<div class="mrow"><span class="mn">اختصار الآيفون'
       + '<span class="ms">ثبّته مرّة، وكلّ رسالة شراء من البنك تفتح مصروف والعملية جاهزة. فيه زرّ التحميل والشرح كامل.</span></span>'
@@ -14378,18 +14504,128 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + '<div class="mrow"><span class="mn">الصق رسالة'
       + '<span class="ms">انسخ رسالة البنك أو أكثر والصقها، وتراجعها قبل ما تنسجل.</span></span>'
       + '<button class="mini" data-smsin="1">الصق</button></div>'
-      + '<div class="mrow"><span class="mn">التسجيل التلقائي'
+      + '<div class="mrow"><span class="mn">صندوق الرسائل'
       + '<span class="ms">اربط رابط صندوق الرسائل، ومصروف يسحب منه كلّ ما تفتحه.</span></span>'
       + '<button class="mini" data-smsbox="1">' + (smsBox() ? "مربوط" : "اربط") + '</button></div>'
       + '</div>';
 
-    gdWarm();   /* قبل أن يضغط أحد — وإلّا حُجبت النافذة */
+    h += '<div class="sec"><h2>المصاريف الثابتة</h2>'
+      + '<span class="hint">' + (fixViaSms() ? "من رسائل البنك" : "يوم " + autoDay()) + '</span></div><div class="card">'
+      + mrow("تسجّل الثابت والأقساط",
+             fixViaSms() ? "موقوف — رسائلُ البنك تسجّله حين يُخصم" + (state.fixAuto ? "" : " (لأنّك ربطت رسائلك)")
+                         : "يُسجَّل بنفسه في يومه من كل شهر" + (state.fixAuto ? "" : " (لا رسائل بنكٍ مربوطة)"),
+             '<span class="cmodes"><button class="mini' + (fixViaSms() ? "" : " on") + '" data-fixauto="on">يسجّله</button>'
+             + '<button class="mini' + (fixViaSms() ? " on" : "") + '" data-fixauto="off">من الرسائل</button></span>')
+      + '<div class="mrow' + (fixViaSms() ? ' off' : '') + '"><span class="mn">يوم تسجيل الثابت'
+      + '<span class="ms">' + (fixViaSms()
+          ? 'لا يُستعمل الآن — الرسائل تسجّل الثابت حين يُخصم.'
+          : 'الثابت والأقساط تُسجَّل في هذا اليوم من كل شهر') + '</span></span>'
+      + '<input class="ni s" type="text" inputmode="numeric" data-autoday="1" value="'
+      + autoDay() + '"' + (fixViaSms() ? ' disabled' : '') + '></div>'
+      + '</div>';
 
-    h += devHTML();
+    h += '<div class="sec"><h2>العملة والأرقام</h2>'
+      + '<span class="hint">' + esc(cur()) + ' · '
+      + (state.arDigits ? "أرقام عربية" : "أرقام إنجليزية") + '</span></div><div class="card">'
+      + '<div class="mrow"><span class="mn">وحدة العملة'
+      + '<span class="ms">' + (isSAR() ? 'رمز الريال السعودي الرسمي ⃁ يظهر بجانب المبالغ. اكتب عملة أخرى لتغييره' : 'تظهر بجانب المبالغ. امسحها لتعود إلى رمز الريال ⃁') + '</span></span>'
+      + '<input class="ni w" type="text" data-cur="1" value="' + esc(cur()) + '"></div>'
+      + '<div class="mrow"><span class="mn">شكل الأرقام'
+      + '<span class="ms">الخطّ أحادي المسافة يعرض الشكلين بعرضٍ واحد فلا يهتزّ الجدول</span></span>'
+      + '<span class="cmodes">'
+      + [["en","1,234"],["ar","١٬٢٣٤"]].map(function(x){
+          var on = (x[0] === "ar") === !!state.arDigits;
+          return '<button class="chip sm' + (on ? " on" : "")
+            + '" data-ardigits="' + x[0] + '">' + x[1] + '</button>';
+        }).join("") + '</span></div></div>';
 
-    h += '<div class="sec"><h2>القناة</h2>'
-      + '<span class="hint">' + (channel() ? "تجربة" : "حيّة") + '</span></div>'
-      + '<div class="card"><div class="mrow' + (channel() ? '' : ' off') + '">'
+    h += '<div class="sec"><h2>المظهر والفتح</h2>'
+      + '<span class="hint">الشاشةُ التي يبدأ بها والخطُّ والألوان</span></div><div class="card">'
+      + '<div class="mrow"><span class="mn">السمة'
+      + '<span class="ms">«يتبع النظام» يتغيّر مع إعداد جهازك</span></span>'
+      + '<span class="cmodes">'
+      + [["auto","يتبع النظام"],["light","فاتحة"],["dark","داكنة"]].map(function(x){
+          return '<button class="chip sm' + (theme() === x[0] ? " on" : "")
+            + '" data-theme="' + x[0] + '">' + x[1] + '</button>';
+        }).join("") + '</span></div>'
+      + '<div class="mrow"><span class="mn">يفتح على'
+      + '<span class="ms">«آخر ما زرت» يعيدك حيث تركت</span></span>'
+      + '<select class="sel" data-starttab="1" style="width:auto;min-width:150px">'
+      + [["last","آخر ما زرت"]].concat(TABS_ALL.filter(function(t){ return tabShown(t[0]); }))
+          .map(function(t){
+            return '<option value="' + t[0] + '"'
+              + ((state.startTab || "last") === t[0] ? " selected" : "") + '>' + esc(t[1]) + '</option>';
+          }).join("") + '</select></div>'
+      + '<div class="mrow"><span class="mn">الشهر عند الفتح'
+      + '<span class="ms">«آخر شهر فيه حركة» لمن يفتح ليكمل تسجيلاً لا ليرى اليوم</span></span>'
+      + '<span class="cmodes">'
+      + [["now","شهر اليوم"],["last","آخر شهر فيه حركة"]].map(function(x){
+          return '<button class="chip sm' + ((state.startMonth || "now") === x[0] ? " on" : "")
+            + '" data-startmonth="' + x[0] + '">' + x[1] + '</button>';
+        }).join("") + '</span></div>'
+      + '<div class="mrow"><span class="mn">التقويم الهجري'
+      + '<span class="ms">' + (hijriOf(null)
+          ? "يُعرض بجانب الميلادي · اليوم " + esc(hijriOf(null))
+          : "متصفّحك لا يحمل تقويم أم القرى") + '</span></span>'
+      + (hijriOf(null)
+          ? '<button class="mini' + (hijriOn() ? " on" : "") + '" data-hijri="1">'
+            + (hijriOn() ? "ظاهر" : "أظهِره") + '</button>'
+          : '<span class="pill">غير متاح</span>') + '</div>'
+      + '</div>';
+
+    h += '<div class="sec"><h2>التبويبات</h2>'
+      + '<span class="hint">' + (hiddenTabs().length ? hiddenTabs().length + " مخفيّاً" : "كلها ظاهرة")
+      + '</span></div><div class="card">'
+      + '<div class="mrow"><span class="mn">ما تريد رؤيته في الشريط'
+      + '<span class="ms">اللوحة والإعدادات لا تُخفيان — بهما تعود</span></span>'
+      + '<span class="cmodes">'
+      + TABS_ALL.filter(function(t){ return t[0] !== "dash"; }).map(function(t){
+          return '<button class="chip sm' + (tabShown(t[0]) ? " on" : "")
+            + '" data-tabshow="' + t[0] + '">' + esc(t[1]) + '</button>';
+        }).join("") + '</span></div></div>';
+
+    var HN = hiddenNotes(null);
+    h += '<div class="sec"><h2>التنبيهات والشروح</h2>'
+      + '<span class="hint">' + (HN ? HN + " شرحاً مخفيّاً" : "متى ينبّهك التطبيق") + '</span></div><div class="card">'
+      + '<div class="mrow"><span class="mn">«اقتربت» عند'
+      + '<span class="ms">تحذير البند قبل تجاوزه — بالنسبة من خطته</span></span>'
+      + '<input class="ni s" type="text" inputmode="numeric" data-nearpct="1" value="'
+      + nearPct() + '"></div>'
+      + '<div class="mrow"><span class="mn">شروح أغلقتَها'
+      + '<span class="ms">الشرح يُقرأ مرة ثم تُغلقه بعلامة ✕. ولا يعود إلا إن تغيّر '
+      + 'نصّه أو أعدتَه من هنا.</span></span>'
+      + (HN ? '<button class="mini" data-unseen="all">أعِدها كلها</button>'
+            : '<span class="pill">لم تُغلق شيئاً بعد</span>')
+      + '</div></div>';
+
+    h += '<div class="sec"><h2>عن التطبيق</h2>'
+      + '<span class="hint">' + esc(verLabel()) + '</span></div>'
+      + '<div class="card"><div class="mrow"><span class="mn">النسخة'
+      + '<span class="ms">' + esc(verLabel())
+      + (swReady ? ' · يعمل بلا إنترنت' : '')
+      + (deskVer() ? ('<br>وتطبيق سطح المكتب: <b>' + esc(deskVer()) + '</b>'
+                      + ' — يُحدَّث بتثبيت إصدارٍ جديد، لا مع الصفحة.') : '')
+      + '</span></span>'
+      + (swWaiting ? '<button class="mini on" data-update="1">حدّث الآن</button>'
+                   : '<span class="pill">أحدث نسخة</span>') + '</div>'
+      + '<div class="mrow"><span class="mn">من أين يأتي التحديث'
+      + '<span class="ms">' + esc(HOME) + ' — كلّ فتحةٍ يسأل عن جديد، '
+      + 'وإن وُجد ظهر لك شريطٌ ولا يُفرض عليك.</span></span></div>'
+      + (!(window.claude && window.claude.use)
+          ? ('<div class="mrow"><span class="mn">ثبّته كتطبيق'
+             + '<span class="ms">' + (isInstalled()
+                 ? "يعمل الآن كتطبيق مستقلّ — بلا شريط متصفّح، وبلا إنترنت."
+                 : (installPrompt
+                     ? "أيقونة على شاشتك · يفتح في ملء الشاشة · ويعمل بلا إنترنت."
+                     : "افتحه من خادم https ثم استعمل «تثبيت» في قائمة متصفّحك. "
+                       + "من الملفّ مباشرة لا يمكن التثبيت — قيدٌ في المتصفّحات لا فينا."))
+             + '</span></span>'
+             + (isInstalled() ? '<span class="pill">مثبَّت</span>'
+                : (installPrompt ? '<button class="mini on" data-install="1">ثبّته</button>'
+                                 : '<span class="pill">غير متاح هنا</span>'))
+             + '</div>')
+          : "")
+      + '<div class="mrow' + (channel() ? '' : ' off') + '">'
       + '<span class="mn">' + (channel() ? 'أنت في قناة التجربة' : 'أنت في القناة الحيّة')
       + '<span class="ms">'
       + (channel()
@@ -14422,14 +14658,14 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           return '<div class="mrow"><span class="mn">' + esc(t[0])
             + '<span class="ms">' + esc(t[1]) + '</span></span></div>';
         }).join("")
-      + subhead("بياناتك", "أين تُحفظ وكيف تُستعاد")
-      + '<div class="mrow"><span class="mn">تُكتب في جهازك أوّلاً'
-      + '<span class="ms">فيعمل التطبيق بلا إنترنت. ومن ربط درايف صارت له '
-      + 'نسخةٌ تتبعه إلى أجهزته — ولا تُشارَك مع أحد.</span></span></div>'
-      + '<div class="mrow"><span class="mn">وخذ نسخةً احتياطية'
-      + '<span class="ms">ملفٌّ واحد فيه كلُّ شيء بلا استثناء. من '
-      + '«النسخة الاحتياطية» — دقيقةٌ تقيك شهوراً.</span></span></div>'
       + '</div>';
+
+    h += '<div class="sec"><h2>معالج البدء (أوّل مرّة)</h2>'
+      + '<span class="hint">' + (state.onboard ? "أُنجزت" : "لم تبدأ بعد") + '</span></div>'
+      + '<div class="card"><div class="mrow"><span class="mn">معالج البدء'
+      + '<span class="ms">ثلاثة أسئلة تبني خطةً أولى: راتبك · يوم وصوله · أهمّ بنودك. '
+      + 'غيرُ «معالج بداية الشهر» الذي في الخطة.</span></span>'
+      + '<button class="mini" data-onbstart="1">شغّله</button></div></div>';
 
     h += '<div class="sec"><h2>مراقب الأخطاء</h2>'
       + '<span class="hint">' + diagBuf.length + '</span></div>'
@@ -14449,372 +14685,39 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       + '<div class="mrow"><pre class="diagbox">' + esc(diagText()) + '</pre></div>'
       + '</div>';
 
-    h += '<div class="sec"><h2>عن التطبيق</h2>'
-      + '<span class="hint">' + esc(verLabel()) + '</span></div>'
-      + '<div class="card"><div class="mrow"><span class="mn">النسخة'
-      + '<span class="ms">' + esc(verLabel())
-      + (swReady ? ' · يعمل بلا إنترنت' : '')
-      + (deskVer() ? ('<br>وتطبيق سطح المكتب: <b>' + esc(deskVer()) + '</b>'
-                      + ' — يُحدَّث بتثبيت إصدارٍ جديد، لا مع الصفحة.') : '')
-      + '</span></span>'
-      + (swWaiting ? '<button class="mini on" data-update="1">حدّث الآن</button>'
-                   : '<span class="pill">أحدث نسخة</span>') + '</div>'
-      + '<div class="mrow"><span class="mn">من أين يأتي التحديث'
-      + '<span class="ms">' + esc(HOME) + ' — كلّ فتحةٍ يسأل عن جديد، '
-      + 'وإن وُجد ظهر لك شريطٌ ولا يُفرض عليك.</span></span></div></div>';
+    gdWarm();   /* قبل أن يضغط أحد — وإلّا حُجبت النافذة */
 
-    h += '<div class="sec"><h2>معالج البدء</h2>'
-      + '<span class="hint">' + (state.onboard ? "أُنجزت" : "لم تبدأ بعد") + '</span></div>'
-      + '<div class="card"><div class="mrow"><span class="mn">معالج البدء'
-      + '<span class="ms">ثلاثة أسئلة تبني خطةً أولى: راتبك · يوم وصوله · أهمّ بنودك</span></span>'
-      + '<button class="mini" data-onbstart="1">شغّله</button></div></div>';
+    h += devHTML();
 
-    h += '<div class="sec"><h2>أين تُحفظ بياناتك</h2>'
-      + '<span class="hint">' + esc(storageName(storageMode())) + '</span></div>'
-      + '<div class="card">'
-
-      + (function(){
-          var raw = "";
-          try{ raw = localStorage.getItem(LSKEY) || ""; }catch(e){}
-          var n = 0, mk;
-          for(mk in (state.months || {})) n += ((state.months[mk].items) || []).length;
-          var eng = idbState === "ok" ? "IndexedDB" : idbState === "off" ? "تخزين المتصفّح" : "…";
-          return '<div class="mrow"><span class="mn">محفوظةٌ في هذا الجهاز'
-            + '<span class="ms">'
-            + arN(Object.keys(state.months || {}).length, "شهر") + ' · ' + arN(n, "حركة") + ' · '
-            + ((state.cats || []).length) + ' بنداً · '
-            + ((state.goals || []).length) + ' هدفاً · '
-            + ((state.accts || []).length) + ' حساباً'
-            + (raw ? (' — ' + kb(raw.length)) : '')
-            + (lastSave ? (' · آخر كتابة ' + clock(lastSave)) : '')
-            + '<br>' + esc(eng)
-            + (quota && quota.all ? (' · ' + kb(quota.used) + ' من ' + kb(quota.all)) : '')
-            + (persisted === true ? ' · ديمومة ممنوحة' : '')
-            + '. وتُكتب هنا أوّلاً مهما اخترتَ، فيعمل التطبيق بلا إنترنت.'
-            + '</span></span>'
-            + '<button class="mini" data-backup="1">انسخها</button></div>';
-        })()
-
-      + (syncOn() ? syncRowHTML() : "")
-
-      + (!cloudAllowed()
-          ? ('<div class="mrow off"><span class="mn">المزامنة بين الأجهزة'
-             + '<span class="ms">غير متاحة داخل أرتفاكت كلود — سياسة الأمان تمنع '
-             + 'الاتّصال بمضيف خارجي. وتعمل في النسخة المستقلّة.</span></span>'
-             + '<span class="pill">غير متاحة هنا</span></div>')
-          : "");
-    h += '</div>';
-
-    h += '<div class="sec"><h2>اختر أين تُحفظ</h2>'
-      + '<span class="hint">' + (syncOn() ? "نسختان" : "نسخةٌ واحدة") + '</span></div>'
-      + '<div class="card">'
-      + storageHTML(true)
-      + (gdOn()
-          ? ('<div class="mrow"><span class="mn">جلستك في درايف'
-             + '<span class="ms">قائمة. وإن قيل لك «انتهت الجلسة» والإذن يبدو '
-             + 'قائماً، فجدّده من هنا.</span></span>'
-             + '<span class="cmodes">'
-             + '<button class="mini" data-gdin="1">جدّد الإذن</button>'
-             + '<button class="mini" data-gdout="1">اخرج</button></span></div>')
-          : gdStale()
-            ? ('<div class="mrow"><span class="mn">جلستك في درايف'
-               + '<span class="ms">انتهت — وإذنُ درايف يعيش ساعةً، وهذا حدُّ '
-               + 'جوجل. ويجدّده التطبيق صامتاً غالباً.</span></span>'
-               + '<button class="mini on" data-gdin="1">ادخل ثانيةً</button></div>')
+    var _devConf = cloudAllowed() && (!supaReady() || !gdReady());
+    var _gFail = gdReady() && cloudAllowed() && (gdStale() || (syncLogGet().fails || 0) > 0);
+    if(_devConf || _gFail){
+      h += '<div class="sec"><h2>إعداد درايف والحساب</h2>'
+        + '<span class="hint">' + (_gFail ? "ما يمنع الدخول عادةً" : "لمن يوزّع النسخة") + '</span></div><div class="card">'
+        + (_devConf
+            ? ('<div class="mrow off"><span class="mn">مفتاح المزامنة'
+               + '<span class="ms">المزامنة بين الأجهزة تحتاج مفتاحاً يُسجَّل مرّةً '
+               + 'واحدة عند مزوّدها — وهذا عملُ من يوزّع النسخة لا من يستعملها.'
+               + '</span></span><span class="cmodes">'
+               + (!gdReady() ? '<button class="mini" data-conf="drive">درايف</button>' : "")
+               + (!supaReady() ? '<button class="mini" data-conf="account">حساب</button>' : "")
+               + '</span></div>')
             : "")
-      + (signedIn()
-          ? ('<div class="mrow"><span class="mn">حسابك'
-             + '<span class="ms">' + esc(cloudWho()) + '</span></span>'
-             + '<button class="mini" data-authout="1">اخرج</button></div>')
-          : "")
-      + '</div>';
-
-    if(gdReady() && cloudAllowed() && (gdStale() || (syncLogGet().fails || 0) > 0)){
-      h += '<div class="sec"><h2>إن تعذّر الدخول بجوجل</h2>'
-        + '<span class="hint">ما يمنع الدخول عادةً وكيف يُعرف</span></div><div class="card">'
-        + '<div class="mrow"><span class="mn">سطران في مشروعك'
-        + '<span class="ms">يجب أن يكونا في بيانات العميل عندك — حرفاً بحرف:'
-        + '</span>'
-        + '<span class="ms"><b>Authorized JavaScript origins</b><br><code>'
-        + esc(location.origin) + '</code><br>'
-        + '<b>Authorized redirect URIs</b><br><code>'
-        + esc(gdRedirect()) + '</code></span></span></div>'
-        + '<div class="mrow"><span class="mn">وواجهةُ درايف مفعَّلة'
-        + '<span class="ms">أكثرُ ما يمنع الرفع أنّ <b>Drive API</b> غير '
-        + 'مفعَّلٍ في المشروع. وتفصيلُ ما يقوله الخادم في '
-        + '<b>مراقب الأخطاء</b> — قسمُ «التطبيق».</span></span></div>'
+        + (_gFail
+            ? ('<div class="mrow"><span class="mn">إن تعذّر الدخول بجوجل: سطران في مشروعك'
+               + '<span class="ms">يجب أن يكونا في بيانات العميل عندك — حرفاً بحرف:'
+               + '</span>'
+               + '<span class="ms"><b>Authorized JavaScript origins</b><br><code>'
+               + esc(location.origin) + '</code><br>'
+               + '<b>Authorized redirect URIs</b><br><code>'
+               + esc(gdRedirect()) + '</code></span></span></div>'
+               + '<div class="mrow"><span class="mn">وواجهةُ درايف مفعَّلة'
+               + '<span class="ms">أكثرُ ما يمنع الرفع أنّ <b>Drive API</b> غير '
+               + 'مفعَّلٍ في المشروع. وتفصيلُ ما يقوله الخادم في '
+               + '<b>مراقب الأخطاء</b> — في هذه المجموعة نفسها.</span></span></div>')
+            : "")
         + '</div>';
     }
-
-    if(cloudAllowed() && (!supaReady() || !gdReady())){
-      h += '<div class="sec"><h2>إعدادٌ للمطوّر</h2></div><div class="card">'
-        + '<div class="mrow off"><span class="mn">مفتاح المزامنة'
-        + '<span class="ms">المزامنة بين الأجهزة تحتاج مفتاحاً يُسجَّل مرّةً '
-        + 'واحدة عند مزوّدها — وهذا عملُ من يوزّع النسخة لا من يستعملها.'
-        + '</span></span><span class="cmodes">'
-        + (!gdReady() ? '<button class="mini" data-conf="drive">درايف</button>' : "")
-        + (!supaReady() ? '<button class="mini" data-conf="account">حساب</button>' : "")
-        + '</span></div></div>';
-    }
-
-    h += '<div class="sec"><h2>العملة والأرقام</h2>'
-      + '<span class="hint">' + esc(cur()) + ' · '
-      + (state.arDigits ? "أرقام عربية" : "أرقام إنجليزية") + '</span></div><div class="card">'
-      + '<div class="mrow"><span class="mn">وحدة العملة'
-      + '<span class="ms">' + (isSAR() ? 'رمز الريال السعودي الرسمي \u20C1 يظهر بجانب المبالغ. اكتب عملة أخرى لتغييره' : 'تظهر بجانب المبالغ. امسحها لتعود إلى رمز الريال \u20C1') + '</span></span>'
-      + '<input class="ni w" type="text" data-cur="1" value="' + esc(cur()) + '"></div>'
-      + '<div class="mrow"><span class="mn">شكل الأرقام'
-      + '<span class="ms">الخطّ أحادي المسافة يعرض الشكلين بعرضٍ واحد فلا يهتزّ الجدول</span></span>'
-      + '<span class="cmodes">'
-      + [["en","1,234"],["ar","١٬٢٣٤"]].map(function(x){
-          var on = (x[0] === "ar") === !!state.arDigits;
-          return '<button class="chip sm' + (on ? " on" : "")
-            + '" data-ardigits="' + x[0] + '">' + x[1] + '</button>';
-        }).join("") + '</span></div></div>';
-
-
-    h += '<div class="sec"><h2>التقويم والزكاة</h2>'
-      + '<span class="hint">' + (hijriOn() ? "الهجري ظاهر" : "ميلادي فقط") + '</span></div>'
-      + '<div class="card">'
-      + '<div class="mrow"><span class="mn">التقويم الهجري'
-      + '<span class="ms">' + (hijriOf(null)
-          ? "يُعرض بجانب الميلادي · اليوم " + esc(hijriOf(null))
-          : "متصفّحك لا يحمل تقويم أم القرى") + '</span></span>'
-      + (hijriOf(null)
-          ? '<button class="mini' + (hijriOn() ? " on" : "") + '" data-hijri="1">'
-            + (hijriOn() ? "ظاهر" : "أظهِره") + '</button>'
-          : '<span class="pill">غير متاح</span>') + '</div>'
-      + '<div class="mrow"><span class="mn">زكاة المال'
-      + '<span class="ms">حساب تقديريّ من نقدك ومدّخرك ومحافظك</span></span>'
-      + '<button class="mini' + (zakatOn() ? " on" : "") + '" data-zakat="1">'
-      + (zakatOn() ? "مفعّلة" : "فعّلها") + '</button></div></div>';
-    h += zakatCard();
-
-    h += '<div class="sec"><h2>المظهر والفتح</h2>'
-      + '<span class="hint">الشاشةُ التي يبدأ بها والخطُّ والألوان</span></div><div class="card">'
-      + '<div class="mrow"><span class="mn">السمة'
-      + '<span class="ms">«يتبع النظام» يتغيّر مع إعداد جهازك</span></span>'
-      + '<span class="cmodes">'
-      + [["auto","يتبع النظام"],["light","فاتحة"],["dark","داكنة"]].map(function(x){
-          return '<button class="chip sm' + (theme() === x[0] ? " on" : "")
-            + '" data-theme="' + x[0] + '">' + x[1] + '</button>';
-        }).join("") + '</span></div>'
-      + '<div class="mrow"><span class="mn">يفتح على'
-      + '<span class="ms">«آخر ما زرت» يعيدك حيث تركت</span></span>'
-      + '<select class="sel" data-starttab="1" style="width:auto;min-width:150px">'
-      + [["last","آخر ما زرت"]].concat(TABS_ALL.filter(function(t){ return tabShown(t[0]); }))
-          .map(function(t){
-            return '<option value="' + t[0] + '"'
-              + ((state.startTab || "last") === t[0] ? " selected" : "") + '>' + esc(t[1]) + '</option>';
-          }).join("") + '</select></div>'
-      + '<div class="mrow"><span class="mn">الشهر عند الفتح'
-      + '<span class="ms">«آخر شهر فيه حركة» لمن يفتح ليكمل تسجيلاً لا ليرى اليوم</span></span>'
-      + '<span class="cmodes">'
-      + [["now","شهر اليوم"],["last","آخر شهر فيه حركة"]].map(function(x){
-          return '<button class="chip sm' + ((state.startMonth || "now") === x[0] ? " on" : "")
-            + '" data-startmonth="' + x[0] + '">' + x[1] + '</button>';
-        }).join("") + '</span></div></div>';
-
-    h += '<div class="sec"><h2>التبويبات</h2>'
-      + '<span class="hint">' + (hiddenTabs().length ? hiddenTabs().length + " مخفيّاً" : "كلها ظاهرة")
-      + '</span></div><div class="card">'
-      + '<div class="mrow"><span class="mn">ما تريد رؤيته في الشريط'
-      + '<span class="ms">اللوحة والإعدادات لا تُخفيان — بهما تعود</span></span>'
-      + '<span class="cmodes">'
-      + TABS_ALL.filter(function(t){ return t[0] !== "dash"; }).map(function(t){
-          return '<button class="chip sm' + (tabShown(t[0]) ? " on" : "")
-            + '" data-tabshow="' + t[0] + '">' + esc(t[1]) + '</button>';
-        }).join("") + '</span></div></div>';
-
-    h += '<div class="sec"><h2>التنبيه والتسجيل</h2>'
-      + '<span class="hint">متى ينبّهك التطبيق وأيَّ يومٍ يسجّل الثابت</span></div><div class="card">'
-      + '<div class="mrow"><span class="mn">«اقتربت» عند'
-      + '<span class="ms">تحذير البند قبل تجاوزه — بالنسبة من خطته</span></span>'
-      + '<input class="ni s" type="text" inputmode="numeric" data-nearpct="1" value="'
-      + nearPct() + '"></div>'
-      + '<div class="mrow"><span class="mn">التسجيل التلقائي يوم'
-      + '<span class="ms">الثابت والأقساط تُسجَّل في هذا اليوم من كل شهر</span></span>'
-      + '<input class="ni s" type="text" inputmode="numeric" data-autoday="1" value="'
-      + autoDay() + '"></div></div>';
-
-    var MSV = monthStart(), MOVES = MSV === 1 ? [] : [];
-    h += '<div class="sec"><h2>الشهر المالي</h2>'
-      + '<span class="hint">' + (MSV === 1 ? "يطابق الميلادي" : "يبدأ يوم " + MSV) + '</span></div>'
-      + '<div class="card">'
-      + '<div class="mrow"><span class="mn">يبدأ شهري يوم'
-      + '<span class="ms">من يُقبض راتبه يوم ٢٧ يعيش شهراً مالياً آخر: مصروف يوم ٢٨ '
-      + 'يقع في شهرٍ لم يُقبض بعد. والفترة تُنسب إلى الشهر الذي يقع فيه أكثرها.</span></span>'
-      + '<input class="ni s" type="text" inputmode="numeric" data-mstart="1" value="' + MSV + '"></div>'
-      + '</div>';
-
-    h += '<div class="sec"><h2>الترحيل بين الشهور</h2>'
-      + '<span class="hint">ما تبقّى في بندٍ أو تجاوزتَه: أينتقل إلى الشهر التالي أم يُصفَّر؟</span></div><div class="card">'
-      + '<div class="mrow"><span class="mn">ما الذي ينتقل'
-      + '<span class="ms">رصيد البند = خطته ناقص ما صُرف. وما يتبقّى منه — أو يزيد '
-      + 'عليه — إلى أين يذهب؟</span></span>'
-      + '<span class="cmodes">' + '<button class="chip sm' + (carryMode() === "all" ? " on" : "") + '" data-carrymode="all" title="الفائض والعجز كلاهما ينتقل">الكل</button>' + '<button class="chip sm' + (carryMode() === "neg" ? " on" : "") + '" data-carrymode="neg" title="التجاوز يلاحقك والفائض لا يغريك">السالب وحده</button>' + '<button class="chip sm' + (carryMode() === "none" ? " on" : "") + '" data-carrymode="none" title="كل شهر يبدأ نظيفاً من خطته">لا شيء</button>' + '</span></div>'
-
-      + '<div class="mrow"><span class="mn">خطةٌ واحدة لكل الشهور'
-      + '<span class="ms">حين تُطفأ يستطيع كل شهرٍ أن يخالف الخطة العامّة '
-      + 'بدخلٍ وخطةٍ خاصّين به.</span></span>'
-      + '<button class="mini' + (onePlan() ? " on" : "") + '" data-oneplan="1">'
-      + (onePlan() ? "مفعّلة" : "مطفأة") + '</button></div>'
-      + (function(){
-          var OW = ownMonths();
-          if(!OW.length)
-            return '<div class="mrow"><span class="mn">شهورٌ تخالف العامّ'
-              + '<span class="ms">لا شهر يخالف — كلّها تقرأ الإعداد العامّ.'
-              + '</span></span><span class="pill">الكلّ على العامّ</span></div>';
-          return '<div class="mrow"><span class="mn">شهورٌ تخالف العامّ'
-            + '<span class="ms"><b>' + arN(OW.length, "شهر") + '</b> لها دخلٌ أو خطةٌ خاصّة. '
-            + 'توحيدها يجعلها تقرأ العامّ — ولا يمسّ حركات مصروفها.</span></span>'
-            + '<button class="mini" data-unify="1">وحِّدها</button></div>';
-        })()
-      + '</div>';
-    var HN = hiddenNotes(null);
-    h += '<div class="sec"><h2>الشروح</h2>'
-      + '<span class="hint">' + (HN ? HN + " مخفيّاً" : "لا شرح مخفيّ") + '</span></div>'
-      + '<div class="card"><div class="mrow"><span class="mn">شروح أغلقتَها'
-      + '<span class="ms">الشرح يُقرأ مرة ثم تُغلقه بعلامة ✕. ولا يعود إلا إن تغيّر '
-      + 'نصّه أو أعدتَه من هنا.</span></span>'
-      + (HN ? '<button class="mini" data-unseen="all">أعِدها كلها</button>'
-            : '<span class="pill">لم تُغلق شيئاً بعد</span>')
-      + '</div></div>';
-    h += rulesCard();
-    h += '<div class="sec nxwide"><h2>بنود المصروف</h2>'
-      + '<span class="hint">' + state.cats.length + ' بند</span>'
-      + '<button class="mini" data-classify="1" style="margin-inline-start:auto">'
-      + '◧ صنّف بنودك</button></div><div class="card">';
-    h += state.cats.map(function(c, i){
-      var t = typeOf(c);
-      return '<div class="mrow rowb"' + (c.hidden ? ' data-hid="1"' : "") + '>'
-        + '<span><span class="mn">' + esc(c.e + " " + c.n) + '</span>'
-        + '<span class="ms">' + (t === "var" ? "متغيّر" : typeInfo(t).n) + ' · ' + clsInfo(clsOf(c)).n
-        + ' · ' + (c.subs || []).length + ' فرعي · مخطط ' + fmt(catPlan(c))
-        + (c.hidden ? " · مخفي" : "") + '</span></span>'
-        + '<button class="mini" data-editcat="' + c.k + '">تعديل</button></div>';
-    }).join("");
-    h += '<div style="padding:12px 15px"><button class="addbtn" data-addcat="1">+ بند مصروف جديد</button></div>'
-      + mrow("تسجيلُ الثابت أوّل الشهر",
-             fixViaSms() ? "موقوف — رسائلُ البنك تسجّله حين يُخصم" + (state.fixAuto ? "" : " (لأنّك ربطت رسائلك)")
-                         : "يُسجَّل بنفسه أوّل الشهر" + (state.fixAuto ? "" : " (لا رسائل بنكٍ مربوطة)"),
-             '<span class="cmodes"><button class="mini' + (fixViaSms() ? "" : " on") + '" data-fixauto="on">يسجّله</button>'
-             + '<button class="mini' + (fixViaSms() ? " on" : "") + '" data-fixauto="off">من الرسائل</button></span>')
-      + '</div>';
-
-    h += '<div class="sec"><h2>الأهداف</h2><span class="hint">' + state.goals.length + ' هدف</span></div><div class="card">';
-    h += state.goals.map(function(g){
-      return mrow(g.e + " " + g.n,
-        fmt(goalSaved(g)) + (goalTarget(g) ? " من " + fmt(goalTarget(g)) : " · بلا نهاية")
-          + (g.arch ? " · منتهٍ" : " · نشط"),
-        '<button class="mini" data-editgoal="' + g.id + '">تعديل</button>');
-    }).join("");
-    h += '<div style="padding:12px 15px"><button class="addbtn" data-addgoal="1">+ هدف جديد</button></div></div>';
-
-    h += '<div class="sec"><h2>محافظ الاستثمار</h2><span class="hint">'
-      + arNum2(state.invest.length) + '</span></div><div class="card">';
-    h += state.invest.map(function(v){
-      return mrow(v.n, (v.kind === "auto" ? "آلي" : "ذاتي") + " · قيمتها " + fmt(invVal(v)),
-        '<button class="mini" data-editinv="' + v.id + '">تعديل</button>');
-    }).join("");
-    h += '<div style="padding:12px 15px"><button class="addbtn" data-addinv="1">+ محفظة استثمار</button></div></div>';
-
-    var sal = salaryAcct();
-    var ICS = invCat();
-    if(ICS){
-      h += '<div class="sec"><h2>سقف الاستثمار الشهري</h2>'
-        + '<span class="hint">من بند «استثمار» في الخطة</span></div><div class="card">'
-        + '<div class="mrow"><span class="mn">أعلى ما تسمح لنفسك باستثماره شهرياً'
-        + '<span class="ms">مجموع محافظك لا يتجاوزه · الموزَّع الآن '
-        + fmt(invMonthly()) + '</span></span>'
-        + '<input class="ni s" type="text" inputmode="decimal" data-plan="' + INVK + '" value="'
-        + rawP(ICS, ui.month, INVK) + '"></div></div>';
-    }
-    h += '<div class="sec"><h2>الحسابات</h2><span class="hint">' + arN(accts().length, "حساب") + '</span></div><div class="card">';
-    h += mrow("حساب الراتب", sal ? sal.bank + " · " + sal.n : "لم يُحدَّد بعد",
-              '<button class="mini" data-setsal="1">غيّر</button>');
-    h += mrow("تتبّع مصدر الدفع",
-              trackSrc() ? "كل مصروف يُخصم من حسابه" : "معطَّل — المصروف لا يمسّ الأرصدة",
-              '<button class="mini' + (trackSrc() ? " on" : "") + '" data-tracksrc="1">'
-              + (trackSrc() ? "مفعَّل" : "معطَّل") + '</button>');
-    h += accts().map(function(a){
-      return mrow(a.bank + " · " + a.n, acctPurpose(a).t + " · " + fmt(a.bal),
-        '<button class="mini" data-editacct="' + a.id + '">تعديل</button>');
-    }).join("");
-    h += '<div style="padding:12px 15px"><button class="addbtn" data-addacct="1">+ حساب جديد</button></div></div>';
-
-    var mm = month(ui.month);
-    var nItems = 0; for(var kk in state.months) nItems += state.months[kk].items.length;
-    var _mg = migFind().length, _mu = migUndoList().length;
-    if(_mg || _mu){
-      h += '<div class="sec"><h2>الترقية من نسخةٍ أقدم</h2>'
-        + '<span class="hint">ما بنيتَه بأدواتٍ أقدم — يُنقل إلى مكانه أو '
-        + 'يُردّ كما كان</span></div><div class="card">'
-        + (_mg ? mrow("ما يمكن نقلُه",
-                      _mg + " شيئاً يشبه هدفاً أو محفظة",
-                      '<button class="mini" data-migshow="1">اعرضها</button>') : "")
-        + (_mu ? mrow("ما انتقل من مكانه",
-                      _mu + " — تردّه بمالِه وقسطِه كما كان",
-                      '<button class="mini" data-migback="1">أرِني</button>') : "")
-        + '</div>';
-      if(ui.migBack) h += migUndoHTML();
-    }
-
-    h += '<div class="sec"><h2>النسخة الاحتياطية</h2></div><div class="card">'
-      + mrow("بياناتك", arN(Object.keys(state.months).length, "شهر") + " · " + arN(nItems, "عملية") + " · " + arN(accts().length, "حساب") + "",
-             '<button class="mini" data-backup="1">انسخها</button>'
-             + '<button class="mini" data-restore="1">استعادة</button>')
-      + '</div>';
-
-    h += '<div class="sec"><h2>لو ضاعت بياناتك</h2>'
-      + '<span class="hint">' + (syncOn() ? "لك نسخةٌ خارج الجهاز" : "لا نسخة خارج الجهاز")
-      + '</span></div><div class="card">'
-      + '<div class="mrow"><span class="mn">أين هي الآن'
-      + '<span class="ms">في متصفّح هذا الجهاز. ويضيع ما فيه إن مُسحت بيانات '
-      + 'المتصفّح، أو فُقد الجهاز، أو أُلغي تثبيت التطبيق مع بياناته.'
-      + '</span></span></div>'
-
-      + '<div class="mrow' + (syncOn() ? '' : ' off') + '"><span class="mn">'
-      + (syncOn() ? '١ · نسختك في ' + esc(storageName(storageMode()))
-                  : '١ · لا مزامنة — وهي أوثق حماية')
-      + '<span class="ms">'
-      + (syncOn()
-          ? 'تُرفع بعد كل تعديل. ولو فقدتَ هذا الجهاز، افتح التطبيق في جهازٍ '
-            + 'آخر وادخل بالحساب نفسه — تنزل بياناتك وتندمج.'
-          : 'الجهاز وحده يحمل بياناتك. وربطُ درايف يجعل نسخةً منها تتبعك — '
-            + 'من الأعلى في «أين تُحفظ بياناتك».')
-      + '</span></span></div>'
-
-      + '<div class="mrow"><span class="mn">٢ · ملفّ النسخة الاحتياطية'
-      + '<span class="ms">'
-      + (lastSave ? '' : '')
-      + 'خذ ملفّاً الآن واحفظه خارج الجهاز (بريدك · درايف · مفتاح). '
-      + 'ولاستعادته: «استعادة» في قسم النسخة الاحتياطية — يُفحص الملفّ '
-      + 'ويُعرض ما فيه قبل أن يحلّ محلّ شيء.</span></span>'
-      + '<span class="cmodes"><button class="mini on" data-backup="1">خذ نسخة</button>'
-      + '<button class="mini" data-restore="1">استعد</button></span></div>'
-
-      + (snapInfo()
-          ? ('<div class="mrow"><span class="mn">٣ · وإن أخطأ تحديث'
-             + '<span class="ms">عندك لقطةٌ حُفظت قبل آخر تحديثٍ غيّر بنية '
-             + 'بياناتك، من الإصدار <b>'
-             + esc(String((snapInfo() || {}).ver || "")) + '</b>. فلو أخطأ '
-             + 'التحديث رجعتَ إليها بضغطة.</span></span>'
-             + '<span class="cmodes">'
-             + '<button class="mini" data-snapdl="1">نزّلها</button>'
-             + '<button class="mini" data-snapback="1">ارجع إليها</button>'
-             + '<button class="mini" data-snapdrop="1">احذفها</button></span></div>')
-          : ('<div class="mrow off"><span class="mn">٣ · وإن أخطأ تحديث'
-             + '<span class="ms">يحفظ التطبيق لقطةً قبل أيّ تحديثٍ يغيّر بنية '
-             + 'البيانات، فترجع إليها بضغطة. ولا لقطة عندك الآن — لم يصلك '
-             + 'تحديثٌ من هذا النوع بعد.</span></span>'
-             + '<span class="pill">لا حاجة بعد</span></div>'))
-      + '</div>';
-
-    h += '<div class="sec"><h2>منطقة الخطر</h2></div><div class="card">'
-      + mrow("تصفير كل البيانات", "يمسح كل شيء ويبدأ من جديد",
-             '<button class="mini bad" data-wipe="1">تصفير</button>')
-      + '</div>';
 
     h += '<div class="hintnote" data-note="na222513" style="margin-top:14px">كل تعديل هنا يُحفظ تلقائياً. '
       + 'وللرجوع، اضغط أي تبويب من الشريط.</div>';
@@ -14927,26 +14830,20 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     return wide ? true : (narrow ? false : null);
   }
   var SET_FAM = [
-    { n: "بياناتك", of: ["أين تُحفظ بياناتك", "اختر أين تُحفظ",
-                        "إن تعذّر الدخول بجوجل", "النسخة الاحتياطية",
-                        "لو ضاعت بياناتك", "منطقة الخطر"] },
-    { n: "خطتك", of: ["الدخل الافتراضي", "بنود المصروف",
-                      "الأهداف والاستثمار", "الحسابات", "قواعدك النسبية"] },
+    { n: "بياناتك", of: ["الحفظ والمزامنة", "النسخة الاحتياطية",
+                        "الترقية من نسخةٍ أقدم", "منطقة الخطر"] },
+    { n: "خطتك", of: ["الدخل", "بنود المصروف", "الحسابات"] },
     { n: "شهرك", of: ["شهرك"] },
-    { n: "العرض", of: ["العرض والتقويم"] },
-    { n: "التطبيق", of: ["دليل التطبيق", "عن التطبيق", "مراقب الأخطاء",
+    { n: "التسجيل التلقائي", of: ["رسائل البنك", "المصاريف الثابتة"] },
+    { n: "العرض", of: ["العرض"] },
+    { n: "المساعدة", of: ["عن التطبيق", "دليل التطبيق", "معالج البدء (أوّل مرّة)"] },
+    { n: "للمطوّر", of: ["مراقب الأخطاء",
                         "أدوات التجربة",
-                        "إعدادٌ للمطوّر"] }
+                        "إعداد درايف والحساب"] }
   ];
   var SET_GRP = [
-    { n: "العرض والتقويم", of: ["العملة والأرقام", "التقويم والزكاة",
-                               "المظهر والفتح", "التبويبات",
-                               "التنبيه والتسجيل", "الشروح"] },
-    { n: "شهرك", of: ["الشهر المالي", "الترحيل بين الشهور"] },
-    { n: "الأهداف والاستثمار", of: ["الأهداف", "جهات الاستثمار", "محافظ الاستثمار",
-                                   "سقف الاستثمار الشهري"] },
-    { n: "عن التطبيق", of: ["عن التطبيق", "تثبيت التطبيق", "القناة",
-                           "معالج البدء"] }
+    { n: "العرض", of: ["العملة والأرقام", "المظهر والفتح", "التبويبات",
+                      "التنبيهات والشروح"] }
   ];
   function grpOf(name){
     for(var i = 0; i < SET_GRP.length; i++)
@@ -14982,16 +14879,22 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     box.setAttribute("role", "navigation");
     box.setAttribute("aria-label", "مجموعات الإعدادات");
     wrap.appendChild(box);
-    var fams = [], last = -1;
+    var fams = [], last = -1, DEVF = SET_FAM.length - 1;
     units.forEach(function(u){
       if(u.f !== last){
         last = u.f;
         var nm = SET_FAM[u.f] ? SET_FAM[u.f].n : "أخرى";
-        var hd = document.createElement("div");
+        var hd = document.createElement(u.f === DEVF ? "button" : "div");
         hd.className = "setfam"; hd.id = "sjf" + u.f; hd.textContent = nm;
+        if(u.f === DEVF){
+          hd.className = "setfam snvdev"; hd.setAttribute("data-setdev", "1");
+          hd.setAttribute("aria-expanded", ui.setDev ? "true" : "false");
+          hd.textContent = nm + (ui.setDev ? " ▴" : " ▾");
+        }
         wrap.appendChild(hd);
-        fams.push({ f: u.f, n: nm });
+        if(u.f !== DEVF) fams.push({ f: u.f, n: nm });
       }
+      if(u.f === DEVF && !ui.setDev) return;
       u.els.forEach(function(el){ wrap.appendChild(el); });
     });
     tail.forEach(function(el){ wrap.appendChild(el); });
@@ -15057,11 +14960,17 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
                                  bad: /خطر/.test(g.name) });
     });
     var html = "";
+    var DEVF = SET_FAM.length - 1;          /* «للمطوّر» آخرُ العائلات */
     bins.forEach(function(list, f){
       if(!list.length) return;
       var fam = SET_FAM[f] ? SET_FAM[f].n : "أخرى";
-      html += '<div class="snvfam">' + esc(fam) + '</div>'
-        + list.map(function(x){
+      if(f === DEVF){
+        var open = ui.setDev || list.some(function(x){ return x.i === pick; });
+        html += '<button class="snvfam snvdev" data-setdev="1" aria-expanded="'
+          + (open ? "true" : "false") + '">' + esc(fam) + (open ? " ▴" : " ▾") + '</button>';
+        if(!open) return;
+      } else html += '<div class="snvfam">' + esc(fam) + '</div>';
+      html += list.map(function(x){
             return '<button class="snv' + (x.i === pick ? " on" : "") + (x.bad ? " bad" : "")
               + '" data-setsec="' + x.i + '">' + esc(x.name)
               + (x.ht ? '<s>' + esc(x.ht) + '</s>' : "") + '</button>';
@@ -17657,6 +17566,16 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
           '<button class="mini" data-authgoogle="1">ادخل بحساب Google</button>') });
     });
     on("[data-authgoogle]", function(){ authGoogle(); });
+    on("[data-setdev]", function(){ ui.setDev = !ui.setDev; render(); });
+    on("[data-allout]", function(){
+      confirmDlg("اخرج",
+        "تخرج من درايف ومن حسابك معاً. بياناتك تبقى في هذا الجهاز، وتبقى نسختها في درايفك وحسابك — تعود إليها متى دخلت.",
+        "اخرج", function(){
+          try{ if(gdOn() || gdStale()) gdOut(); }catch(e){}
+          try{ if(signedIn()) authOut(); }catch(e){}
+          toast("خرجت"); render();
+        });
+    });
     on("[data-authout]", function(){
       confirmDlg("اخرج من حسابك",
         "بياناتك تبقى في هذا الجهاز، وتبقى نسختها في حسابك. تعود إليها متى دخلت.",
@@ -17926,7 +17845,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+77";
+  var APP_VERSION = "0.2-beta+78";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
@@ -19526,37 +19445,6 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     return { base: Z.base, nisab: nis, reached: nis > 0 && Z.base >= nis,
              owed: Math.round(owed), cash: Z.cash };
   }
-  function zakatCard(){
-    if(!zakatOn()) return "";
-    var Z = zakatDue();
-    var h = '<div class="sec"><h2>زكاة المال</h2>'
-      + '<span class="hint">' + (Z.nisab > 0 ? (Z.reached ? "بلغ النصاب" : "دون النصاب")
-                                             : "اكتب النصاب") + '</span></div><div class="card">';
-    h += '<div class="frow"><span class="fd" style="background:var(--ok-2)"></span>'
-      + '<span class="fn"><b>وعاء الزكاة</b>'
-      + '<s>النقد والمدَّخر والمحافظ من حساباتك</s></span>'
-      + '<span class="fv">' + fmt(Z.base) + '</span></div>';
-    h += '<div class="frow"><span class="fd" style="background:var(--ink-3)"></span>'
-      + '<span class="fn"><b>النصاب</b>'
-      + '<s>قيمة ٥٩٥ غراماً من الفضة — تتغيّر بسعرها، فاكتبها أنت</s></span>'
-      + '<span class="fv"><input class="ni s" type="text" inputmode="decimal" '
-      + 'data-nisab="1" value="' + (num(state.nisab) || "") + '" placeholder="0"></span></div>';
-    if(Z.nisab > 0){
-      h += '<div class="frow"><span class="fd" style="background:'
-        + (Z.reached ? "var(--gold)" : "var(--line-2)") + '"></span>'
-        + '<span class="fn"><b>' + (Z.reached ? "المستحقّ تقديراً" : "لم يبلغ النصاب") + '</b>'
-        + '<s>' + (Z.reached ? "٢٫٥٪ من الوعاء إن حال عليه الحول"
-                             : "ينقص " + fmt(Z.nisab - Z.base) + " ليبلغه") + '</s></span>'
-        + '<span class="fv">' + (Z.reached ? fmt(Z.owed) : "—") + '</span></div>';
-    }
-    h += '</div>';
-    h += '<div class="hintnote">هذا <b>تقدير حسابيّ لا فتوى</b>. الوعاء هنا نقدك ومدّخرك '
-      + 'ومحافظك؛ ولم تُطرح منه أقساطك المؤجَّلة لأن الحول لم يحل عليها، ولم تُحسب فيه '
-      + 'عروض التجارة ولا الذهب خارج التطبيق. والحول يبدأ من يوم بلوغك النصاب — '
-      + 'وهو تاريخٌ تعرفه أنت.</div>';
-    return h;
-  }
-
   var TABS_ALL = [["dash","اليوم"],["rep","التقارير"],["year","السنة"],["plan","الخطة"],
                   ["env","الأرصدة"],["spend","المصروف"],["accts","الحسابات"],["inv","الاستثمار"]];
   function theme(){
