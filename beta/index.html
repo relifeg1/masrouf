@@ -2965,6 +2965,37 @@ select.nx-in{flex:none;font-size:14px}
 .nx-seg2 button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
 .nxana-bar .chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
 .nxana-rh{flex-basis:100%;text-align:start}
+
+/* ui2: صفوف السجل بلا صناديق «كان/صار» */
+.lgmv{gap:5px;font-size:13px;color:var(--ink-3)}
+.lgmv>i{font-style:normal;opacity:.6}
+.lgn{flex-direction:row;min-width:0;gap:4px;background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;align-items:baseline}
+.lgn s{text-decoration:none;font-size:12px;color:var(--ink-3)}
+.lgn b{font-size:13px;font-weight:600;color:var(--ink-2);font-family:"Readex Pro",sans-serif}
+.lgn.to b{color:var(--ink)}
+.lgr .del{border:0;background:none;color:var(--ink-3);width:28px;height:28px;border-radius:8px}
+.lgr .del:hover{background:var(--warn-soft);color:var(--warn)}
+
+/* ui2: عناوين الأقسام القديمة صارت رؤوس بطاقات */
+.card.nxsc{padding:0;overflow:hidden}
+.card.nxsc>.nx-ch{padding:14px 16px 8px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card.nxsc>.nx-ch h2{font-size:16px;margin:0}
+.card.nxsc>.nx-ch .hint{font-size:13px;color:var(--ink-3)}
+.nxsh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.nxsh h2{font-size:16px;margin:0}
+.nxpt .ptrack{width:140px;max-width:140px}
+.nxpt .chev{font-size:11px;color:var(--ink-3)}
+.nxpt .carrybtn{border:0;border-radius:99px;padding:1px 9px;font-size:12px;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.nxpt .carrybtn.neg{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.card.nxsc>.nx-ch{grid-column:1/-1}
+.v-env .card.nxsc{padding:0 0 12px}
+
+/* ui2: بطاقات الأرقام كالنموذج */
+.kpi.nxk{background:var(--card);border:0;border-radius:14px;box-shadow:0 0 0 1px var(--line),var(--shadow);padding:14px 16px;display:grid;gap:4px}
+.kpi.nxk .kl{color:var(--ink-3);font-size:13px;display:block}
+.kpi.nxk .kv{font:700 26px/1.1 "Readex Pro",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi.nxk .kd{font-size:12.5px;color:var(--ink-3)}
+.kpis{gap:14px}
 </style>
 
 <div id="root"></div>
@@ -6194,6 +6225,8 @@ select.nx-in{flex:none;font-size:14px}
     clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("on"); }, 1800);
   }
   function save(){
+    if(_icoLive){ var _L = _icoLive; icoRestore(_L); _icoLive = null;
+      try{ return save(); } finally { _icoLive = icoSwap(); } }
     localSave(); dirty = true;
     cloudQueue();
     try{ sessionStorage.setItem("kh_tab", ui.tab); sessionStorage.setItem("kh_month", ui.month); }catch(e){}
@@ -8531,9 +8564,7 @@ select.nx-in{flex:none;font-size:14px}
       + (waiting ? '<span class="nvdot"></span>' : "") + '</button>';
   }
   function kpi(icon, tone, lab, val, delta, note){
-    return '<div class="kpi"><div class="kl">'
-      + '<span class="ki" style="background:var(--' + tone + '-soft);color:var(--' + tone + ')">'
-      + icon + '</span>' + esc(lab) + '</div>'
+    return '<div class="kpi nxk"><div class="kl">' + esc(lab) + '</div>'
       + '<div class="kv">' + val + '</div>'
       + '<div class="kd">' + (delta || "") + (note ? (delta ? " · " : "") + note : "") + '</div></div>';
   }
@@ -14458,11 +14489,33 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
   }
 
   var _scTab = null;
+  var _icoLive = null;
+  function icoLetter(){ return state.icoMode !== "emoji"; }
+  function icoSwap(){
+    var out = [];
+    if(!icoLetter()) return out;
+    var put = function(x){
+      if(!x || x.img || !x.e) return;
+      var nm = String(x.n || "").replace(/^\s+/, "");
+      out.push([x, x.e]); x.e = nm ? nm.charAt(0) : "•";
+    };
+    try{
+      (state.cats || []).forEach(function(c){ put(c); (c.subs || []).forEach(put); });
+      (state.goals || []).forEach(put);
+      (state.invest || []).forEach(put);
+      (state.wish || []).forEach(function(w){ if(w && !w.img && w.e){ out.push([w, w.e]); w.e = "\u200c"; } });
+    }catch(e){}
+    _icoLive = out;
+    return out;
+  }
+  function icoRestore(L){ (L || []).forEach(function(p){ p[0].e = p[1]; }); if(L === _icoLive) _icoLive = null; }
   function render(){
     var _rt0 = Date.now();
     var sameTab = (_scTab === ui.tab);
     var keepY = sameTab
       ? (window.pageYOffset || document.documentElement.scrollTop || 0) : 0;
+    var _ico = icoSwap();
+    try{
     var body = ui.tab === "set" ? viewSet()
              : ui.tab === "year" ? viewYear()
              : ui.tab === "env" ? viewEnv()
@@ -14479,10 +14532,11 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     document.getElementById("root").innerHTML =
       '<div class="wrap v-' + (ui.tab || "dash") + '">'
       + topbar() + subTabs() + /* DEV:INLINE */ devBarHTML() + saveBar() + updateBar()
-      + guideCard() + body
+      + guideCard() + (ui.tab === "set" ? body : secCard(body))
       + '<footer>' + (saveBlocked ? 'الحفظ متعذّر — اقرأ التنبيه أعلاه' : saveProof())
       + ' <span class="vtag">مصروف ' + esc(verLabel()) + '</span></footer></div>'
       + navbar() + (dlg ? "" : drawerHTML()) + dlgHTML();
+    } finally { icoRestore(_icoLive || _ico); }
       applyNotes();
       if(state.arDigits) try{
         var tw = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT, null), tn;
@@ -17529,7 +17583,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.2-beta+67";
+  var APP_VERSION = "0.2-beta+68";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
