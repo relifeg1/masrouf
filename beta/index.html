@@ -9417,12 +9417,34 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       } });
   }
   function smsBox(){ return String(state.smsBox || ""); }
+  var SMS_BOX_BASE = "https://masrouf.muzanlab.com/in";
+  function smsBoxKey(){
+    var b = new Uint8Array(24), h = "";
+    try{ (window.crypto || window.msCrypto).getRandomValues(b); }catch(e){ return ""; }
+    for(var i = 0; i < b.length; i++) h += ("0" + b[i].toString(16)).slice(-2);
+    return h;
+  }
+  function smsBoxNew(){
+    var k = smsBoxKey();
+    if(k.length !== 48){ toast("ما قدرت أولّد مفتاحاً على هذا المتصفّح"); return; }
+    state.smsBox = SMS_BOX_BASE + "?k=" + k;
+    save(); closeDlg();
+    smsPull(true);
+    smsBoxDlg();
+  }
   function smsBoxDlg(){
+    var has = !!smsBox();
     ask({ title: "التسجيل التلقائي",
-      msg: "الصق رابطَ صندوق الرسائل كما هو، ومعه <b>?k=</b> والمفتاح. يسحب مصروف منه رسائلَ البنك كلّما فتحته، ويسجّل ما يعرف بندَه.",
+      msg: (has
+        ? "صندوقك مربوط. هذا رابطه: انسخه والصقه في اختصار <b>مصروف-صندوق</b> وقت ما تضيفه. "
+          + "مصروف يسحب منه رسائل البنك كلّما فتحته، ويسجّل ما يعرف بندَه. الرابط سرّي: لا تشاركه."
+        : "اضغط <b>أنشئ صندوقي</b> فيتولّد لك صندوقٌ خاصّ برابطٍ ما يعرفه غيرك. "
+          + "أو الصق رابط صندوقٍ عندك (ينتهي بـ <b>?k=</b> والمفتاح)."),
       fields: [{ label: "رابط الصندوق", key: "u", value: smsBox(), ph: "https://…/in?k=…" }],
-      foot: (smsIosOn() ? '<button class="mini" data-smsios="1">اختصار الآيفون</button>' : "")
-        + (smsBox() ? '<button class="mini bad" data-smsboxoff="1">افصل الصندوق</button>' : ""),
+      foot: (has ? '<button class="mini on" data-smsboxcopy="1">انسخ الرابط</button>'
+                 : '<button class="mini on" data-smsboxnew="1">أنشئ صندوقي</button>')
+        + (smsIosOn() ? '<button class="mini" data-smsios="1">اختصار الآيفون</button>' : "")
+        + (has ? '<button class="mini bad" data-smsboxoff="1">افصل الصندوق</button>' : ""),
       ok: "احفظ",
       guard: function(v, by){
         var u = String(by.u || "").trim();
@@ -18187,7 +18209,7 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     if(ui.month === todayKey()) return todayDate();
     return mkFirst(ui.month);
   }
-  var APP_VERSION = "0.3-beta+82";
+  var APP_VERSION = "0.3-beta+83";
   function verLabel(){ return APP_VERSION; }
   function channel(){
     var m = /-([a-z]+)(?:\+[\w.]+)?$/.exec(APP_VERSION || "");
@@ -20063,6 +20085,8 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
       }
       if(t0.closest("[data-smsbox]")){ e.preventDefault(); smsBoxDlg(); return; }
       if(t0.closest("[data-smsios]")){ e.preventDefault(); smsIosDlg(); return; }
+      if(t0.closest("[data-smsboxnew]")){ e.preventDefault(); smsBoxNew(); return; }
+      if(t0.closest("[data-smsboxcopy]")){ e.preventDefault(); smsCopy(smsBox()); return; }
       if(t0.closest("[data-smsboxoff]")){ e.preventDefault(); state.smsBox = ""; save(); closeDlg(); toast("فُصل الصندوق"); return; }
       if(t0.closest("[data-smspend]")){ e.preventDefault(); smsReview((state.smsPend || []).join("\n\n"), true, "box"); return; }
       if(t0.closest("[data-smspaste]")){
