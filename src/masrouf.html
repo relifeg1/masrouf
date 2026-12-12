@@ -9499,24 +9499,26 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       icl: "https://www.icloud.com/shortcuts/3c895829b60b433a90e815d05a619fce",
       iclBeta: "https://www.icloud.com/shortcuts/6e158e71f15a4b43bcb81c069239a719", nBeta: "مصروف-رسالة-بيتا",
       d: "كلّ ما وصلتك رسالة شراء يفتح مصروف والعملية جاهزة تراجعها. الرابط داخل الاختصار، فما تكتب ولا ترسل أي رابط." }
-    /* مصروف-صندوق (يرسل بالخلفية) يُضاف هنا حين يجهز خادم الصندوق:
-    { f: "مصروف-صندوق.shortcut", n: "مصروف-صندوق", tag: "بالخلفية",
-      d: "يرسل الرسالة لصندوقك بصمت بدون ما يفتح شي، ومصروف يسجّلها أول ما تفتحه. يحتاج رابط الصندوق من «التسجيل التلقائي»، ويسألك عنه وقت الإضافة." } */
+    ,{ f: "مصروف-صندوق.shortcut", n: "مصروف-صندوق", tag: "بالخلفية",
+      /* بلا رابط iCloud بعد: يُنزَّل الملفّ الموقَّع من shortcuts/. الرابط واحد للقناتين (يُسأل عنه وقت الإضافة). */
+      d: "يرسل الرسالة لصندوقك بصمت بدون ما يفتح شي، ومصروف يسجّلها أول ما تفتحه. وقت ما تضيفه يسألك عن رابط صندوقك: خذه من «صندوق الرسائل» ثم «انسخ الرابط»." }
   ];
   /* الشرح الكامل تحت زرّ التحميل. الكلمات بالإنجليزي كما تظهر في الآيفون. */
   var IOS_GUIDE = [
     { h: "ثبّت الاختصار", s: [
-      "من الآيفون اضغط <b>أضف الاختصار</b> فوق، فينفتح تطبيق <b>Shortcuts</b> على صفحة الاختصار.",
+      "من الآيفون اضغط <b>أضف {اسم}</b> فوق، فينفتح تطبيق <b>Shortcuts</b> على صفحة الاختصار.",
       "اضغط <b>Add Shortcut</b>. صار الاختصار عندك في <b>Library</b>.",
-      "ما انفتح Shortcuts؟ اضغط <b>Get Shortcut</b> في الصفحة اللي انفتحت."
+      "ما انفتح Shortcuts؟ اضغط <b>Get Shortcut</b> في الصفحة اللي انفتحت.",
+      "تبيه يسجّل بدون ما ينفتح مصروف؟ اضغط <b>نزّل مصروف-صندوق</b>، وافتح الملف من التنزيلات، والصق رابط صندوقك لما يسألك. وفي الأتمتة اختر <b>مصروف-صندوق</b> بدل {اسم}."
     ]},
     { h: "خلّه يشتغل لحاله مع كل رسالة من البنك (iOS 27)", s: [
       "في تطبيق <b>Shortcuts</b> افتح <b>Library</b> ثم <b>Automation</b>، واضغط <b>+</b> فوق. إذا انفتحت شاشة <b>Describe a shortcut</b> اضغط <b>Edit</b>.",
       "اختر فئة <b>Automation</b> ثم <b>Message</b>.",
       "لا تختار شي في <b>Sender</b> (خلّه فاضي)، واضغط <b>Message contains</b> واكتب كلمة تجي في رسايل الشراء من كل بنوكك، مثل <b>شراء</b> أو <b>SAR</b>. كذا أتمتة وحدة تكفي لكل البنوك.",
       "اضغط السهم <b>›</b> جنب المحفّز: خلّ <b>Automation</b> شغّال، وطفّ <b>Confirm Before Run</b>. هذي اللي تخليه يشتغل بدون ما يسألك.",
-      "ابحث في الإجراءات عن <b>Run Shortcut</b> وأضفه تحت المحفّز، واضغط كلمة <b>Shortcut</b> فيه واختر <b>{اسم}</b>.",
-      "اضغط السهم الصغير على طرف الإجراء، وعند <b>Input</b> اختر <b>Shortcut Input</b> (نص الرسالة).",
+      "أضف إجراء <b>Text</b> تحت المحفّز، واضغط داخله واختر المتغيّر <b>Shortcut Input</b>. هذي ضرورية: الأتمتة تعطي «رسالة» والاختصار يبي «نص».",
+      "ابحث عن <b>Run Shortcut</b> وأضفه تحت Text، واضغط كلمة <b>Shortcut</b> فيه واختر <b>{اسم}</b>.",
+      "اضغط السهم الصغير على طرف الإجراء، وعند <b>Input</b> اختر <b>Text</b> (ناتج الإجراء اللي قبله).",
       "اضغط <b>Done</b>. بتلقى الأتمتة في Library ثم Automation وهي شغّالة.",
       "تبي بنوك معيّنة بس؟ بدل الكلمة اختر البنك في <b>Sender</b>، وسوّ أتمتة لكل بنك."
     ]},
@@ -9530,7 +9532,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     { h: "إذا ما اشتغل", s: [
       "صار يسألك قبل التشغيل؟ <b>Confirm Before Run</b> رجع شغّال، طفّه مرة ثانية.",
       "ما انفتح مصروف؟ تأكّد إن الكلمة اللي كتبتها في <b>Message contains</b> موجودة فعلاً في رسالة البنك، أو جرّب كلمة ثانية.",
-      "انفتح مصروف بس ما فيه رسالة؟ تأكّد إن الإدخال <b>Shortcut Input</b> مو فاضي.",
+      "انفتح مصروف بس ما فيه رسالة؟ ناقصك إجراء <b>Text</b> قبل Run Shortcut، أو Input فيه مو <b>Text</b>.",
       "وتقدر دايم تسجّل يدوي: انسخ الرسالة وافتح «من رسائل البنك» واضغط «الصق من الحافظة»."
     ]}
   ];
@@ -9538,7 +9540,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     return '<div class="iosg"><div class="flag ok"><b>باختصار:</b> أضف الاختصار، وسوّ أتمتة وحدة لكل البنوك. '
       + 'ما تحتاج ترسل أو تنسخ أي رابط، الرابط داخل الاختصار.</div>' + IOS_GUIDE.map(function(g, i){
       return '<h4>' + (i + 1) + '. ' + g.h + '</h4><ol>'
-        + g.s.map(function(x){ return '<li>' + x.replace("{اسم}", smsIosName()) + '</li>'; }).join("") + '</ol>';
+        + g.s.map(function(x){ return '<li>' + x.split("{اسم}").join(smsIosName()) + '</li>'; }).join("") + '</ol>';
     }).join("") + '</div>';
   }
   function smsIosDlg(){
@@ -9549,8 +9551,8 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
           var b = smsIosBeta(), u = (b ? x.iclBeta : x.icl) || "";
           return '<div class="iosc"><div class="iosh"><b>' + esc(b && x.nBeta ? x.nBeta : x.n) + '</b><span class="iost">' + esc(x.tag) + '</span></div>'
             + '<p>' + esc(x.d) + '</p>'
-            + (u ? '<a class="mini" href="' + esc(u) + '" target="_blank" rel="noopener">أضف الاختصار</a>'
-                 : '<a class="mini" href="shortcuts/' + encodeURIComponent(x.f) + '" download>نزّل الاختصار</a>') + '</div>';
+            + (u ? '<a class="mini" href="' + esc(u) + '" target="_blank" rel="noopener">أضف ' + esc(b && x.nBeta ? x.nBeta : x.n) + '</a>'
+                 : '<a class="mini" href="shortcuts/' + encodeURIComponent(x.f) + '" download="' + esc(x.f) + '">نزّل ' + esc(x.n) + '</a>') + '</div>';
         }).join("")
       + iosGuide();
     ask({ title: "اختصار الآيفون",
