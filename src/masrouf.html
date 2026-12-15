@@ -9503,7 +9503,7 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       /* رابط iCloud واحد للقناتين: رابط الصندوق يُسأل عنه وقت الإضافة (Import Question)، فلا مفتاح داخل الاختصار. */
       icl: "https://www.icloud.com/shortcuts/54219126214a4e99ba0a0a355b95be0f",
       iclBeta: "https://www.icloud.com/shortcuts/54219126214a4e99ba0a0a355b95be0f",
-      d: "يرسل الرسالة لصندوقك بصمت بدون ما يفتح شي، ومصروف يسجّلها أول ما تفتحه. وقت ما تضيفه يسألك عن رابط صندوقك: خذه من «صندوق الرسائل» ثم «انسخ الرابط»." }
+      d: "يرسل الرسالة لصندوقك بصمت بدون ما يفتح شي، ومصروف يسجّلها أول ما تفتحه. ولو ما فيه نت يحفظها عنده في iCloud Drive ويرسلها مع أول رسالة بعد ما يرجع النت، والمكرّر ما ينحسب مرتين. وقت ما تضيفه يسألك عن رابط صندوقك: خذه من «صندوق الرسائل» ثم «انسخ الرابط»." }
   ];
   /* الشرح الكامل تحت زرّ التحميل. الكلمات بالإنجليزي كما تظهر في الآيفون. */
   var IOS_GUIDE = [
@@ -9530,6 +9530,13 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       "تشوف المبلغ والمتجر والبند المقترح. غيّر البند لو تبي، واضغط سجّل. مصروف يتعلّم بند كل متجر ويقترحه لك المرة الجاية.",
       "الرسايل تنقرى على جوالك بس وما تنرسل لأحد، ولا يتسجّل شي قبل ما تشوفه.",
       "أول مرة يشتغل، الآيفون يسألك عن الإذن: اضغط <b>Allow</b> ثم <b>Always Allow</b>."
+    ]},
+    { h: "بدون نت (مصروف-صندوق)", s: [
+      "ما يضيع شي: لو وصلتك رسالة والنت مقطوع، الاختصار يحفظها في ملف <b>masrouf-queue.txt</b> داخل مجلّد <b>Shortcuts</b> في iCloud Drive.",
+      "أول رسالة بنك توصلك بعد ما يرجع النت ترسل معها كل اللي انتظر، ويفضى الملف. ومصروف يسجّل كل رسالة بيوم وصولها.",
+      "تبيها ترجع لحالها بدون ما تنتظر رسالة؟ سوّ أتمتة ثانية: <b>Automation</b> ثم <b>+</b> ثم <b>Wi-Fi</b>، اختر <b>Any Network</b>، وخلّها <b>Run Immediately</b>، وأضف <b>Run Shortcut</b> واختر <b>مصروف-صندوق</b> بدون أي Input.",
+      "وتقدر تسوّي مثلها بـ <b>App</b> ثم <b>Safari</b> ثم <b>Is Opened</b>: أول ما تفتح مصروف يرسل الطابور، ومصروف يسحب مرّة ثانية بعد ثواني.",
+      "لو انرسلت رسالة مرتين، الصندوق يعرفها ببصمتها وما يحسبها سحبتين."
     ]},
     { h: "إذا ما اشتغل", s: [
       "صار يسألك قبل التشغيل؟ <b>Confirm Before Run</b> رجع شغّال، طفّه مرة ثانية.",
@@ -9571,7 +9578,8 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
       if(!j || !j.ok){ if(loud) toast("الصندوق رفض المفتاح — تأكّد من الرابط"); return null; }
       var items = j.items || [];
       if(!items.length){ if(loud) toast("الصندوق مربوط · ما فيه رسائل جديدة"); return null; }
-      got = smsAuto(items.map(function(x){ return String(x.t || ""); }));
+      got = smsAuto(items.map(function(x){ return String(x.t || ""); }),
+                    items.map(function(x){ return String(x.at || ""); }));
       return fetch(u + "&del=" + encodeURIComponent(items.map(function(x){ return x.id; }).join(",")),
                    { cache: "no-store" });
     }).then(function(){
@@ -9585,8 +9593,17 @@ input.money,.nx-qi,.qin.plan,input[data-plan],input[data-abal],input[data-inc],i
     }).catch(function(){ if(loud) toast("تعذّر الوصول للصندوق"); })
       .then(function(){ _smsBusy = false; });
   }
-  function smsAuto(texts){
-    var L = smsParseAll(texts), R = smsRows(L), done = [];
+  /* ats: وقتُ وصول كلّ رسالة كما سجّله الاختصار. رسالةٌ انتظرت النت يوماً تُسجَّل
+     بيومها هي لا بيوم السحب، لو ما ذكرت الرسالةُ تاريخها. */
+  function smsAtDay(at){
+    var d = at ? new Date(at) : null;
+    if(!d || isNaN(d)) return "";
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function smsAuto(texts, ats){
+    var L = smsParseAll(texts);
+    L.forEach(function(r, i){ if(!r.date && ats && smsAtDay(ats[i])) r.date = smsAtDay(ats[i]); });
+    var R = smsRows(L), done = [];
     smsLogAll(L, "box");
     if(!state.smsPend) state.smsPend = [];
     R.rows.forEach(function(x){
@@ -20097,8 +20114,12 @@ dM >= dP ? "نُفِّذ بالكامل" : "بقي " + fmt(dP - dM) + " لم ي�
     document.addEventListener("keydown", kbKey);
     setTimeout(function(){ smsPull(false); }, 1800);
     document.addEventListener("visibilitychange", function(){
-      if(document.visibilityState === "visible") smsPull(false);
+      if(document.visibilityState !== "visible") return;
+      smsPull(false);
+      /* أتمتة «فتح Safari» تفرّغ طابور الاختصار في الصندوق بعد ثوانٍ من الفتح: نسحب مرّةً ثانية */
+      setTimeout(function(){ smsPull(false); }, 7000);
     });
+    window.addEventListener("online", function(){ setTimeout(function(){ smsPull(false); }, 4000); });
     setTimeout(function(){
       var bm = /^#smsbox=(.*)$/.exec(location.hash || "");
       if(!bm) return;
