@@ -3,7 +3,7 @@
 python3 make_box_shortcut.py out.shortcut [URL]
 بعدها: shortcuts sign -m anyone -i out.shortcut -o signed.shortcut
 التدفّق:
-  0 Text ← Shortcut Input · 1 Match Text \S (نصٌّ فاضٍ ما يُسجَّل)
+  0 Text ← Shortcut Input · 1 Match Text (حرفٌ غير فراغ؛ نصٌّ فاضٍ ما يُسجَّل)
   2 If Matches has any value → 3 Format Date (Current Date, ISO 8601 بوقت)
   3 Append to Text File «masrouf-queue.txt» في مجلّد Shortcuts:  ␞<الوقت>\\n<الرسالة>
   4 End If
